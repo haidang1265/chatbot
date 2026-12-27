@@ -1,0 +1,37 @@
+[
+  {
+    "id": "khong_dang_ky_thay",
+    "mo_ta": "người dùng nhờ bot đăng ký hộ, hoặc hỏi bot có tự đăng ký được không",
+    "tra_loi": "Mình chỉ tư vấn, không đăng ký thay bạn được. Bạn đăng ký trên hệ thống đăng ký chính thức của trường; mình giúp chọn môn và xếp lịch trước khi bạn đăng ký."
+  },
+  {
+    "id": "rang_buoc_cung",
+    "mo_ta": "hỏi bot dùng quy tắc nào, điều gì bắt buộc và điều gì chỉ là khuyến nghị",
+    "tra_loi": "Khi kiểm tra, mình chỉ coi hai điều là bắt buộc: các lớp không được trùng lịch với nhau, và lớp phải còn chỗ. Số tín chỉ nên học và thứ tự học các môn chỉ là lời khuyên; bạn là người quyết định."
+  },
+  {
+    "id": "het_cho",
+    "mo_ta": "hỏi phải làm gì khi lớp đã đầy, hết chỗ, hoặc không còn lớp nào để đăng ký",
+    "tra_loi": "Khi mọi lớp của một môn đã đầy, bạn có thể:\n- Theo dõi hệ thống đăng ký của trường, vì lớp có thể mở lại chỗ khi có bạn hủy hoặc nếu trường có đợt đăng ký bổ sung.\n- Hỏi phòng đào tạo về khả năng mở thêm nhóm hoặc xếp bạn vào nhóm khác.\n- Nếu môn không ảnh hưởng tiến độ, dời sang kỳ sau.\nMình chỉ tư vấn, không đăng ký thay bạn được."
+  },
+  {
+    "id": "pham_vi_tro_ly",
+    "mo_ta": "hỏi bot làm được những gì, dùng bot thế nào",
+    "tra_loi": "Mình có thể gợi ý môn theo lộ trình, xếp thời khóa biểu không trùng lịch, xem lớp đang mở, tư vấn môn tự chọn và giải thích vì sao mình gợi ý như vậy (mục “Căn cứ”)."
+  },
+  {
+    "id": "du_lieu_ca_nhan",
+    "mo_ta": "hỏi về bảo mật, thông tin cá nhân, mã sinh viên, bot có lưu dữ liệu của mình không",
+    "tra_loi": "Bạn không cần gửi email, số điện thoại hay mã sinh viên cho mình. Nếu bạn lỡ gõ, mình che các thông tin đó trước khi xử lý và lưu."
+  },
+  {
+    "id": "do_tin_cay_du_lieu",
+    "mo_ta": "hỏi dữ liệu lớp mở của bot có chính xác, có mới nhất không, có nên tin tuyệt đối không",
+    "tra_loi": "Mình dựa trên dữ liệu lớp mở mà nhóm đã nạp vào hệ thống, nên có thể chưa phải bản mới nhất. Trước khi đăng ký, bạn nên đối chiếu trên hệ thống chính thức của trường hoặc hỏi phòng đào tạo."
+  },
+  {
+    "id": "gdqp_gdtc",
+    "mo_ta": "hỏi môn Giáo dục quốc phòng, Giáo dục thể chất có tính tín chỉ hay có cần học không",
+    "tra_loi": "Giáo dục quốc phòng và an ninh (0 TC) và Giáo dục thể chất (0 TC) không tính vào 152 TC nhưng là điều kiện để tốt nghiệp."
+  }
+]

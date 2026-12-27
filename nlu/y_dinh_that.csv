@@ -1,0 +1,10 @@
+﻿cau,y_dinh_dung,bot_hieu,ket_qua,ghi_chu
+tôi khoá 2023 muốn đăng ký học môn học cho kỳ 6 với số tc muốn học khoảng 22 tín,goi_y_lo_trinh,CAN_HOI_LAI 25% (rồi được cứu bằng luật),đúng sau cứu,Không nhận ra '22 tín' → tc_muon bị bỏ; danh sách lẫn 2 môn hè (19 TC so với 14 TC chuẩn)
+tôi muốn học 20 tín chỉ kỳ này,goi_y_lo_trinh,hoi_thong_tin_mon 46%,sai,Hỏi 'Bạn muốn hỏi về môn nào?'; câu khai số TC chưa có ý định riêng
+tôi chưa đạt phương pháp số,khai_bao_mon_chua_dat,khai_bao_mon_chua_dat 82% (nhưng DM chạy hoi_thong_tin_mon),"NLU đúng, DM sai",Bị coi là câu trả lời cho câu hỏi chờ 'Bạn muốn hỏi về môn nào?' nên không ghi môn chưa đạt
+Xem lớp đang mở của một môn,hoi_lop_mo,chip gợi ý nhanh,đúng,Bot hỏi lại tên môn
+môn phương pháp số,hoi_lop_mo,trả lời câu hỏi chờ (100%),đúng theo ngữ cảnh,"Câu trần, chỉ hiểu nhờ ngữ cảnh; thông báo 'kì thứ 2' hiển thị bản gốc chưa diễn đạt lại"
+gợi ý các môn tự chọn cho kì này,hoi_tu_chon,hoi_tu_chon 74%,đúng,"Mỗi dòng lặp 'Khối M2 cần 8 TC, bạn đã có 0 TC…'"
+theo lộ trình IOT,khai_bao_thong_tin,goi_y_lo_trinh 49%,mơ hồ (vừa khai hướng vừa nhờ gợi ý),Danh sách gợi ý không lọc theo hướng IoT; ghi nhận hướng nhưng không báo
+tôi muốn theo hướng IOT,khai_bao_thong_tin,khai_bao_thong_tin 88%,đúng,
+gợi ý tín chỉ tự chọn cho hướng IOT,hoi_tu_chon,hoi_tu_chon 96%,đúng,Vẫn đưa môn cốt lõi hướng SE lên đầu dù đã chọn IoT

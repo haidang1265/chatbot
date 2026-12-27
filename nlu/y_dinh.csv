@@ -1,0 +1,1557 @@
+﻿cau,y_dinh,kieu,nhom_mau,tap
+xin chào,xa_giao,chuan,xa_giao#0,train
+này xin chào ạ,xa_giao,co_dem,xa_giao#0,train
+xin chao,xa_giao,khong_dau,xa_giao#0,train
+chào bạn,xa_giao,chuan,xa_giao#1,train
+"mình thắc mắc, chào bạn nha",xa_giao,co_dem,xa_giao#1,train
+chao ban,xa_giao,khong_dau,xa_giao#1,train
+chào b,xa_giao,viet_tat,xa_giao#1,train
+hello,xa_giao,chuan,xa_giao#2,train
+bạn ơi hello nhé,xa_giao,co_dem,xa_giao#2,train
+hi bot,xa_giao,chuan,xa_giao#3,train
+hi bot nha,xa_giao,co_dem,xa_giao#3,train
+chào buổi sáng,xa_giao,chuan,xa_giao#4,train
+"mình thắc mắc, chào buổi sáng",xa_giao,co_dem,xa_giao#4,train
+chao buoi sang,xa_giao,khong_dau,xa_giao#4,train
+alo có ai không,xa_giao,chuan,xa_giao#5,train
+ê alo có ai không nhé,xa_giao,co_dem,xa_giao#5,train
+alo co ai khong,xa_giao,khong_dau,xa_giao#5,train
+alo có ai ko,xa_giao,viet_tat,xa_giao#5,train
+bạn ơi,xa_giao,chuan,xa_giao#6,train
+"cho mình hỏi, bạn ơi với",xa_giao,co_dem,xa_giao#6,train
+ban oi,xa_giao,khong_dau,xa_giao#6,train
+b oi,xa_giao,viet_tat,xa_giao#6,train
+"chào, mình cần nhờ chút",xa_giao,chuan,xa_giao#7,train
+"bạn ơi chào, mình cần nhờ chút nhé",xa_giao,co_dem,xa_giao#7,train
+"chao, minh can nho chut",xa_giao,khong_dau,xa_giao#7,train
+"chao, mk can nho chut",xa_giao,viet_tat,xa_giao#7,train
+hế lô,xa_giao,chuan,xa_giao#8,test
+"cho mình hỏi, hế lô với",xa_giao,co_dem,xa_giao#8,test
+he lo,xa_giao,khong_dau,xa_giao#8,test
+chào trợ lý,xa_giao,chuan,xa_giao#9,test
+ê chào trợ lý giúp mình với,xa_giao,co_dem,xa_giao#9,test
+chao tro ly,xa_giao,khong_dau,xa_giao#9,test
+mình muốn hỏi chút được không,xa_giao,chuan,xa_giao#10,test
+xin hỏi mình muốn hỏi chút được không ạ,xa_giao,co_dem,xa_giao#10,test
+minh muon hoi chut duoc khong,xa_giao,khong_dau,xa_giao#10,test
+mk muon hoi chut dc khong,xa_giao,viet_tat,xa_giao#10,test
+cảm ơn bạn,xa_giao,chuan,xa_giao#11,train
+"mình thắc mắc, cảm ơn bạn với",xa_giao,co_dem,xa_giao#11,train
+cam on ban,xa_giao,khong_dau,xa_giao#11,train
+ok cảm ơn nha,xa_giao,chuan,xa_giao#12,test
+ok cảm ơn nha ạ,xa_giao,co_dem,xa_giao#12,test
+ok cam on nha,xa_giao,khong_dau,xa_giao#12,test
+tạm biệt nhé,xa_giao,chuan,xa_giao#13,train
+nhờ bạn: tạm biệt nhé nha,xa_giao,co_dem,xa_giao#13,train
+tam biet nhe,xa_giao,khong_dau,xa_giao#13,train
+hôm nay bạn khỏe không,xa_giao,chuan,xa_giao#14,train
+nhờ bạn: hôm nay bạn khỏe không đi,xa_giao,co_dem,xa_giao#14,train
+hom nay ban khoe khong,xa_giao,khong_dau,xa_giao#14,train
+hôm nay bạn khỏe ko,xa_giao,viet_tat,xa_giao#14,train
+"cảm ơn, mình hiểu rồi",xa_giao,chuan,xa_giao#15,train
+"nhờ bạn: cảm ơn, mình hiểu rồi với",xa_giao,co_dem,xa_giao#15,train
+"cam on, minh hieu roi",xa_giao,khong_dau,xa_giao#15,train
+chào bạn nhé,xa_giao,chuan,xa_giao#16,test
+"cho mình hỏi, chào bạn nhé",xa_giao,co_dem,xa_giao#16,test
+chao ban nhe,xa_giao,khong_dau,xa_giao#16,test
+chao b nhe,xa_giao,viet_tat,xa_giao#16,test
+hey,xa_giao,chuan,xa_giao#17,train
+ê hey nhé,xa_giao,co_dem,xa_giao#17,train
+yo bot,xa_giao,chuan,xa_giao#18,train
+xin hỏi yo bot đi,xa_giao,co_dem,xa_giao#18,train
+good morning,xa_giao,chuan,xa_giao#19,train
+good morning giúp mình với,xa_giao,co_dem,xa_giao#19,train
+chào buổi tối,xa_giao,chuan,xa_giao#20,train
+xin hỏi chào buổi tối ạ,xa_giao,co_dem,xa_giao#20,train
+chao buoi toi,xa_giao,khong_dau,xa_giao#20,train
+"mình mới vào, chào mọi người",xa_giao,chuan,xa_giao#21,train
+"nhờ bạn: mình mới vào, chào mọi người đi",xa_giao,co_dem,xa_giao#21,train
+"minh moi vao, chao moi nguoi",xa_giao,khong_dau,xa_giao#21,train
+"mk mới vào, chào mọi người",xa_giao,viet_tat,xa_giao#21,train
+bạn là ai vậy,xa_giao,chuan,xa_giao#22,train
+nhờ bạn: bạn là ai vậy ạ,xa_giao,co_dem,xa_giao#22,train
+ban la ai vay,xa_giao,khong_dau,xa_giao#22,train
+b là ai z,xa_giao,viet_tat,xa_giao#22,train
+bạn làm được những gì,xa_giao,chuan,xa_giao#23,train
+ban lam duoc nhung gi,xa_giao,khong_dau,xa_giao#23,train
+bạn làm đc những j,xa_giao,viet_tat,xa_giao#23,train
+cảm ơn nhiều lắm,xa_giao,chuan,xa_giao#24,train
+cảm ơn nhiều lắm nhé,xa_giao,co_dem,xa_giao#24,train
+cam on nhieu lam,xa_giao,khong_dau,xa_giao#24,train
+thanks bạn,xa_giao,chuan,xa_giao#25,train
+ê thanks bạn với,xa_giao,co_dem,xa_giao#25,train
+thanks ban,xa_giao,khong_dau,xa_giao#25,train
+"tuyệt vời, cảm ơn",xa_giao,chuan,xa_giao#26,test
+"này tuyệt vời, cảm ơn",xa_giao,co_dem,xa_giao#26,test
+"tuyet voi, cam on",xa_giao,khong_dau,xa_giao#26,test
+hẹn gặp lại,xa_giao,chuan,xa_giao#27,train
+ê hẹn gặp lại nhé,xa_giao,co_dem,xa_giao#27,train
+hen gap lai,xa_giao,khong_dau,xa_giao#27,train
+bye bye,xa_giao,chuan,xa_giao#28,train
+ê bye bye với,xa_giao,co_dem,xa_giao#28,train
+chúc bạn một ngày tốt lành,xa_giao,chuan,xa_giao#29,train
+chuc ban mot ngay tot lanh,xa_giao,khong_dau,xa_giao#29,train
+chúc b một ngày tốt lành,xa_giao,viet_tat,xa_giao#29,train
+bạn giúp được mình không,xa_giao,chuan,xa_giao#30,train
+à bạn giúp được mình không với,xa_giao,co_dem,xa_giao#30,train
+ban giup duoc minh khong,xa_giao,khong_dau,xa_giao#30,train
+bạn giúp đc mk ko,xa_giao,viet_tat,xa_giao#30,train
+"chào, bạn có đó không",xa_giao,chuan,xa_giao#31,test
+"à chào, bạn có đó không ạ",xa_giao,co_dem,xa_giao#31,test
+"chao, ban co do khong",xa_giao,khong_dau,xa_giao#31,test
+"chào, b có đó ko",xa_giao,viet_tat,xa_giao#31,test
+ừ cảm ơn,xa_giao,chuan,xa_giao#32,train
+này ừ cảm ơn,xa_giao,co_dem,xa_giao#32,train
+u cam on,xa_giao,khong_dau,xa_giao#32,train
+ok mình hiểu rồi,xa_giao,chuan,xa_giao#33,train
+ok minh hieu roi,xa_giao,khong_dau,xa_giao#33,train
+ok mk hiểu rồi,xa_giao,viet_tat,xa_giao#33,train
+kỳ này mình nên học những môn nào,goi_y_lo_trinh,chuan,goi_y_lo_trinh#0,train
+"mình thắc mắc, kỳ này mình nên học những môn nào",goi_y_lo_trinh,co_dem,goi_y_lo_trinh#0,train
+ky nay minh nen hoc nhung mon nao,goi_y_lo_trinh,khong_dau,goi_y_lo_trinh#0,train
+ki nay mk nen hoc nhung mon nao,goi_y_lo_trinh,viet_tat,goi_y_lo_trinh#0,train
+tư vấn giúp mình môn học kỳ này,goi_y_lo_trinh,chuan,goi_y_lo_trinh#1,train
+tư vấn giúp mình môn học kỳ này ạ,goi_y_lo_trinh,co_dem,goi_y_lo_trinh#1,train
+tu van giup minh mon hoc ky nay,goi_y_lo_trinh,khong_dau,goi_y_lo_trinh#1,train
+tu van giup mk mon hoc ki nay,goi_y_lo_trinh,viet_tat,goi_y_lo_trinh#1,train
+"mình đang học kỳ 5, nên đăng ký môn gì",goi_y_lo_trinh,chuan,goi_y_lo_trinh#2,test
+"này mình đang học kỳ 1, nên đăng ký môn gì với",goi_y_lo_trinh,co_dem,goi_y_lo_trinh#2,test
+"minh dang hoc ky 2, nen dang ky mon gi",goi_y_lo_trinh,khong_dau,goi_y_lo_trinh#2,test
+"mk đang học kì 7, nên đăng ký môn j",goi_y_lo_trinh,viet_tat,goi_y_lo_trinh#2,test
+gợi ý môn học cho sinh viên khóa 2025,goi_y_lo_trinh,chuan,goi_y_lo_trinh#3,train
+này gợi ý môn học cho sinh viên khóa 2022 nhé,goi_y_lo_trinh,co_dem,goi_y_lo_trinh#3,train
+goi y mon hoc cho sinh vien khoa 2025,goi_y_lo_trinh,khong_dau,goi_y_lo_trinh#3,train
+gợi ý môn học cho sv khóa 2025,goi_y_lo_trinh,viet_tat,goi_y_lo_trinh#3,train
+học kỳ tới mình nên học gì,goi_y_lo_trinh,chuan,goi_y_lo_trinh#4,test
+học kỳ tới mình nên học gì nha,goi_y_lo_trinh,co_dem,goi_y_lo_trinh#4,test
+hoc ky toi minh nen hoc gi,goi_y_lo_trinh,khong_dau,goi_y_lo_trinh#4,test
+học kỳ tới mk nên học j,goi_y_lo_trinh,viet_tat,goi_y_lo_trinh#4,test
+mình nên ưu tiên môn nào trước,goi_y_lo_trinh,chuan,goi_y_lo_trinh#5,train
+ê mình nên ưu tiên môn nào trước đi,goi_y_lo_trinh,co_dem,goi_y_lo_trinh#5,train
+minh nen uu tien mon nao truoc,goi_y_lo_trinh,khong_dau,goi_y_lo_trinh#5,train
+mk nên ưu tiên môn nào trước,goi_y_lo_trinh,viet_tat,goi_y_lo_trinh#5,train
+mình nên đăng ký những môn nào theo lộ trình,goi_y_lo_trinh,chuan,goi_y_lo_trinh#6,train
+này mình nên đăng ký những môn nào theo lộ trình với,goi_y_lo_trinh,co_dem,goi_y_lo_trinh#6,train
+minh nen dang ky nhung mon nao theo lo trinh,goi_y_lo_trinh,khong_dau,goi_y_lo_trinh#6,train
+bạn khuyên mình học gì kỳ này đi,goi_y_lo_trinh,chuan,goi_y_lo_trinh#7,train
+à bạn khuyên mình học gì kỳ này đi đi,goi_y_lo_trinh,co_dem,goi_y_lo_trinh#7,train
+ban khuyen minh hoc gi ky nay di,goi_y_lo_trinh,khong_dau,goi_y_lo_trinh#7,train
+b khuyên mình học gì kỳ này đi,goi_y_lo_trinh,viet_tat,goi_y_lo_trinh#7,train
+lộ trình học của mình kỳ này thế nào,goi_y_lo_trinh,chuan,goi_y_lo_trinh#8,train
+lộ trình học của mình kỳ này thế nào nha,goi_y_lo_trinh,co_dem,goi_y_lo_trinh#8,train
+lo trinh hoc cua minh ky nay the nao,goi_y_lo_trinh,khong_dau,goi_y_lo_trinh#8,train
+lộ trình học của mk kì này thế nào,goi_y_lo_trinh,viet_tat,goi_y_lo_trinh#8,train
+mình nên học môn nào để kịp tốt nghiệp,goi_y_lo_trinh,chuan,goi_y_lo_trinh#9,test
+mình nên học môn nào để kịp tốt nghiệp với,goi_y_lo_trinh,co_dem,goi_y_lo_trinh#9,test
+minh nen hoc mon nao de kip tot nghiep,goi_y_lo_trinh,khong_dau,goi_y_lo_trinh#9,test
+"mình đang chậm tiến độ, nên học gì để theo kịp",goi_y_lo_trinh,chuan,goi_y_lo_trinh#10,train
+"bạn ơi mình đang chậm tiến độ, nên học gì để theo kịp",goi_y_lo_trinh,co_dem,goi_y_lo_trinh#10,train
+"minh dang cham tien do, nen hoc gi de theo kip",goi_y_lo_trinh,khong_dau,goi_y_lo_trinh#10,train
+"mk dang cham tien do, nen hoc j de theo kip",goi_y_lo_trinh,viet_tat,goi_y_lo_trinh#10,train
+kỳ 4 mình cần học những môn bắt buộc nào,goi_y_lo_trinh,chuan,goi_y_lo_trinh#11,test
+kỳ 7 mình cần học những môn bắt buộc nào với,goi_y_lo_trinh,co_dem,goi_y_lo_trinh#11,test
+ky 7 minh can hoc nhung mon bat buoc nao,goi_y_lo_trinh,khong_dau,goi_y_lo_trinh#11,test
+ky 1 minh can hoc nhg mon bat buoc nao,goi_y_lo_trinh,viet_tat,goi_y_lo_trinh#11,test
+cho mình danh sách môn nên học,goi_y_lo_trinh,chuan,goi_y_lo_trinh#12,train
+ê cho mình danh sách môn nên học nha,goi_y_lo_trinh,co_dem,goi_y_lo_trinh#12,train
+cho minh danh sach mon nen hoc,goi_y_lo_trinh,khong_dau,goi_y_lo_trinh#12,train
+cho mk danh sách môn nên học,goi_y_lo_trinh,viet_tat,goi_y_lo_trinh#12,train
+tư vấn đăng ký học phần giúp mình,goi_y_lo_trinh,chuan,goi_y_lo_trinh#13,train
+tư vấn đăng ký học phần giúp mình đi,goi_y_lo_trinh,co_dem,goi_y_lo_trinh#13,train
+tu van dang ky hoc phan giup minh,goi_y_lo_trinh,khong_dau,goi_y_lo_trinh#13,train
+"sắp đăng ký học phần rồi, mình nên chọn môn nào",goi_y_lo_trinh,chuan,goi_y_lo_trinh#14,train
+"à sắp đăng ký học phần rồi, mình nên chọn môn nào ạ",goi_y_lo_trinh,co_dem,goi_y_lo_trinh#14,train
+"sap dang ky hoc phan roi, minh nen chon mon nao",goi_y_lo_trinh,khong_dau,goi_y_lo_trinh#14,train
+"sắp đăng ký học phần r, mình nên chọn môn nào",goi_y_lo_trinh,viet_tat,goi_y_lo_trinh#14,train
+"mình mới nhập học, kỳ đầu nên học gì",goi_y_lo_trinh,chuan,goi_y_lo_trinh#15,train
+"mình mới nhập học, kỳ đầu nên học gì đi",goi_y_lo_trinh,co_dem,goi_y_lo_trinh#15,train
+"minh moi nhap hoc, ky dau nen hoc gi",goi_y_lo_trinh,khong_dau,goi_y_lo_trinh#15,train
+"mk mới nhập học, kì đầu nên học gì",goi_y_lo_trinh,viet_tat,goi_y_lo_trinh#15,train
+môn nào nên học trước trong kỳ này,goi_y_lo_trinh,chuan,goi_y_lo_trinh#16,train
+ê môn nào nên học trước trong kỳ này,goi_y_lo_trinh,co_dem,goi_y_lo_trinh#16,train
+mon nao nen hoc truoc trong ky nay,goi_y_lo_trinh,khong_dau,goi_y_lo_trinh#16,train
+môn nào nên học trước trong kì này,goi_y_lo_trinh,viet_tat,goi_y_lo_trinh#16,train
+giúp mình lên kế hoạch học tập kỳ tới,goi_y_lo_trinh,chuan,goi_y_lo_trinh#17,train
+"cho mình hỏi, giúp mình lên kế hoạch học tập kỳ tới",goi_y_lo_trinh,co_dem,goi_y_lo_trinh#17,train
+giup minh len ke hoach hoc tap ky toi,goi_y_lo_trinh,khong_dau,goi_y_lo_trinh#17,train
+giup mk len ke hoach hoc tap ky toi,goi_y_lo_trinh,viet_tat,goi_y_lo_trinh#17,train
+theo chương trình thì kỳ 8 mình học những gì,goi_y_lo_trinh,chuan,goi_y_lo_trinh#18,train
+ê theo chương trình thì kỳ 5 mình học những gì với,goi_y_lo_trinh,co_dem,goi_y_lo_trinh#18,train
+theo chuong trinh thi ky 7 minh hoc nhung gi,goi_y_lo_trinh,khong_dau,goi_y_lo_trinh#18,train
+theo chương trình thì kì 2 mk học nhg j,goi_y_lo_trinh,viet_tat,goi_y_lo_trinh#18,train
+"mình học khóa 2022, kỳ này có những môn nào phải học",goi_y_lo_trinh,chuan,goi_y_lo_trinh#19,train
+"xin hỏi mình học khóa 2023, kỳ này có những môn nào phải học giúp mình với",goi_y_lo_trinh,co_dem,goi_y_lo_trinh#19,train
+"minh hoc khoa 2022, ky nay co nhung mon nao phai hoc",goi_y_lo_trinh,khong_dau,goi_y_lo_trinh#19,train
+"mình học khóa 2024, kỳ này có nhg môn nào phải học",goi_y_lo_trinh,viet_tat,goi_y_lo_trinh#19,train
+đề xuất danh sách môn cho mình đi,goi_y_lo_trinh,chuan,goi_y_lo_trinh#20,train
+"cho mình hỏi, đề xuất danh sách môn cho mình đi đi",goi_y_lo_trinh,co_dem,goi_y_lo_trinh#20,train
+de xuat danh sach mon cho minh di,goi_y_lo_trinh,khong_dau,goi_y_lo_trinh#20,train
+de xuat danh sach mon cho mk di,goi_y_lo_trinh,viet_tat,goi_y_lo_trinh#20,train
+kỳ này mình đăng ký bao nhiêu môn là hợp lý,goi_y_lo_trinh,chuan,goi_y_lo_trinh#21,test
+kỳ này mình đăng ký bao nhiêu môn là hợp lý ạ,goi_y_lo_trinh,co_dem,goi_y_lo_trinh#21,test
+ky nay minh dang ky bao nhieu mon la hop ly,goi_y_lo_trinh,khong_dau,goi_y_lo_trinh#21,test
+kì này mk đăng ký bao nhiêu môn là hợp lý,goi_y_lo_trinh,viet_tat,goi_y_lo_trinh#21,test
+mình còn thiếu những môn nào so với lộ trình,goi_y_lo_trinh,chuan,goi_y_lo_trinh#22,train
+nhờ bạn: mình còn thiếu những môn nào so với lộ trình nha,goi_y_lo_trinh,co_dem,goi_y_lo_trinh#22,train
+minh con thieu nhung mon nao so voi lo trinh,goi_y_lo_trinh,khong_dau,goi_y_lo_trinh#22,train
+mình còn thiếu nhg môn nào so vs lộ trình,goi_y_lo_trinh,viet_tat,goi_y_lo_trinh#22,train
+mình nên học môn nào để không bị chậm,goi_y_lo_trinh,chuan,goi_y_lo_trinh#23,train
+à mình nên học môn nào để không bị chậm với,goi_y_lo_trinh,co_dem,goi_y_lo_trinh#23,train
+minh nen hoc mon nao de khong bi cham,goi_y_lo_trinh,khong_dau,goi_y_lo_trinh#23,train
+tư vấn lộ trình học cho sinh viên khóa 2024,goi_y_lo_trinh,chuan,goi_y_lo_trinh#24,train
+xin hỏi tư vấn lộ trình học cho sinh viên khóa 2023 nha,goi_y_lo_trinh,co_dem,goi_y_lo_trinh#24,train
+tu van lo trinh hoc cho sinh vien khoa 2023,goi_y_lo_trinh,khong_dau,goi_y_lo_trinh#24,train
+tư vấn lộ trình học cho sinh viên khóa 2023,goi_y_lo_trinh,viet_tat,goi_y_lo_trinh#24,train
+môn bắt buộc kỳ 3 gồm những gì,goi_y_lo_trinh,chuan,goi_y_lo_trinh#25,train
+bạn ơi môn bắt buộc kỳ 4 gồm những gì với,goi_y_lo_trinh,co_dem,goi_y_lo_trinh#25,train
+mon bat buoc ky 1 gom nhung gi,goi_y_lo_trinh,khong_dau,goi_y_lo_trinh#25,train
+môn bắt buộc kì 1 gồm nhg j,goi_y_lo_trinh,viet_tat,goi_y_lo_trinh#25,train
+"mình học lệch lộ trình rồi, giờ nên học môn nào",goi_y_lo_trinh,chuan,goi_y_lo_trinh#26,train
+"cho mình hỏi, mình học lệch lộ trình rồi, giờ nên học môn nào ạ",goi_y_lo_trinh,co_dem,goi_y_lo_trinh#26,train
+"minh hoc lech lo trinh roi, gio nen hoc mon nao",goi_y_lo_trinh,khong_dau,goi_y_lo_trinh#26,train
+bạn cho mình lời khuyên về việc đăng ký môn,goi_y_lo_trinh,chuan,goi_y_lo_trinh#27,train
+à bạn cho mình lời khuyên về việc đăng ký môn ạ,goi_y_lo_trinh,co_dem,goi_y_lo_trinh#27,train
+ban cho minh loi khuyen ve viec dang ky mon,goi_y_lo_trinh,khong_dau,goi_y_lo_trinh#27,train
+b cho mk lời khuyên về việc đăng ký môn,goi_y_lo_trinh,viet_tat,goi_y_lo_trinh#27,train
+mình nên đăng ký môn gì để tốt nghiệp đúng hạn,goi_y_lo_trinh,chuan,goi_y_lo_trinh#28,test
+"mình thắc mắc, mình nên đăng ký môn gì để tốt nghiệp đúng hạn",goi_y_lo_trinh,co_dem,goi_y_lo_trinh#28,test
+minh nen dang ky mon gi de tot nghiep dung han,goi_y_lo_trinh,khong_dau,goi_y_lo_trinh#28,test
+mk nên đăng ký môn j để tốt nghiệp đúng hạn,goi_y_lo_trinh,viet_tat,goi_y_lo_trinh#28,test
+nên học môn nào kỳ này cho nhẹ nhàng,goi_y_lo_trinh,chuan,goi_y_lo_trinh#29,train
+à nên học môn nào kỳ này cho nhẹ nhàng,goi_y_lo_trinh,co_dem,goi_y_lo_trinh#29,train
+nen hoc mon nao ky nay cho nhe nhang,goi_y_lo_trinh,khong_dau,goi_y_lo_trinh#29,train
+nen hoc mon nao ki nay cho nhe nhang,goi_y_lo_trinh,viet_tat,goi_y_lo_trinh#29,train
+lộ trình chuẩn của khóa 2025 là gì,goi_y_lo_trinh,chuan,goi_y_lo_trinh#30,train
+lộ trình chuẩn của khóa 2025 là gì ạ,goi_y_lo_trinh,co_dem,goi_y_lo_trinh#30,train
+lo trinh chuan cua khoa 2023 la gi,goi_y_lo_trinh,khong_dau,goi_y_lo_trinh#30,train
+lo trinh chuan cua khoa 2025 la j,goi_y_lo_trinh,viet_tat,goi_y_lo_trinh#30,train
+bắt đầu tư vấn cho mình đi,goi_y_lo_trinh,chuan,goi_y_lo_trinh#31,train
+nhờ bạn: bắt đầu tư vấn cho mình đi,goi_y_lo_trinh,co_dem,goi_y_lo_trinh#31,train
+bat dau tu van cho minh di,goi_y_lo_trinh,khong_dau,goi_y_lo_trinh#31,train
+bắt đầu tư vấn cho mk đi,goi_y_lo_trinh,viet_tat,goi_y_lo_trinh#31,train
+kỳ sau mình học được những môn gì,goi_y_lo_trinh,chuan,goi_y_lo_trinh#32,test
+này kỳ sau mình học được những môn gì ạ,goi_y_lo_trinh,co_dem,goi_y_lo_trinh#32,test
+ky sau minh hoc duoc nhung mon gi,goi_y_lo_trinh,khong_dau,goi_y_lo_trinh#32,test
+kì sau mình học đc nhg môn j,goi_y_lo_trinh,viet_tat,goi_y_lo_trinh#32,test
+xếp thời khóa biểu giúp mình,xep_thoi_khoa_bieu,chuan,xep_thoi_khoa_bieu#0,train
+ê xếp thời khóa biểu giúp mình,xep_thoi_khoa_bieu,co_dem,xep_thoi_khoa_bieu#0,train
+xep thoi khoa bieu giup minh,xep_thoi_khoa_bieu,khong_dau,xep_thoi_khoa_bieu#0,train
+xep tkb giup mk,xep_thoi_khoa_bieu,viet_tat,xep_thoi_khoa_bieu#0,train
+lập lịch học kỳ này cho mình,xep_thoi_khoa_bieu,chuan,xep_thoi_khoa_bieu#1,test
+à lập lịch học kỳ này cho mình nhé,xep_thoi_khoa_bieu,co_dem,xep_thoi_khoa_bieu#1,test
+lap lich hoc ky nay cho minh,xep_thoi_khoa_bieu,khong_dau,xep_thoi_khoa_bieu#1,test
+lap lich hoc ki nay cho mk,xep_thoi_khoa_bieu,viet_tat,xep_thoi_khoa_bieu#1,test
+sắp xếp các môn không trùng lịch giúp mình,xep_thoi_khoa_bieu,chuan,xep_thoi_khoa_bieu#2,train
+ê sắp xếp các môn không trùng lịch giúp mình ạ,xep_thoi_khoa_bieu,co_dem,xep_thoi_khoa_bieu#2,train
+sap xep cac mon khong trung lich giup minh,xep_thoi_khoa_bieu,khong_dau,xep_thoi_khoa_bieu#2,train
+sap xep cac mon khong trung lich giup mk,xep_thoi_khoa_bieu,viet_tat,xep_thoi_khoa_bieu#2,train
+mình muốn thời khóa biểu không bị trùng,xep_thoi_khoa_bieu,chuan,xep_thoi_khoa_bieu#3,train
+này mình muốn thời khóa biểu không bị trùng nhé,xep_thoi_khoa_bieu,co_dem,xep_thoi_khoa_bieu#3,train
+minh muon thoi khoa bieu khong bi trung,xep_thoi_khoa_bieu,khong_dau,xep_thoi_khoa_bieu#3,train
+mình muốn tkb ko bị trùng,xep_thoi_khoa_bieu,viet_tat,xep_thoi_khoa_bieu#3,train
+xếp lịch cho mình sao cho được nghỉ thứ 7,xep_thoi_khoa_bieu,chuan,xep_thoi_khoa_bieu#4,train
+bạn ơi xếp lịch cho mình sao cho được nghỉ thứ 7 giúp mình với,xep_thoi_khoa_bieu,co_dem,xep_thoi_khoa_bieu#4,train
+xep lich cho minh sao cho duoc nghi thu 7,xep_thoi_khoa_bieu,khong_dau,xep_thoi_khoa_bieu#4,train
+xếp lịch cho mk sao cho được nghỉ thứ 7,xep_thoi_khoa_bieu,viet_tat,xep_thoi_khoa_bieu#4,train
+làm thời khóa biểu cho mình với các môn vừa gợi ý,xep_thoi_khoa_bieu,chuan,xep_thoi_khoa_bieu#5,train
+"mình thắc mắc, làm thời khóa biểu cho mình với các môn vừa gợi ý",xep_thoi_khoa_bieu,co_dem,xep_thoi_khoa_bieu#5,train
+lam thoi khoa bieu cho minh voi cac mon vua goi y,xep_thoi_khoa_bieu,khong_dau,xep_thoi_khoa_bieu#5,train
+lam tkb cho minh voi cac mon vua goi y,xep_thoi_khoa_bieu,viet_tat,xep_thoi_khoa_bieu#5,train
+"mình muốn học buổi sáng, xếp giúp mình",xep_thoi_khoa_bieu,chuan,xep_thoi_khoa_bieu#6,test
+"này mình muốn học buổi sáng, xếp giúp mình ạ",xep_thoi_khoa_bieu,co_dem,xep_thoi_khoa_bieu#6,test
+"minh muon hoc buoi sang, xep giup minh",xep_thoi_khoa_bieu,khong_dau,xep_thoi_khoa_bieu#6,test
+"mk muon hoc buoi sang, xep giup mk",xep_thoi_khoa_bieu,viet_tat,xep_thoi_khoa_bieu#6,test
+tạo thời khóa biểu cho mình đi,xep_thoi_khoa_bieu,chuan,xep_thoi_khoa_bieu#7,train
+"cho mình hỏi, tạo thời khóa biểu cho mình đi đi",xep_thoi_khoa_bieu,co_dem,xep_thoi_khoa_bieu#7,train
+tao thoi khoa bieu cho minh di,xep_thoi_khoa_bieu,khong_dau,xep_thoi_khoa_bieu#7,train
+tao tkb cho mk di,xep_thoi_khoa_bieu,viet_tat,xep_thoi_khoa_bieu#7,train
+xếp lớp cho vật lý 1 và Giải tích 1 giúp mình,xep_thoi_khoa_bieu,chuan,xep_thoi_khoa_bieu#8,train
+"cho mình hỏi, xếp lớp cho hệ điều hành và kiến trúc máy tính giúp mình nha",xep_thoi_khoa_bieu,co_dem,xep_thoi_khoa_bieu#8,train
+xep lop cho triet hoc Mac Lenin va thi giac may tinh giup minh,xep_thoi_khoa_bieu,khong_dau,xep_thoi_khoa_bieu#8,train
+xếp lớp cho điện toán đám mây và tư tưởng Hồ Chí Minh giúp mk,xep_thoi_khoa_bieu,viet_tat,xep_thoi_khoa_bieu#8,train
+giúp mình chọn lớp để không trùng giờ,xep_thoi_khoa_bieu,chuan,xep_thoi_khoa_bieu#9,train
+giúp mình chọn lớp để không trùng giờ nha,xep_thoi_khoa_bieu,co_dem,xep_thoi_khoa_bieu#9,train
+giup minh chon lop de khong trung gio,xep_thoi_khoa_bieu,khong_dau,xep_thoi_khoa_bieu#9,train
+giúp mk chọn lớp để ko trùng giờ,xep_thoi_khoa_bieu,viet_tat,xep_thoi_khoa_bieu#9,train
+lên lịch học cả tuần giúp mình,xep_thoi_khoa_bieu,chuan,xep_thoi_khoa_bieu#10,train
+ê lên lịch học cả tuần giúp mình ạ,xep_thoi_khoa_bieu,co_dem,xep_thoi_khoa_bieu#10,train
+len lich hoc ca tuan giup minh,xep_thoi_khoa_bieu,khong_dau,xep_thoi_khoa_bieu#10,train
+lên lịch học cả tuần giúp mk,xep_thoi_khoa_bieu,viet_tat,xep_thoi_khoa_bieu#10,train
+bạn xếp lịch giúp mình được không,xep_thoi_khoa_bieu,chuan,xep_thoi_khoa_bieu#11,train
+bạn xếp lịch giúp mình được không đi,xep_thoi_khoa_bieu,co_dem,xep_thoi_khoa_bieu#11,train
+ban xep lich giup minh duoc khong,xep_thoi_khoa_bieu,khong_dau,xep_thoi_khoa_bieu#11,train
+b xep lich giup minh duoc ko,xep_thoi_khoa_bieu,viet_tat,xep_thoi_khoa_bieu#11,train
+mình muốn dồn lịch học vào ít ngày nhất,xep_thoi_khoa_bieu,chuan,xep_thoi_khoa_bieu#12,train
+à mình muốn dồn lịch học vào ít ngày nhất,xep_thoi_khoa_bieu,co_dem,xep_thoi_khoa_bieu#12,train
+minh muon don lich hoc vao it ngay nhat,xep_thoi_khoa_bieu,khong_dau,xep_thoi_khoa_bieu#12,train
+mk muốn dồn lịch học vào ít ngày nhất,xep_thoi_khoa_bieu,viet_tat,xep_thoi_khoa_bieu#12,train
+sắp xếp thời khóa biểu tối ưu cho mình,xep_thoi_khoa_bieu,chuan,xep_thoi_khoa_bieu#13,train
+bạn ơi sắp xếp thời khóa biểu tối ưu cho mình nha,xep_thoi_khoa_bieu,co_dem,xep_thoi_khoa_bieu#13,train
+sap xep thoi khoa bieu toi uu cho minh,xep_thoi_khoa_bieu,khong_dau,xep_thoi_khoa_bieu#13,train
+sắp xếp tkb tối ưu cho mk,xep_thoi_khoa_bieu,viet_tat,xep_thoi_khoa_bieu#13,train
+"mình muốn lịch học gọn, ít phải đi lại",xep_thoi_khoa_bieu,chuan,xep_thoi_khoa_bieu#14,train
+"ê mình muốn lịch học gọn, ít phải đi lại với",xep_thoi_khoa_bieu,co_dem,xep_thoi_khoa_bieu#14,train
+"minh muon lich hoc gon, it phai di lai",xep_thoi_khoa_bieu,khong_dau,xep_thoi_khoa_bieu#14,train
+"mk muốn lịch học gọn, ít phải đi lại",xep_thoi_khoa_bieu,viet_tat,xep_thoi_khoa_bieu#14,train
+xếp lịch tránh học buổi chiều giúp mình,xep_thoi_khoa_bieu,chuan,xep_thoi_khoa_bieu#15,train
+à xếp lịch tránh học buổi chiều giúp mình,xep_thoi_khoa_bieu,co_dem,xep_thoi_khoa_bieu#15,train
+xep lich tranh hoc buoi chieu giup minh,xep_thoi_khoa_bieu,khong_dau,xep_thoi_khoa_bieu#15,train
+mình đi làm thêm buổi tối nên xếp lịch ban ngày nhé,xep_thoi_khoa_bieu,chuan,xep_thoi_khoa_bieu#16,train
+"cho mình hỏi, mình đi làm thêm buổi tối nên xếp lịch ban ngày nhé",xep_thoi_khoa_bieu,co_dem,xep_thoi_khoa_bieu#16,train
+minh di lam them buoi toi nen xep lich ban ngay nhe,xep_thoi_khoa_bieu,khong_dau,xep_thoi_khoa_bieu#16,train
+lập thời khóa biểu cho các môn mình sắp đăng ký,xep_thoi_khoa_bieu,chuan,xep_thoi_khoa_bieu#17,train
+"mình thắc mắc, lập thời khóa biểu cho các môn mình sắp đăng ký",xep_thoi_khoa_bieu,co_dem,xep_thoi_khoa_bieu#17,train
+lap thoi khoa bieu cho cac mon minh sap dang ky,xep_thoi_khoa_bieu,khong_dau,xep_thoi_khoa_bieu#17,train
+lập tkb cho các môn mk sắp đăng ký,xep_thoi_khoa_bieu,viet_tat,xep_thoi_khoa_bieu#17,train
+làm giúp mình lịch học kỳ này không bị trùng tiết,xep_thoi_khoa_bieu,chuan,xep_thoi_khoa_bieu#18,test
+ê làm giúp mình lịch học kỳ này không bị trùng tiết,xep_thoi_khoa_bieu,co_dem,xep_thoi_khoa_bieu#18,test
+lam giup minh lich hoc ky nay khong bi trung tiet,xep_thoi_khoa_bieu,khong_dau,xep_thoi_khoa_bieu#18,test
+làm giúp mk lịch học kì này ko bị trùng tiết,xep_thoi_khoa_bieu,viet_tat,xep_thoi_khoa_bieu#18,test
+"xếp học máy, trí tuệ nhân tạo và kinh tế lượng vào lịch giúp mình",xep_thoi_khoa_bieu,chuan,xep_thoi_khoa_bieu#19,train
+"ê xếp mạng máy tính, đại số tuyến tính và trí tuệ nhân tạo vào lịch giúp mình",xep_thoi_khoa_bieu,co_dem,xep_thoi_khoa_bieu#19,train
+"xep thiet ke luan ly so, lap trinh nang cao va CSE3050 vao lich giup minh",xep_thoi_khoa_bieu,khong_dau,xep_thoi_khoa_bieu#19,train
+"xếp AET2014, trí tuệ nhân tạo và cấu trúc dữ liệu vào lịch giúp mình",xep_thoi_khoa_bieu,viet_tat,xep_thoi_khoa_bieu#19,train
+"mình muốn nghỉ thứ 6, xếp lịch giúp mình",xep_thoi_khoa_bieu,chuan,xep_thoi_khoa_bieu#20,train
+"à mình muốn nghỉ thứ 6, xếp lịch giúp mình ạ",xep_thoi_khoa_bieu,co_dem,xep_thoi_khoa_bieu#20,train
+"minh muon nghi thu 6, xep lich giup minh",xep_thoi_khoa_bieu,khong_dau,xep_thoi_khoa_bieu#20,train
+"mk muốn nghỉ thứ 6, xếp lịch giúp mk",xep_thoi_khoa_bieu,viet_tat,xep_thoi_khoa_bieu#20,train
+cho mình một thời khóa biểu hợp lý,xep_thoi_khoa_bieu,chuan,xep_thoi_khoa_bieu#21,train
+này cho mình một thời khóa biểu hợp lý nha,xep_thoi_khoa_bieu,co_dem,xep_thoi_khoa_bieu#21,train
+cho minh mot thoi khoa bieu hop ly,xep_thoi_khoa_bieu,khong_dau,xep_thoi_khoa_bieu#21,train
+tự động chọn lớp giúp mình luôn,xep_thoi_khoa_bieu,chuan,xep_thoi_khoa_bieu#22,test
+à tự động chọn lớp giúp mình luôn ạ,xep_thoi_khoa_bieu,co_dem,xep_thoi_khoa_bieu#22,test
+tu dong chon lop giup minh luon,xep_thoi_khoa_bieu,khong_dau,xep_thoi_khoa_bieu#22,test
+tu dong chon lop giup mk luon,xep_thoi_khoa_bieu,viet_tat,xep_thoi_khoa_bieu#22,test
+bạn chọn lớp cho mình sao cho khỏi trùng nhé,xep_thoi_khoa_bieu,chuan,xep_thoi_khoa_bieu#23,train
+bạn chọn lớp cho mình sao cho khỏi trùng nhé đi,xep_thoi_khoa_bieu,co_dem,xep_thoi_khoa_bieu#23,train
+ban chon lop cho minh sao cho khoi trung nhe,xep_thoi_khoa_bieu,khong_dau,xep_thoi_khoa_bieu#23,train
+ban chon lop cho mk sao cho khoi trung nhe,xep_thoi_khoa_bieu,viet_tat,xep_thoi_khoa_bieu#23,train
+mình cần lịch học không có tiết sáng sớm,xep_thoi_khoa_bieu,chuan,xep_thoi_khoa_bieu#24,test
+này mình cần lịch học không có tiết sáng sớm ạ,xep_thoi_khoa_bieu,co_dem,xep_thoi_khoa_bieu#24,test
+minh can lich hoc khong co tiet sang som,xep_thoi_khoa_bieu,khong_dau,xep_thoi_khoa_bieu#24,test
+mk cần lịch học ko có tiết sáng sớm,xep_thoi_khoa_bieu,viet_tat,xep_thoi_khoa_bieu#24,test
+xếp thời khóa biểu theo các môn bạn vừa gợi ý,xep_thoi_khoa_bieu,chuan,xep_thoi_khoa_bieu#25,test
+ê xếp thời khóa biểu theo các môn bạn vừa gợi ý với,xep_thoi_khoa_bieu,co_dem,xep_thoi_khoa_bieu#25,test
+xep thoi khoa bieu theo cac mon ban vua goi y,xep_thoi_khoa_bieu,khong_dau,xep_thoi_khoa_bieu#25,test
+xếp tkb theo các môn b vừa gợi ý,xep_thoi_khoa_bieu,viet_tat,xep_thoi_khoa_bieu#25,test
+lên thời khóa biểu giúp mình đi,xep_thoi_khoa_bieu,chuan,xep_thoi_khoa_bieu#26,train
+nhờ bạn: lên thời khóa biểu giúp mình đi với,xep_thoi_khoa_bieu,co_dem,xep_thoi_khoa_bieu#26,train
+len thoi khoa bieu giup minh di,xep_thoi_khoa_bieu,khong_dau,xep_thoi_khoa_bieu#26,train
+lên tkb giúp mình đi,xep_thoi_khoa_bieu,viet_tat,xep_thoi_khoa_bieu#26,train
+"mình muốn học dồn vào đầu tuần, xếp giúp mình",xep_thoi_khoa_bieu,chuan,xep_thoi_khoa_bieu#27,train
+"mình muốn học dồn vào đầu tuần, xếp giúp mình đi",xep_thoi_khoa_bieu,co_dem,xep_thoi_khoa_bieu#27,train
+"minh muon hoc don vao dau tuan, xep giup minh",xep_thoi_khoa_bieu,khong_dau,xep_thoi_khoa_bieu#27,train
+"mk muốn học dồn vào đầu tuần, xếp giúp mk",xep_thoi_khoa_bieu,viet_tat,xep_thoi_khoa_bieu#27,train
+cho mình xem thời khóa biểu dự kiến,xep_thoi_khoa_bieu,chuan,xep_thoi_khoa_bieu#28,train
+này cho mình xem thời khóa biểu dự kiến nhé,xep_thoi_khoa_bieu,co_dem,xep_thoi_khoa_bieu#28,train
+cho minh xem thoi khoa bieu du kien,xep_thoi_khoa_bieu,khong_dau,xep_thoi_khoa_bieu#28,train
+cho mình xem tkb dự kiến,xep_thoi_khoa_bieu,viet_tat,xep_thoi_khoa_bieu#28,train
+chọn lớp nào để lịch của mình không đụng nhau,xep_thoi_khoa_bieu,chuan,xep_thoi_khoa_bieu#29,train
+"mình thắc mắc, chọn lớp nào để lịch của mình không đụng nhau đi",xep_thoi_khoa_bieu,co_dem,xep_thoi_khoa_bieu#29,train
+chon lop nao de lich cua minh khong dung nhau,xep_thoi_khoa_bieu,khong_dau,xep_thoi_khoa_bieu#29,train
+chon lop nao de lich cua mk khong dung nhau,xep_thoi_khoa_bieu,viet_tat,xep_thoi_khoa_bieu#29,train
+ghép lịch học cho mình với,xep_thoi_khoa_bieu,chuan,xep_thoi_khoa_bieu#30,train
+ghép lịch học cho mình với với,xep_thoi_khoa_bieu,co_dem,xep_thoi_khoa_bieu#30,train
+ghep lich hoc cho minh voi,xep_thoi_khoa_bieu,khong_dau,xep_thoi_khoa_bieu#30,train
+ghép lịch học cho mk vs,xep_thoi_khoa_bieu,viet_tat,xep_thoi_khoa_bieu#30,train
+giúp mình phân lớp cho các môn trên,xep_thoi_khoa_bieu,chuan,xep_thoi_khoa_bieu#31,train
+xin hỏi giúp mình phân lớp cho các môn trên với,xep_thoi_khoa_bieu,co_dem,xep_thoi_khoa_bieu#31,train
+giup minh phan lop cho cac mon tren,xep_thoi_khoa_bieu,khong_dau,xep_thoi_khoa_bieu#31,train
+giúp mk phân lớp cho các môn trên,xep_thoi_khoa_bieu,viet_tat,xep_thoi_khoa_bieu#31,train
+mạng máy tính và công nghệ phần mềm có trùng lịch không,kiem_tra_lich,chuan,kiem_tra_lich#0,train
+xin hỏi tư tưởng Hồ Chí Minh và mạng máy tính có trùng lịch không nha,kiem_tra_lich,co_dem,kiem_tra_lich#0,train
+XSTK va cong nghe phan mem co trung lich khong,kiem_tra_lich,khong_dau,kiem_tra_lich#0,train
+tri tue nhan tao va kien truc may tinh co trung lich ko,kiem_tra_lich,viet_tat,kiem_tra_lich#0,train
+mình chọn lớp cơ sở dữ liệu nhóm 1 với CSE3050 nhóm 2 thì có bị trùng không,kiem_tra_lich,chuan,kiem_tra_lich#1,train
+"mình thắc mắc, mình chọn lớp an ninh thông tin nhóm 1 với cấu trúc dữ liệu nhóm 2 thì có bị trùng không nha",kiem_tra_lich,co_dem,kiem_tra_lich#1,train
+minh chon lop xac suat thong ke nhom 1 voi co so du lieu nhom 2 thi co bi trung khong,kiem_tra_lich,khong_dau,kiem_tra_lich#1,train
+mk chọn lớp công nghệ phần mềm nhóm 1 vs kiến trúc máy tính nhóm 2 thì có bị trùng ko,kiem_tra_lich,viet_tat,kiem_tra_lich#1,train
+kiểm tra giúp mình lịch này có trùng không,kiem_tra_lich,chuan,kiem_tra_lich#2,train
+à kiểm tra giúp mình lịch này có trùng không nhé,kiem_tra_lich,co_dem,kiem_tra_lich#2,train
+kiem tra giup minh lich nay co trung khong,kiem_tra_lich,khong_dau,kiem_tra_lich#2,train
+kiem tra giup mk lich nay co trung ko,kiem_tra_lich,viet_tat,kiem_tra_lich#2,train
+hai lớp này học cùng giờ à,kiem_tra_lich,chuan,kiem_tra_lich#3,train
+ê hai lớp này học cùng giờ à nhé,kiem_tra_lich,co_dem,kiem_tra_lich#3,train
+hai lop nay hoc cung gio a,kiem_tra_lich,khong_dau,kiem_tra_lich#3,train
+mình đăng ký hệ điều hành và thiết kế luận lý số cùng lúc được không,kiem_tra_lich,chuan,kiem_tra_lich#4,train
+mình đăng ký mạng máy tính và hệ điều hành cùng lúc được không ạ,kiem_tra_lich,co_dem,kiem_tra_lich#4,train
+minh dang ky Toan roi rac va kinh te luong cung luc duoc khong,kiem_tra_lich,khong_dau,kiem_tra_lich#4,train
+mình đăng ký lập trình nâng cao và đại số tuyến tính cùng lúc đc ko,kiem_tra_lich,viet_tat,kiem_tra_lich#4,train
+check lịch giúp mình xem có bị đụng giờ không,kiem_tra_lich,chuan,kiem_tra_lich#5,train
+"mình thắc mắc, check lịch giúp mình xem có bị đụng giờ không",kiem_tra_lich,co_dem,kiem_tra_lich#5,train
+check lich giup minh xem co bi dung gio khong,kiem_tra_lich,khong_dau,kiem_tra_lich#5,train
+check lịch giúp mk xem có bị đụng giờ ko,kiem_tra_lich,viet_tat,kiem_tra_lich#5,train
+thời khóa biểu của mình có vấn đề gì không,kiem_tra_lich,chuan,kiem_tra_lich#6,train
+xin hỏi thời khóa biểu của mình có vấn đề gì không với,kiem_tra_lich,co_dem,kiem_tra_lich#6,train
+thoi khoa bieu cua minh co van de gi khong,kiem_tra_lich,khong_dau,kiem_tra_lich#6,train
+tkb cua minh co van de gi ko,kiem_tra_lich,viet_tat,kiem_tra_lich#6,train
+mình chọn mấy lớp này ổn chưa,kiem_tra_lich,chuan,kiem_tra_lich#7,train
+"cho mình hỏi, mình chọn mấy lớp này ổn chưa đi",kiem_tra_lich,co_dem,kiem_tra_lich#7,train
+minh chon may lop nay on chua,kiem_tra_lich,khong_dau,kiem_tra_lich#7,train
+mk chọn mấy lớp này ổn chưa,kiem_tra_lich,viet_tat,kiem_tra_lich#7,train
+hai môn này có đụng tiết nhau không,kiem_tra_lich,chuan,kiem_tra_lich#8,train
+à hai môn này có đụng tiết nhau không giúp mình với,kiem_tra_lich,co_dem,kiem_tra_lich#8,train
+hai mon nay co dung tiet nhau khong,kiem_tra_lich,khong_dau,kiem_tra_lich#8,train
+hai mon nay co dung tiet nhau ko,kiem_tra_lich,viet_tat,kiem_tra_lich#8,train
+lựa chọn của mình có hợp lệ không,kiem_tra_lich,chuan,kiem_tra_lich#9,train
+xin hỏi lựa chọn của mình có hợp lệ không với,kiem_tra_lich,co_dem,kiem_tra_lich#9,train
+lua chon cua minh co hop le khong,kiem_tra_lich,khong_dau,kiem_tra_lich#9,train
+lựa chọn của mk có hợp lệ ko,kiem_tra_lich,viet_tat,kiem_tra_lich#9,train
+cơ sở dữ liệu với nhập môn lập trình học cùng buổi hả,kiem_tra_lich,chuan,kiem_tra_lich#10,train
+này Toán rời rạc với AET2014 học cùng buổi hả nhé,kiem_tra_lich,co_dem,kiem_tra_lich#10,train
+giai tich 2 voi he dieu hanh hoc cung buoi ha,kiem_tra_lich,khong_dau,kiem_tra_lich#10,train
+vat ly 1 vs cong nghe phan mem hoc cung buoi ha,kiem_tra_lich,viet_tat,kiem_tra_lich#10,train
+xem giúp mình lịch có bị chồng nhau không,kiem_tra_lich,chuan,kiem_tra_lich#11,train
+"mình thắc mắc, xem giúp mình lịch có bị chồng nhau không đi",kiem_tra_lich,co_dem,kiem_tra_lich#11,train
+xem giup minh lich co bi chong nhau khong,kiem_tra_lich,khong_dau,kiem_tra_lich#11,train
+xem giúp mk lịch có bị chồng nhau không,kiem_tra_lich,viet_tat,kiem_tra_lich#11,train
+mình đăng ký Giải tích 1 nhóm 1 và xác suất thống kê nhóm 3 có sao không,kiem_tra_lich,chuan,kiem_tra_lich#12,train
+xin hỏi mình đăng ký Giải tích 1 nhóm 1 và tiếng Anh B1 nhóm 3 có sao không,kiem_tra_lich,co_dem,kiem_tra_lich#12,train
+minh dang ky khoa hoc du lieu nhom 1 va CTDL nhom 3 co sao khong,kiem_tra_lich,khong_dau,kiem_tra_lich#12,train
+mình đăng ký Toán rời rạc nhóm 1 và lập trình nâng cao nhóm 3 có sao ko,kiem_tra_lich,viet_tat,kiem_tra_lich#12,train
+cho hỏi lớp nhập môn lập trình với lớp trí tuệ nhân tạo có trùng tiết không,kiem_tra_lich,chuan,kiem_tra_lich#13,train
+"cho mình hỏi, cho hỏi lớp đại số tuyến tính với lớp giải tích 2 có trùng tiết không với",kiem_tra_lich,co_dem,kiem_tra_lich#13,train
+cho hoi lop tri tue nhan tao voi lop giai tich 2 co trung tiet khong,kiem_tra_lich,khong_dau,kiem_tra_lich#13,train
+cho hỏi lớp cấu trúc dữ liệu vs lớp hệ điều hành có trùng tiết ko,kiem_tra_lich,viet_tat,kiem_tra_lich#13,train
+bạn xem giúp mình hai môn này có học trùng giờ không,kiem_tra_lich,chuan,kiem_tra_lich#14,train
+nhờ bạn: bạn xem giúp mình hai môn này có học trùng giờ không nhé,kiem_tra_lich,co_dem,kiem_tra_lich#14,train
+ban xem giup minh hai mon nay co hoc trung gio khong,kiem_tra_lich,khong_dau,kiem_tra_lich#14,train
+b xem giup mk hai mon nay co hoc trung gio khong,kiem_tra_lich,viet_tat,kiem_tra_lich#14,train
+xác suất thống kê và phát triển ứng dụng web có học cùng một lúc không,kiem_tra_lich,chuan,kiem_tra_lich#15,test
+xin hỏi CTDL và công nghệ phần mềm có học cùng một lúc không nhé,kiem_tra_lich,co_dem,kiem_tra_lich#15,test
+xac suat thong ke va Giai tich 1 co hoc cung mot luc khong,kiem_tra_lich,khong_dau,kiem_tra_lich#15,test
+kinh te luong va tri tue nhan tao co hoc cung mot luc ko,kiem_tra_lich,viet_tat,kiem_tra_lich#15,test
+lịch học của mình có bị đụng không,kiem_tra_lich,chuan,kiem_tra_lich#16,train
+này lịch học của mình có bị đụng không,kiem_tra_lich,co_dem,kiem_tra_lich#16,train
+lich hoc cua minh co bi dung khong,kiem_tra_lich,khong_dau,kiem_tra_lich#16,train
+lich hoc cua minh co bi dung ko,kiem_tra_lich,viet_tat,kiem_tra_lich#16,train
+"mình chọn xong rồi, kiểm tra giúp có vấn đề gì không",kiem_tra_lich,chuan,kiem_tra_lich#17,train
+"này mình chọn xong rồi, kiểm tra giúp có vấn đề gì không nha",kiem_tra_lich,co_dem,kiem_tra_lich#17,train
+"minh chon xong roi, kiem tra giup co van de gi khong",kiem_tra_lich,khong_dau,kiem_tra_lich#17,train
+"mk chọn xong r, kiểm tra giúp có vấn đề j không",kiem_tra_lich,viet_tat,kiem_tra_lich#17,train
+thử xem an ninh thông tin với CTDL đăng ký chung được không,kiem_tra_lich,chuan,kiem_tra_lich#18,train
+thử xem xác suất thống kê với kinh tế lượng đăng ký chung được không nha,kiem_tra_lich,co_dem,kiem_tra_lich#18,train
+thu xem lap trinh nang cao voi kinh te luong dang ky chung duoc khong,kiem_tra_lich,khong_dau,kiem_tra_lich#18,train
+thử xem công nghệ phần mềm vs trí tuệ nhân tạo đăng ký chung được ko,kiem_tra_lich,viet_tat,kiem_tra_lich#18,train
+lịch mình chọn có hợp lệ không,kiem_tra_lich,chuan,kiem_tra_lich#19,train
+nhờ bạn: lịch mình chọn có hợp lệ không nha,kiem_tra_lich,co_dem,kiem_tra_lich#19,train
+lich minh chon co hop le khong,kiem_tra_lich,khong_dau,kiem_tra_lich#19,train
+hai lớp này có chung tiết nào không,kiem_tra_lich,chuan,kiem_tra_lich#20,train
+nhờ bạn: hai lớp này có chung tiết nào không nha,kiem_tra_lich,co_dem,kiem_tra_lich#20,train
+hai lop nay co chung tiet nao khong,kiem_tra_lich,khong_dau,kiem_tra_lich#20,train
+hai lớp này có chung tiết nào ko,kiem_tra_lich,viet_tat,kiem_tra_lich#20,train
+"mình sợ bị trùng lịch, bạn kiểm tra giúp",kiem_tra_lich,chuan,kiem_tra_lich#21,test
+"mình sợ bị trùng lịch, bạn kiểm tra giúp ạ",kiem_tra_lich,co_dem,kiem_tra_lich#21,test
+"minh so bi trung lich, ban kiem tra giup",kiem_tra_lich,khong_dau,kiem_tra_lich#21,test
+"mình sợ bị trùng lịch, b kiểm tra giúp",kiem_tra_lich,viet_tat,kiem_tra_lich#21,test
+kiểm tra xem mình đăng ký những môn này có xung đột không,kiem_tra_lich,chuan,kiem_tra_lich#22,test
+kiem tra xem minh dang ky nhung mon nay co xung dot khong,kiem_tra_lich,khong_dau,kiem_tra_lich#22,test
+kiểm tra xem mk đăng ký nhg môn này có xung đột ko,kiem_tra_lich,viet_tat,kiem_tra_lich#22,test
+"an ninh thông tin học thứ 2 còn XSTK cũng thứ 2, có trùng không",kiem_tra_lich,chuan,kiem_tra_lich#23,test
+"à triết học Mác Lênin học thứ 2 còn mạng máy tính cũng thứ 2, có trùng không",kiem_tra_lich,co_dem,kiem_tra_lich#23,test
+"dien toan dam may hoc thu 2 con tri tue nhan tao cung thu 2, co trung khong",kiem_tra_lich,khong_dau,kiem_tra_lich#23,test
+"phat trien ung dung web hoc thu 2 con Giai tich 1 cung thu 2, co trung khong",kiem_tra_lich,viet_tat,kiem_tra_lich#23,test
+cho mình hỏi lớp này và lớp kia có bị chồng giờ không,kiem_tra_lich,chuan,kiem_tra_lich#24,train
+cho minh hoi lop nay va lop kia co bi chong gio khong,kiem_tra_lich,khong_dau,kiem_tra_lich#24,train
+cho mk hỏi lớp này và lớp kia có bị chồng giờ không,kiem_tra_lich,viet_tat,kiem_tra_lich#24,train
+check trùng lịch giúp mình,kiem_tra_lich,chuan,kiem_tra_lich#25,test
+check trùng lịch giúp mình nhé,kiem_tra_lich,co_dem,kiem_tra_lich#25,test
+check trung lich giup minh,kiem_tra_lich,khong_dau,kiem_tra_lich#25,test
+check trùng lịch giúp mk,kiem_tra_lich,viet_tat,kiem_tra_lich#25,test
+mình thêm vật lý 1 vào thì có bị trùng không,kiem_tra_lich,chuan,kiem_tra_lich#26,train
+à mình thêm trí tuệ nhân tạo vào thì có bị trùng không,kiem_tra_lich,co_dem,kiem_tra_lich#26,train
+minh them XSTK vao thi co bi trung khong,kiem_tra_lich,khong_dau,kiem_tra_lich#26,train
+mk thêm giải tích 2 vào thì có bị trùng ko,kiem_tra_lich,viet_tat,kiem_tra_lich#26,train
+lịch học của mình ổn không,kiem_tra_lich,chuan,kiem_tra_lich#27,train
+ê lịch học của mình ổn không nhé,kiem_tra_lich,co_dem,kiem_tra_lich#27,train
+lich hoc cua minh on khong,kiem_tra_lich,khong_dau,kiem_tra_lich#27,train
+lich hoc cua minh on ko,kiem_tra_lich,viet_tat,kiem_tra_lich#27,train
+đăng ký mấy lớp này cùng nhau có được không,kiem_tra_lich,chuan,kiem_tra_lich#28,train
+"cho mình hỏi, đăng ký mấy lớp này cùng nhau có được không ạ",kiem_tra_lich,co_dem,kiem_tra_lich#28,train
+dang ky may lop nay cung nhau co duoc khong,kiem_tra_lich,khong_dau,kiem_tra_lich#28,train
+đăng ký mấy lớp này cùng nhau có đc không,kiem_tra_lich,viet_tat,kiem_tra_lich#28,train
+xem giúp mình có lớp nào bị đụng tiết không,kiem_tra_lich,chuan,kiem_tra_lich#29,test
+"mình thắc mắc, xem giúp mình có lớp nào bị đụng tiết không nha",kiem_tra_lich,co_dem,kiem_tra_lich#29,test
+xem giup minh co lop nao bi dung tiet khong,kiem_tra_lich,khong_dau,kiem_tra_lich#29,test
+xem giúp mk có lớp nào bị đụng tiết không,kiem_tra_lich,viet_tat,kiem_tra_lich#29,test
+khoa học dữ liệu kỳ này có mở lớp không,hoi_lop_mo,chuan,hoi_lop_mo#0,train
+"cho mình hỏi, hệ điều hành kỳ này có mở lớp không",hoi_lop_mo,co_dem,hoi_lop_mo#0,train
+dai so tuyen tinh ky nay co mo lop khong,hoi_lop_mo,khong_dau,hoi_lop_mo#0,train
+thi giac may tinh ki nay co mo lop ko,hoi_lop_mo,viet_tat,hoi_lop_mo#0,train
+môn phát triển ứng dụng web học vào thứ mấy,hoi_lop_mo,chuan,hoi_lop_mo#1,train
+à môn tiếng Anh B1 học vào thứ mấy giúp mình với,hoi_lop_mo,co_dem,hoi_lop_mo#1,train
+mon giai tich 2 hoc vao thu may,hoi_lop_mo,khong_dau,hoi_lop_mo#1,train
+mon nhap mon lap trinh hoc vao thu may,hoi_lop_mo,viet_tat,hoi_lop_mo#1,train
+trí tuệ nhân tạo có những nhóm nào,hoi_lop_mo,chuan,hoi_lop_mo#2,test
+bạn ơi công nghệ phần mềm có những nhóm nào nha,hoi_lop_mo,co_dem,hoi_lop_mo#2,test
+khoa hoc du lieu co nhung nhom nao,hoi_lop_mo,khong_dau,hoi_lop_mo#2,test
+tieng Anh B1 co nhung nhom nao,hoi_lop_mo,viet_tat,hoi_lop_mo#2,test
+lớp phát triển ứng dụng web còn chỗ không,hoi_lop_mo,chuan,hoi_lop_mo#3,train
+"cho mình hỏi, lớp học máy còn chỗ không với",hoi_lop_mo,co_dem,hoi_lop_mo#3,train
+lop thi giac may tinh con cho khong,hoi_lop_mo,khong_dau,hoi_lop_mo#3,train
+lớp XSTK còn chỗ không,hoi_lop_mo,viet_tat,hoi_lop_mo#3,train
+kỳ này cấu trúc dữ liệu có bao nhiêu lớp,hoi_lop_mo,chuan,hoi_lop_mo#4,train
+xin hỏi kỳ này CSE3050 có bao nhiêu lớp giúp mình với,hoi_lop_mo,co_dem,hoi_lop_mo#4,train
+ky nay dien toan dam may co bao nhieu lop,hoi_lop_mo,khong_dau,hoi_lop_mo#4,train
+ki nay thi giac may tinh co bao nhieu lop,hoi_lop_mo,viet_tat,hoi_lop_mo#4,train
+cho mình xem lịch học của xác suất thống kê,hoi_lop_mo,chuan,hoi_lop_mo#5,train
+này cho mình xem lịch học của an ninh thông tin nhé,hoi_lop_mo,co_dem,hoi_lop_mo#5,train
+cho minh xem lich hoc cua xac suat thong ke,hoi_lop_mo,khong_dau,hoi_lop_mo#5,train
+cho mk xem lich hoc cua kien truc may tinh,hoi_lop_mo,viet_tat,hoi_lop_mo#5,train
+công nghệ phần mềm học tiết mấy,hoi_lop_mo,chuan,hoi_lop_mo#6,train
+nhờ bạn: thị giác máy tính học tiết mấy nhé,hoi_lop_mo,co_dem,hoi_lop_mo#6,train
+Toan roi rac hoc tiet may,hoi_lop_mo,khong_dau,hoi_lop_mo#6,train
+cơ sở dữ liệu học tiết mấy,hoi_lop_mo,viet_tat,hoi_lop_mo#6,train
+"mình muốn đăng ký thiết kế luận lý số, có lớp nào còn slot không",hoi_lop_mo,chuan,hoi_lop_mo#7,train
+"bạn ơi mình muốn đăng ký CSE3050, có lớp nào còn slot không nha",hoi_lop_mo,co_dem,hoi_lop_mo#7,train
+"minh muon dang ky kien truc may tinh, co lop nao con slot khong",hoi_lop_mo,khong_dau,hoi_lop_mo#7,train
+"mk muốn đăng ký nhập môn lập trình, có lớp nào còn slot ko",hoi_lop_mo,viet_tat,hoi_lop_mo#7,train
+Toán rời rạc học ở phòng nào,hoi_lop_mo,chuan,hoi_lop_mo#8,train
+kinh tế lượng học ở phòng nào,hoi_lop_mo,co_dem,hoi_lop_mo#8,train
+AET2014 hoc o phong nao,hoi_lop_mo,khong_dau,hoi_lop_mo#8,train
+hệ điều hành học ở phòng nào,hoi_lop_mo,viet_tat,hoi_lop_mo#8,train
+có lớp AET2014 buổi sáng không,hoi_lop_mo,chuan,hoi_lop_mo#9,train
+có lớp công nghệ phần mềm buổi sáng không,hoi_lop_mo,co_dem,hoi_lop_mo#9,train
+co lop khoa hoc du lieu buoi sang khong,hoi_lop_mo,khong_dau,hoi_lop_mo#9,train
+học máy mở những lớp nào,hoi_lop_mo,chuan,hoi_lop_mo#10,train
+xin hỏi AET2014 mở những lớp nào giúp mình với,hoi_lop_mo,co_dem,hoi_lop_mo#10,train
+thiet ke luan ly so mo nhung lop nao,hoi_lop_mo,khong_dau,hoi_lop_mo#10,train
+kinh tế lượng mở nhg lớp nào,hoi_lop_mo,viet_tat,hoi_lop_mo#10,train
+tìm lớp xác suất thống kê giúp mình,hoi_lop_mo,chuan,hoi_lop_mo#11,train
+nhờ bạn: tìm lớp trí tuệ nhân tạo giúp mình đi,hoi_lop_mo,co_dem,hoi_lop_mo#11,train
+tim lop cau truc du lieu giup minh,hoi_lop_mo,khong_dau,hoi_lop_mo#11,train
+tim lop dien toan dam may giup mk,hoi_lop_mo,viet_tat,hoi_lop_mo#11,train
+kỳ này trường mở an ninh thông tin chưa,hoi_lop_mo,chuan,hoi_lop_mo#12,test
+kỳ này trường mở cấu trúc dữ liệu chưa đi,hoi_lop_mo,co_dem,hoi_lop_mo#12,test
+ky nay truong mo xac suat thong ke chua,hoi_lop_mo,khong_dau,hoi_lop_mo#12,test
+kì này trường mở kiến trúc máy tính chưa,hoi_lop_mo,viet_tat,hoi_lop_mo#12,test
+có lớp xác suất thống kê nào còn trống không,hoi_lop_mo,chuan,hoi_lop_mo#13,train
+à có lớp trí tuệ nhân tạo nào còn trống không,hoi_lop_mo,co_dem,hoi_lop_mo#13,train
+co lop hoc may nao con trong khong,hoi_lop_mo,khong_dau,hoi_lop_mo#13,train
+co lop tieng Anh B1 nao con trong ko,hoi_lop_mo,viet_tat,hoi_lop_mo#13,train
+triết học Mác Lênin nhóm 2 học thứ mấy,hoi_lop_mo,chuan,hoi_lop_mo#14,train
+"cho mình hỏi, vật lý 1 nhóm 2 học thứ mấy",hoi_lop_mo,co_dem,hoi_lop_mo#14,train
+he dieu hanh nhom 2 hoc thu may,hoi_lop_mo,khong_dau,hoi_lop_mo#14,train
+cơ sở dữ liệu nhóm 2 học thứ mấy,hoi_lop_mo,viet_tat,hoi_lop_mo#14,train
+mình cần tìm lớp vật lý 1,hoi_lop_mo,chuan,hoi_lop_mo#15,train
+ê mình cần tìm lớp phát triển ứng dụng web đi,hoi_lop_mo,co_dem,hoi_lop_mo#15,train
+minh can tim lop tu tuong Ho Chi Minh,hoi_lop_mo,khong_dau,hoi_lop_mo#15,train
+minh can tim lop dai so tuyen tinh,hoi_lop_mo,viet_tat,hoi_lop_mo#15,train
+liệt kê các lớp kiến trúc máy tính giúp mình,hoi_lop_mo,chuan,hoi_lop_mo#16,train
+liet ke cac lop CSE3050 giup minh,hoi_lop_mo,khong_dau,hoi_lop_mo#16,train
+liệt kê các lớp Giải tích 1 giúp mk,hoi_lop_mo,viet_tat,hoi_lop_mo#16,train
+lớp Toán rời rạc học vào buổi nào,hoi_lop_mo,chuan,hoi_lop_mo#17,train
+lớp đại số tuyến tính học vào buổi nào đi,hoi_lop_mo,co_dem,hoi_lop_mo#17,train
+lop phat trien ung dung web hoc vao buoi nao,hoi_lop_mo,khong_dau,hoi_lop_mo#17,train
+lop triet hoc Mac Lenin hoc vao buoi nao,hoi_lop_mo,viet_tat,hoi_lop_mo#17,train
+kinh tế lượng có mấy nhóm,hoi_lop_mo,chuan,hoi_lop_mo#18,test
+khoa học dữ liệu có mấy nhóm với,hoi_lop_mo,co_dem,hoi_lop_mo#18,test
+co so du lieu co may nhom,hoi_lop_mo,khong_dau,hoi_lop_mo#18,test
+nhập môn lập trình có mấy nhóm,hoi_lop_mo,viet_tat,hoi_lop_mo#18,test
+môn AET2014 có lớp học thứ 7 không,hoi_lop_mo,chuan,hoi_lop_mo#19,train
+này môn giải tích 2 có lớp học thứ 7 không đi,hoi_lop_mo,co_dem,hoi_lop_mo#19,train
+mon mang may tinh co lop hoc thu 7 khong,hoi_lop_mo,khong_dau,hoi_lop_mo#19,train
+môn hệ điều hành có lớp học thứ 7 ko,hoi_lop_mo,viet_tat,hoi_lop_mo#19,train
+cho mình biết lịch các lớp phát triển ứng dụng web,hoi_lop_mo,chuan,hoi_lop_mo#20,train
+cho mình biết lịch các lớp thị giác máy tính,hoi_lop_mo,co_dem,hoi_lop_mo#20,train
+cho minh biet lich cac lop thiet ke luan ly so,hoi_lop_mo,khong_dau,hoi_lop_mo#20,train
+cho mk biet lich cac lop CTDL,hoi_lop_mo,viet_tat,hoi_lop_mo#20,train
+mạng máy tính còn bao nhiêu chỗ,hoi_lop_mo,chuan,hoi_lop_mo#21,train
+nhờ bạn: kiến trúc máy tính còn bao nhiêu chỗ đi,hoi_lop_mo,co_dem,hoi_lop_mo#21,train
+cong nghe phan mem con bao nhieu cho,hoi_lop_mo,khong_dau,hoi_lop_mo#21,train
+cấu trúc dữ liệu còn bao nhiêu chỗ,hoi_lop_mo,viet_tat,hoi_lop_mo#21,train
+lớp trí tuệ nhân tạo đầy chưa,hoi_lop_mo,chuan,hoi_lop_mo#22,test
+ê lớp tiếng Anh B1 đầy chưa ạ,hoi_lop_mo,co_dem,hoi_lop_mo#22,test
+lop giai tich 2 day chua,hoi_lop_mo,khong_dau,hoi_lop_mo#22,test
+lớp Toán rời rạc đầy chưa,hoi_lop_mo,viet_tat,hoi_lop_mo#22,test
+có lớp nào của CTDL học buổi chiều không,hoi_lop_mo,chuan,hoi_lop_mo#23,train
+ê có lớp nào của kiến trúc máy tính học buổi chiều không ạ,hoi_lop_mo,co_dem,hoi_lop_mo#23,train
+co lop nao cua tri tue nhan tao hoc buoi chieu khong,hoi_lop_mo,khong_dau,hoi_lop_mo#23,train
+có lớp nào của CSE3050 học buổi chiều ko,hoi_lop_mo,viet_tat,hoi_lop_mo#23,train
+tiếng Anh B1 nhóm 1 học phòng nào,hoi_lop_mo,chuan,hoi_lop_mo#24,train
+"cho mình hỏi, xác suất thống kê nhóm 1 học phòng nào nha",hoi_lop_mo,co_dem,hoi_lop_mo#24,train
+CSE3050 nhom 1 hoc phong nao,hoi_lop_mo,khong_dau,hoi_lop_mo#24,train
+giải tích 2 nhóm 1 học phòng nào,hoi_lop_mo,viet_tat,hoi_lop_mo#24,train
+kỳ này có mở môn mạng máy tính không vậy,hoi_lop_mo,chuan,hoi_lop_mo#25,train
+à kỳ này có mở môn giải tích 2 không vậy nha,hoi_lop_mo,co_dem,hoi_lop_mo#25,train
+ky nay co mo mon tieng Anh B1 khong vay,hoi_lop_mo,khong_dau,hoi_lop_mo#25,train
+ki nay co mo mon kien truc may tinh khong vay,hoi_lop_mo,viet_tat,hoi_lop_mo#25,train
+mình muốn xem danh sách lớp công nghệ phần mềm,hoi_lop_mo,chuan,hoi_lop_mo#26,train
+bạn ơi mình muốn xem danh sách lớp CTDL ạ,hoi_lop_mo,co_dem,hoi_lop_mo#26,train
+minh muon xem danh sach lop mang may tinh,hoi_lop_mo,khong_dau,hoi_lop_mo#26,train
+minh muon xem danh sach lop triet hoc Mac Lenin,hoi_lop_mo,viet_tat,hoi_lop_mo#26,train
+tư tưởng Hồ Chí Minh có lớp nào thứ 3 không,hoi_lop_mo,chuan,hoi_lop_mo#27,train
+"mình thắc mắc, hệ điều hành có lớp nào thứ 3 không ạ",hoi_lop_mo,co_dem,hoi_lop_mo#27,train
+cong nghe phan mem co lop nao thu 3 khong,hoi_lop_mo,khong_dau,hoi_lop_mo#27,train
+Giai tich 1 co lop nao thu 3 khong,hoi_lop_mo,viet_tat,hoi_lop_mo#27,train
+thông tin lớp thiết kế luận lý số kỳ này,hoi_lop_mo,chuan,hoi_lop_mo#28,test
+bạn ơi thông tin lớp Toán rời rạc kỳ này giúp mình với,hoi_lop_mo,co_dem,hoi_lop_mo#28,test
+thong tin lop cong nghe phan mem ky nay,hoi_lop_mo,khong_dau,hoi_lop_mo#28,test
+thông tin lớp hệ điều hành kỳ này,hoi_lop_mo,viet_tat,hoi_lop_mo#28,test
+học phát triển ứng dụng web thì đăng ký lớp nào được,hoi_lop_mo,chuan,hoi_lop_mo#29,train
+bạn ơi học thị giác máy tính thì đăng ký lớp nào được với,hoi_lop_mo,co_dem,hoi_lop_mo#29,train
+hoc kinh te luong thi dang ky lop nao duoc,hoi_lop_mo,khong_dau,hoi_lop_mo#29,train
+học trí tuệ nhân tạo thì đăng ký lớp nào đc,hoi_lop_mo,viet_tat,hoi_lop_mo#29,train
+còn slot nào của nhập môn lập trình không,hoi_lop_mo,chuan,hoi_lop_mo#30,test
+"cho mình hỏi, còn slot nào của kinh tế lượng không giúp mình với",hoi_lop_mo,co_dem,hoi_lop_mo#30,test
+con slot nao cua hoc may khong,hoi_lop_mo,khong_dau,hoi_lop_mo#30,test
+còn slot nào của kiến trúc máy tính ko,hoi_lop_mo,viet_tat,hoi_lop_mo#30,test
+mình đã học xong đại số tuyến tính,khai_bao_mon_da_dat,chuan,khai_bao_mon_da_dat#0,train
+à mình đã học xong AET2014,khai_bao_mon_da_dat,co_dem,khai_bao_mon_da_dat#0,train
+minh da hoc xong tri tue nhan tao,khai_bao_mon_da_dat,khong_dau,khai_bao_mon_da_dat#0,train
+mk đã học xong trí tuệ nhân tạo,khai_bao_mon_da_dat,viet_tat,khai_bao_mon_da_dat#0,train
+mình qua môn lập trình nâng cao rồi,khai_bao_mon_da_dat,chuan,khai_bao_mon_da_dat#1,train
+này mình qua môn đại số tuyến tính rồi nha,khai_bao_mon_da_dat,co_dem,khai_bao_mon_da_dat#1,train
+minh qua mon tu tuong Ho Chi Minh roi,khai_bao_mon_da_dat,khong_dau,khai_bao_mon_da_dat#1,train
+mk qua mon cau truc du lieu r,khai_bao_mon_da_dat,viet_tat,khai_bao_mon_da_dat#1,train
+mình đã đạt trí tuệ nhân tạo,khai_bao_mon_da_dat,chuan,khai_bao_mon_da_dat#2,train
+"mình thắc mắc, mình đã đạt XSTK ạ",khai_bao_mon_da_dat,co_dem,khai_bao_mon_da_dat#2,train
+minh da dat tieng Anh B1,khai_bao_mon_da_dat,khong_dau,khai_bao_mon_da_dat#2,train
+mình đã đạt phát triển ứng dụng web,khai_bao_mon_da_dat,viet_tat,khai_bao_mon_da_dat#2,train
+lập trình nâng cao mình học rồi,khai_bao_mon_da_dat,chuan,khai_bao_mon_da_dat#3,train
+nhờ bạn: AET2014 mình học rồi giúp mình với,khai_bao_mon_da_dat,co_dem,khai_bao_mon_da_dat#3,train
+co so du lieu minh hoc roi,khai_bao_mon_da_dat,khong_dau,khai_bao_mon_da_dat#3,train
+vật lý 1 mk học r,khai_bao_mon_da_dat,viet_tat,khai_bao_mon_da_dat#3,train
+mình hoàn thành CTDL và lập trình nâng cao rồi,khai_bao_mon_da_dat,chuan,khai_bao_mon_da_dat#4,test
+ê mình hoàn thành Giải tích 1 và tư tưởng Hồ Chí Minh rồi đi,khai_bao_mon_da_dat,co_dem,khai_bao_mon_da_dat#4,test
+minh hoan thanh tri tue nhan tao va an ninh thong tin roi,khai_bao_mon_da_dat,khong_dau,khai_bao_mon_da_dat#4,test
+mk hoàn thành điện toán đám mây và kinh tế lượng r,khai_bao_mon_da_dat,viet_tat,khai_bao_mon_da_dat#4,test
+mình pass trí tuệ nhân tạo,khai_bao_mon_da_dat,chuan,khai_bao_mon_da_dat#5,train
+"cho mình hỏi, mình pass cơ sở dữ liệu nhé",khai_bao_mon_da_dat,co_dem,khai_bao_mon_da_dat#5,train
+minh pass hoc may,khai_bao_mon_da_dat,khong_dau,khai_bao_mon_da_dat#5,train
+mk pass nhập môn lập trình,khai_bao_mon_da_dat,viet_tat,khai_bao_mon_da_dat#5,train
+em đã qua giải tích 2,khai_bao_mon_da_dat,chuan,khai_bao_mon_da_dat#6,train
+"cho mình hỏi, em đã qua đại số tuyến tính",khai_bao_mon_da_dat,co_dem,khai_bao_mon_da_dat#6,train
+em da qua phat trien ung dung web,khai_bao_mon_da_dat,khong_dau,khai_bao_mon_da_dat#6,train
+em đã qua tiếng Anh B1,khai_bao_mon_da_dat,viet_tat,khai_bao_mon_da_dat#6,train
+ghi nhận giúp mình là đã đạt vật lý 1,khai_bao_mon_da_dat,chuan,khai_bao_mon_da_dat#7,train
+này ghi nhận giúp mình là đã đạt XSTK ạ,khai_bao_mon_da_dat,co_dem,khai_bao_mon_da_dat#7,train
+ghi nhan giup minh la da dat co so du lieu,khai_bao_mon_da_dat,khong_dau,khai_bao_mon_da_dat#7,train
+ghi nhận giúp mk là đã đạt xác suất thống kê,khai_bao_mon_da_dat,viet_tat,khai_bao_mon_da_dat#7,train
+mình học xong kiến trúc máy tính từ kỳ trước,khai_bao_mon_da_dat,chuan,khai_bao_mon_da_dat#8,train
+xin hỏi mình học xong mạng máy tính từ kỳ trước ạ,khai_bao_mon_da_dat,co_dem,khai_bao_mon_da_dat#8,train
+minh hoc xong hoc may tu ky truoc,khai_bao_mon_da_dat,khong_dau,khai_bao_mon_da_dat#8,train
+minh hoc xong dai so tuyen tinh tu ki truoc,khai_bao_mon_da_dat,viet_tat,khai_bao_mon_da_dat#8,train
+an ninh thông tin thì mình học xong rồi,khai_bao_mon_da_dat,chuan,khai_bao_mon_da_dat#9,train
+CTDL thì mình học xong rồi giúp mình với,khai_bao_mon_da_dat,co_dem,khai_bao_mon_da_dat#9,train
+CTDL thi minh hoc xong roi,khai_bao_mon_da_dat,khong_dau,khai_bao_mon_da_dat#9,train
+triết học Mác Lênin thì mk học xong r,khai_bao_mon_da_dat,viet_tat,khai_bao_mon_da_dat#9,train
+mình đã có CTDL,khai_bao_mon_da_dat,chuan,khai_bao_mon_da_dat#10,train
+mình đã có công nghệ phần mềm đi,khai_bao_mon_da_dat,co_dem,khai_bao_mon_da_dat#10,train
+minh da co XSTK,khai_bao_mon_da_dat,khong_dau,khai_bao_mon_da_dat#10,train
+mk da co vat ly 1,khai_bao_mon_da_dat,viet_tat,khai_bao_mon_da_dat#10,train
+cập nhật là mình đã qua CTDL,khai_bao_mon_da_dat,chuan,khai_bao_mon_da_dat#11,train
+ê cập nhật là mình đã qua khoa học dữ liệu với,khai_bao_mon_da_dat,co_dem,khai_bao_mon_da_dat#11,train
+cap nhat la minh da qua mang may tinh,khai_bao_mon_da_dat,khong_dau,khai_bao_mon_da_dat#11,train
+cap nhat la minh da qua khoa hoc du lieu,khai_bao_mon_da_dat,viet_tat,khai_bao_mon_da_dat#11,train
+mình đã vượt qua công nghệ phần mềm,khai_bao_mon_da_dat,chuan,khai_bao_mon_da_dat#12,test
+à mình đã vượt qua trí tuệ nhân tạo đi,khai_bao_mon_da_dat,co_dem,khai_bao_mon_da_dat#12,test
+minh da vuot qua cau truc du lieu,khai_bao_mon_da_dat,khong_dau,khai_bao_mon_da_dat#12,test
+minh da vuot qua dien toan dam may,khai_bao_mon_da_dat,viet_tat,khai_bao_mon_da_dat#12,test
+thiết kế luận lý số mình đạt rồi,khai_bao_mon_da_dat,chuan,khai_bao_mon_da_dat#13,train
+xin hỏi trí tuệ nhân tạo mình đạt rồi với,khai_bao_mon_da_dat,co_dem,khai_bao_mon_da_dat#13,train
+co so du lieu minh dat roi,khai_bao_mon_da_dat,khong_dau,khai_bao_mon_da_dat#13,train
+khoa học dữ liệu mk đạt r,khai_bao_mon_da_dat,viet_tat,khai_bao_mon_da_dat#13,train
+môn lập trình nâng cao mình xong rồi,khai_bao_mon_da_dat,chuan,khai_bao_mon_da_dat#14,test
+ê môn AET2014 mình xong rồi ạ,khai_bao_mon_da_dat,co_dem,khai_bao_mon_da_dat#14,test
+mon xac suat thong ke minh xong roi,khai_bao_mon_da_dat,khong_dau,khai_bao_mon_da_dat#14,test
+mon dai so tuyen tinh mk xong r,khai_bao_mon_da_dat,viet_tat,khai_bao_mon_da_dat#14,test
+mình hoàn thành xong cơ sở dữ liệu rồi nhé,khai_bao_mon_da_dat,chuan,khai_bao_mon_da_dat#15,train
+này mình hoàn thành xong tư tưởng Hồ Chí Minh rồi nhé giúp mình với,khai_bao_mon_da_dat,co_dem,khai_bao_mon_da_dat#15,train
+minh hoan thanh xong phat trien ung dung web roi nhe,khai_bao_mon_da_dat,khong_dau,khai_bao_mon_da_dat#15,train
+mk hoan thanh xong CTDL r nhe,khai_bao_mon_da_dat,viet_tat,khai_bao_mon_da_dat#15,train
+mình học và qua AET2014 từ năm ngoái,khai_bao_mon_da_dat,chuan,khai_bao_mon_da_dat#16,train
+này mình học và qua học máy từ năm ngoái ạ,khai_bao_mon_da_dat,co_dem,khai_bao_mon_da_dat#16,train
+minh hoc va qua he dieu hanh tu nam ngoai,khai_bao_mon_da_dat,khong_dau,khai_bao_mon_da_dat#16,train
+mk học và qua cấu trúc dữ liệu từ năm ngoái,khai_bao_mon_da_dat,viet_tat,khai_bao_mon_da_dat#16,train
+em đạt công nghệ phần mềm rồi ạ,khai_bao_mon_da_dat,chuan,khai_bao_mon_da_dat#17,test
+nhờ bạn: em đạt tư tưởng Hồ Chí Minh rồi ạ ạ,khai_bao_mon_da_dat,co_dem,khai_bao_mon_da_dat#17,test
+em dat XSTK roi a,khai_bao_mon_da_dat,khong_dau,khai_bao_mon_da_dat#17,test
+em đạt khoa học dữ liệu r ạ,khai_bao_mon_da_dat,viet_tat,khai_bao_mon_da_dat#17,test
+mình đã có điểm đạt môn CTDL,khai_bao_mon_da_dat,chuan,khai_bao_mon_da_dat#18,train
+"mình thắc mắc, mình đã có điểm đạt môn xác suất thống kê",khai_bao_mon_da_dat,co_dem,khai_bao_mon_da_dat#18,train
+minh da co diem dat mon cong nghe phan mem,khai_bao_mon_da_dat,khong_dau,khai_bao_mon_da_dat#18,train
+mk đã có điểm đạt môn CTDL,khai_bao_mon_da_dat,viet_tat,khai_bao_mon_da_dat#18,train
+hệ điều hành và lập trình nâng cao mình qua hết rồi,khai_bao_mon_da_dat,chuan,khai_bao_mon_da_dat#19,train
+à cấu trúc dữ liệu và AET2014 mình qua hết rồi ạ,khai_bao_mon_da_dat,co_dem,khai_bao_mon_da_dat#19,train
+xac suat thong ke va an ninh thong tin minh qua het roi,khai_bao_mon_da_dat,khong_dau,khai_bao_mon_da_dat#19,train
+CTDL và Giải tích 1 mình qua hết r,khai_bao_mon_da_dat,viet_tat,khai_bao_mon_da_dat#19,train
+"mình thi xong kinh tế lượng, đậu rồi",khai_bao_mon_da_dat,chuan,khai_bao_mon_da_dat#20,test
+"cho mình hỏi, mình thi xong Giải tích 1, đậu rồi ạ",khai_bao_mon_da_dat,co_dem,khai_bao_mon_da_dat#20,test
+"minh thi xong an ninh thong tin, dau roi",khai_bao_mon_da_dat,khong_dau,khai_bao_mon_da_dat#20,test
+"mk thi xong CTDL, dau roi",khai_bao_mon_da_dat,viet_tat,khai_bao_mon_da_dat#20,test
+đánh dấu giúp mình là mạng máy tính đã hoàn thành,khai_bao_mon_da_dat,chuan,khai_bao_mon_da_dat#21,train
+à đánh dấu giúp mình là CSE3050 đã hoàn thành,khai_bao_mon_da_dat,co_dem,khai_bao_mon_da_dat#21,train
+danh dau giup minh la cong nghe phan mem da hoan thanh,khai_bao_mon_da_dat,khong_dau,khai_bao_mon_da_dat#21,train
+danh dau giup mk la CSE3050 da hoan thanh,khai_bao_mon_da_dat,viet_tat,khai_bao_mon_da_dat#21,train
+"mình đã học điện toán đám mây rồi, không cần học lại",khai_bao_mon_da_dat,chuan,khai_bao_mon_da_dat#22,train
+"à mình đã học công nghệ phần mềm rồi, không cần học lại ạ",khai_bao_mon_da_dat,co_dem,khai_bao_mon_da_dat#22,train
+"minh da hoc Giai tich 1 roi, khong can hoc lai",khai_bao_mon_da_dat,khong_dau,khai_bao_mon_da_dat#22,train
+"minh da hoc XSTK r, khong can hoc lai",khai_bao_mon_da_dat,viet_tat,khai_bao_mon_da_dat#22,train
+thêm CTDL vào danh sách môn mình đã qua,khai_bao_mon_da_dat,chuan,khai_bao_mon_da_dat#23,train
+ê thêm triết học Mác Lênin vào danh sách môn mình đã qua nhé,khai_bao_mon_da_dat,co_dem,khai_bao_mon_da_dat#23,train
+them tieng Anh B1 vao danh sach mon minh da qua,khai_bao_mon_da_dat,khong_dau,khai_bao_mon_da_dat#23,train
+them he dieu hanh vao danh sach mon mk da qua,khai_bao_mon_da_dat,viet_tat,khai_bao_mon_da_dat#23,train
+mình xong môn phát triển ứng dụng web rồi đó,khai_bao_mon_da_dat,chuan,khai_bao_mon_da_dat#24,train
+xin hỏi mình xong môn công nghệ phần mềm rồi đó nhé,khai_bao_mon_da_dat,co_dem,khai_bao_mon_da_dat#24,train
+minh xong mon dai so tuyen tinh roi do,khai_bao_mon_da_dat,khong_dau,khai_bao_mon_da_dat#24,train
+mk xong mon Toan roi rac r do,khai_bao_mon_da_dat,viet_tat,khai_bao_mon_da_dat#24,train
+CTDL mình đã đạt từ kỳ 6,khai_bao_mon_da_dat,chuan,khai_bao_mon_da_dat#25,train
+xin hỏi AET2014 mình đã đạt từ kỳ 3,khai_bao_mon_da_dat,co_dem,khai_bao_mon_da_dat#25,train
+he dieu hanh minh da dat tu ky 3,khai_bao_mon_da_dat,khong_dau,khai_bao_mon_da_dat#25,train
+nhap mon lap trinh mk da dat tu ki 6,khai_bao_mon_da_dat,viet_tat,khai_bao_mon_da_dat#25,train
+mình học được XSTK rồi,khai_bao_mon_da_dat,chuan,khai_bao_mon_da_dat#26,train
+nhờ bạn: mình học được phát triển ứng dụng web rồi nha,khai_bao_mon_da_dat,co_dem,khai_bao_mon_da_dat#26,train
+minh hoc duoc hoc may roi,khai_bao_mon_da_dat,khong_dau,khai_bao_mon_da_dat#26,train
+mk hoc dc dai so tuyen tinh r,khai_bao_mon_da_dat,viet_tat,khai_bao_mon_da_dat#26,train
+kỳ trước mình qua tư tưởng Hồ Chí Minh,khai_bao_mon_da_dat,chuan,khai_bao_mon_da_dat#27,train
+này kỳ trước mình qua cơ sở dữ liệu ạ,khai_bao_mon_da_dat,co_dem,khai_bao_mon_da_dat#27,train
+ky truoc minh qua dai so tuyen tinh,khai_bao_mon_da_dat,khong_dau,khai_bao_mon_da_dat#27,train
+kỳ trước mk qua XSTK,khai_bao_mon_da_dat,viet_tat,khai_bao_mon_da_dat#27,train
+ghi nhận mình đã hoàn thành điện toán đám mây,khai_bao_mon_da_dat,chuan,khai_bao_mon_da_dat#28,test
+bạn ơi ghi nhận mình đã hoàn thành triết học Mác Lênin,khai_bao_mon_da_dat,co_dem,khai_bao_mon_da_dat#28,test
+ghi nhan minh da hoan thanh thi giac may tinh,khai_bao_mon_da_dat,khong_dau,khai_bao_mon_da_dat#28,test
+ghi nhan mk da hoan thanh kinh te luong,khai_bao_mon_da_dat,viet_tat,khai_bao_mon_da_dat#28,test
+báo là mình đã đậu kiến trúc máy tính,khai_bao_mon_da_dat,chuan,khai_bao_mon_da_dat#29,train
+báo là mình đã đậu cơ sở dữ liệu ạ,khai_bao_mon_da_dat,co_dem,khai_bao_mon_da_dat#29,train
+bao la minh da dau thiet ke luan ly so,khai_bao_mon_da_dat,khong_dau,khai_bao_mon_da_dat#29,train
+bao la mk da dau vat ly 1,khai_bao_mon_da_dat,viet_tat,khai_bao_mon_da_dat#29,train
+mình bị rớt giải tích 2,khai_bao_mon_chua_dat,chuan,khai_bao_mon_chua_dat#0,train
+xin hỏi mình bị rớt thiết kế luận lý số giúp mình với,khai_bao_mon_chua_dat,co_dem,khai_bao_mon_chua_dat#0,train
+minh bi rot khoa hoc du lieu,khai_bao_mon_chua_dat,khong_dau,khai_bao_mon_chua_dat#0,train
+mk bi rot lap trinh nang cao,khai_bao_mon_chua_dat,viet_tat,khai_bao_mon_chua_dat#0,train
+mình trượt điện toán đám mây,khai_bao_mon_chua_dat,chuan,khai_bao_mon_chua_dat#1,train
+này mình trượt Giải tích 1,khai_bao_mon_chua_dat,co_dem,khai_bao_mon_chua_dat#1,train
+minh truot he dieu hanh,khai_bao_mon_chua_dat,khong_dau,khai_bao_mon_chua_dat#1,train
+mk trượt xác suất thống kê,khai_bao_mon_chua_dat,viet_tat,khai_bao_mon_chua_dat#1,train
+mình chưa qua môn kiến trúc máy tính,khai_bao_mon_chua_dat,chuan,khai_bao_mon_chua_dat#2,train
+mình chưa qua môn nhập môn lập trình nhé,khai_bao_mon_chua_dat,co_dem,khai_bao_mon_chua_dat#2,train
+minh chua qua mon nhap mon lap trinh,khai_bao_mon_chua_dat,khong_dau,khai_bao_mon_chua_dat#2,train
+mk chưa qua môn thiết kế luận lý số,khai_bao_mon_chua_dat,viet_tat,khai_bao_mon_chua_dat#2,train
+học máy mình chưa đạt,khai_bao_mon_chua_dat,chuan,khai_bao_mon_chua_dat#3,test
+này thị giác máy tính mình chưa đạt giúp mình với,khai_bao_mon_chua_dat,co_dem,khai_bao_mon_chua_dat#3,test
+thi giac may tinh minh chua dat,khai_bao_mon_chua_dat,khong_dau,khai_bao_mon_chua_dat#3,test
+vật lý 1 mình chưa đạt,khai_bao_mon_chua_dat,viet_tat,khai_bao_mon_chua_dat#3,test
+mình phải học lại trí tuệ nhân tạo,khai_bao_mon_chua_dat,chuan,khai_bao_mon_chua_dat#4,train
+à mình phải học lại cơ sở dữ liệu,khai_bao_mon_chua_dat,co_dem,khai_bao_mon_chua_dat#4,train
+minh phai hoc lai XSTK,khai_bao_mon_chua_dat,khong_dau,khai_bao_mon_chua_dat#4,train
+mk phai hoc lai CSE3050,khai_bao_mon_chua_dat,viet_tat,khai_bao_mon_chua_dat#4,train
+mình nợ môn an ninh thông tin,khai_bao_mon_chua_dat,chuan,khai_bao_mon_chua_dat#5,train
+"cho mình hỏi, mình nợ môn điện toán đám mây ạ",khai_bao_mon_chua_dat,co_dem,khai_bao_mon_chua_dat#5,train
+minh no mon Giai tich 1,khai_bao_mon_chua_dat,khong_dau,khai_bao_mon_chua_dat#5,train
+minh no mon kien truc may tinh,khai_bao_mon_chua_dat,viet_tat,khai_bao_mon_chua_dat#5,train
+mình thi lại thiết kế luận lý số chưa qua,khai_bao_mon_chua_dat,chuan,khai_bao_mon_chua_dat#6,train
+"mình thắc mắc, mình thi lại đại số tuyến tính chưa qua nhé",khai_bao_mon_chua_dat,co_dem,khai_bao_mon_chua_dat#6,train
+minh thi lai CTDL chua qua,khai_bao_mon_chua_dat,khong_dau,khai_bao_mon_chua_dat#6,train
+mk thi lại giải tích 2 chưa qua,khai_bao_mon_chua_dat,viet_tat,khai_bao_mon_chua_dat#6,train
+em rớt học máy rồi,khai_bao_mon_chua_dat,chuan,khai_bao_mon_chua_dat#7,train
+nhờ bạn: em rớt kinh tế lượng rồi với,khai_bao_mon_chua_dat,co_dem,khai_bao_mon_chua_dat#7,train
+em rot triet hoc Mac Lenin roi,khai_bao_mon_chua_dat,khong_dau,khai_bao_mon_chua_dat#7,train
+em rot mang may tinh roi,khai_bao_mon_chua_dat,viet_tat,khai_bao_mon_chua_dat#7,train
+ghi giúp mình là chưa đạt giải tích 2,khai_bao_mon_chua_dat,chuan,khai_bao_mon_chua_dat#8,train
+ghi giúp mình là chưa đạt khoa học dữ liệu nha,khai_bao_mon_chua_dat,co_dem,khai_bao_mon_chua_dat#8,train
+ghi giup minh la chua dat he dieu hanh,khai_bao_mon_chua_dat,khong_dau,khai_bao_mon_chua_dat#8,train
+ghi giup mk la chua dat tri tue nhan tao,khai_bao_mon_chua_dat,viet_tat,khai_bao_mon_chua_dat#8,train
+mình còn nợ trí tuệ nhân tạo với tiếng Anh B1,khai_bao_mon_chua_dat,chuan,khai_bao_mon_chua_dat#9,test
+ê mình còn nợ điện toán đám mây với AET2014 giúp mình với,khai_bao_mon_chua_dat,co_dem,khai_bao_mon_chua_dat#9,test
+minh con no cong nghe phan mem voi kinh te luong,khai_bao_mon_chua_dat,khong_dau,khai_bao_mon_chua_dat#9,test
+mk còn nợ AET2014 vs tiếng Anh B1,khai_bao_mon_chua_dat,viet_tat,khai_bao_mon_chua_dat#9,test
+mình fail thiết kế luận lý số,khai_bao_mon_chua_dat,chuan,khai_bao_mon_chua_dat#10,train
+"mình thắc mắc, mình fail cấu trúc dữ liệu",khai_bao_mon_chua_dat,co_dem,khai_bao_mon_chua_dat#10,train
+minh fail cong nghe phan mem,khai_bao_mon_chua_dat,khong_dau,khai_bao_mon_chua_dat#10,train
+mk fail cấu trúc dữ liệu,khai_bao_mon_chua_dat,viet_tat,khai_bao_mon_chua_dat#10,train
+mình học tiếng Anh B1 nhưng không qua,khai_bao_mon_chua_dat,chuan,khai_bao_mon_chua_dat#11,test
+này mình học tư tưởng Hồ Chí Minh nhưng không qua với,khai_bao_mon_chua_dat,co_dem,khai_bao_mon_chua_dat#11,test
+minh hoc cong nghe phan mem nhung khong qua,khai_bao_mon_chua_dat,khong_dau,khai_bao_mon_chua_dat#11,test
+mk hoc CSE3050 nhung khong qua,khai_bao_mon_chua_dat,viet_tat,khai_bao_mon_chua_dat#11,test
+mình chưa đạt môn cấu trúc dữ liệu,khai_bao_mon_chua_dat,chuan,khai_bao_mon_chua_dat#12,train
+"mình thắc mắc, mình chưa đạt môn Toán rời rạc với",khai_bao_mon_chua_dat,co_dem,khai_bao_mon_chua_dat#12,train
+minh chua dat mon kien truc may tinh,khai_bao_mon_chua_dat,khong_dau,khai_bao_mon_chua_dat#12,train
+mk chưa đạt môn thị giác máy tính,khai_bao_mon_chua_dat,viet_tat,khai_bao_mon_chua_dat#12,train
+thiết kế luận lý số mình bị rớt rồi,khai_bao_mon_chua_dat,chuan,khai_bao_mon_chua_dat#13,train
+thị giác máy tính mình bị rớt rồi ạ,khai_bao_mon_chua_dat,co_dem,khai_bao_mon_chua_dat#13,train
+hoc may minh bi rot roi,khai_bao_mon_chua_dat,khong_dau,khai_bao_mon_chua_dat#13,train
+học máy mk bị rớt r,khai_bao_mon_chua_dat,viet_tat,khai_bao_mon_chua_dat#13,train
+mình thi trượt khoa học dữ liệu,khai_bao_mon_chua_dat,chuan,khai_bao_mon_chua_dat#14,test
+mình thi trượt nhập môn lập trình,khai_bao_mon_chua_dat,co_dem,khai_bao_mon_chua_dat#14,test
+minh thi truot phat trien ung dung web,khai_bao_mon_chua_dat,khong_dau,khai_bao_mon_chua_dat#14,test
+mk thi truot hoc may,khai_bao_mon_chua_dat,viet_tat,khai_bao_mon_chua_dat#14,test
+mình học lại trí tuệ nhân tạo kỳ này,khai_bao_mon_chua_dat,chuan,khai_bao_mon_chua_dat#15,train
+bạn ơi mình học lại kiến trúc máy tính kỳ này,khai_bao_mon_chua_dat,co_dem,khai_bao_mon_chua_dat#15,train
+minh hoc lai cong nghe phan mem ky nay,khai_bao_mon_chua_dat,khong_dau,khai_bao_mon_chua_dat#15,train
+mk hoc lai dai so tuyen tinh ki nay,khai_bao_mon_chua_dat,viet_tat,khai_bao_mon_chua_dat#15,train
+em còn nợ giải tích 2,khai_bao_mon_chua_dat,chuan,khai_bao_mon_chua_dat#16,train
+nhờ bạn: em còn nợ phát triển ứng dụng web đi,khai_bao_mon_chua_dat,co_dem,khai_bao_mon_chua_dat#16,train
+em con no CTDL,khai_bao_mon_chua_dat,khong_dau,khai_bao_mon_chua_dat#16,train
+em còn nợ CSE3050,khai_bao_mon_chua_dat,viet_tat,khai_bao_mon_chua_dat#16,train
+môn kiến trúc máy tính mình chưa qua được,khai_bao_mon_chua_dat,chuan,khai_bao_mon_chua_dat#17,train
+nhờ bạn: môn Toán rời rạc mình chưa qua được nhé,khai_bao_mon_chua_dat,co_dem,khai_bao_mon_chua_dat#17,train
+mon triet hoc Mac Lenin minh chua qua duoc,khai_bao_mon_chua_dat,khong_dau,khai_bao_mon_chua_dat#17,train
+mon co so du lieu mk chua qua duoc,khai_bao_mon_chua_dat,viet_tat,khai_bao_mon_chua_dat#17,train
+mình không đạt trí tuệ nhân tạo,khai_bao_mon_chua_dat,chuan,khai_bao_mon_chua_dat#18,train
+bạn ơi mình không đạt tư tưởng Hồ Chí Minh với,khai_bao_mon_chua_dat,co_dem,khai_bao_mon_chua_dat#18,train
+minh khong dat triet hoc Mac Lenin,khai_bao_mon_chua_dat,khong_dau,khai_bao_mon_chua_dat#18,train
+mình ko đạt cấu trúc dữ liệu,khai_bao_mon_chua_dat,viet_tat,khai_bao_mon_chua_dat#18,train
+mình bị điểm F môn tiếng Anh B1,khai_bao_mon_chua_dat,chuan,khai_bao_mon_chua_dat#19,train
+à mình bị điểm F môn thị giác máy tính giúp mình với,khai_bao_mon_chua_dat,co_dem,khai_bao_mon_chua_dat#19,train
+minh bi diem F mon tu tuong Ho Chi Minh,khai_bao_mon_chua_dat,khong_dau,khai_bao_mon_chua_dat#19,train
+minh bi diem F mon dai so tuyen tinh,khai_bao_mon_chua_dat,viet_tat,khai_bao_mon_chua_dat#19,train
+"xác suất thống kê mình trượt rồi, phải học lại",khai_bao_mon_chua_dat,chuan,khai_bao_mon_chua_dat#20,test
+"mình thắc mắc, vật lý 1 mình trượt rồi, phải học lại đi",khai_bao_mon_chua_dat,co_dem,khai_bao_mon_chua_dat#20,test
+"mang may tinh minh truot roi, phai hoc lai",khai_bao_mon_chua_dat,khong_dau,khai_bao_mon_chua_dat#20,test
+"mạng máy tính mk trượt r, phải học lại",khai_bao_mon_chua_dat,viet_tat,khai_bao_mon_chua_dat#20,test
+ghi nhận mình rớt AET2014,khai_bao_mon_chua_dat,chuan,khai_bao_mon_chua_dat#21,train
+"mình thắc mắc, ghi nhận mình rớt công nghệ phần mềm",khai_bao_mon_chua_dat,co_dem,khai_bao_mon_chua_dat#21,train
+ghi nhan minh rot lap trinh nang cao,khai_bao_mon_chua_dat,khong_dau,khai_bao_mon_chua_dat#21,train
+ghi nhan mk rot triet hoc Mac Lenin,khai_bao_mon_chua_dat,viet_tat,khai_bao_mon_chua_dat#21,train
+mình chưa hoàn thành cơ sở dữ liệu,khai_bao_mon_chua_dat,chuan,khai_bao_mon_chua_dat#22,train
+à mình chưa hoàn thành CSE3050 nha,khai_bao_mon_chua_dat,co_dem,khai_bao_mon_chua_dat#22,train
+minh chua hoan thanh CSE3050,khai_bao_mon_chua_dat,khong_dau,khai_bao_mon_chua_dat#22,train
+mình chưa hoàn thành lập trình nâng cao,khai_bao_mon_chua_dat,viet_tat,khai_bao_mon_chua_dat#22,train
+mình đang nợ đại số tuyến tính,khai_bao_mon_chua_dat,chuan,khai_bao_mon_chua_dat#23,train
+này mình đang nợ cấu trúc dữ liệu với,khai_bao_mon_chua_dat,co_dem,khai_bao_mon_chua_dat#23,train
+minh dang no CSE3050,khai_bao_mon_chua_dat,khong_dau,khai_bao_mon_chua_dat#23,train
+mk đang nợ Giải tích 1,khai_bao_mon_chua_dat,viet_tat,khai_bao_mon_chua_dat#23,train
+kỳ trước mình không qua Giải tích 1,khai_bao_mon_chua_dat,chuan,khai_bao_mon_chua_dat#24,test
+nhờ bạn: kỳ trước mình không qua cấu trúc dữ liệu ạ,khai_bao_mon_chua_dat,co_dem,khai_bao_mon_chua_dat#24,test
+ky truoc minh khong qua he dieu hanh,khai_bao_mon_chua_dat,khong_dau,khai_bao_mon_chua_dat#24,test
+ki truoc minh ko qua xac suat thong ke,khai_bao_mon_chua_dat,viet_tat,khai_bao_mon_chua_dat#24,test
+mình thi Toán rời rạc không đạt,khai_bao_mon_chua_dat,chuan,khai_bao_mon_chua_dat#25,train
+"mình thắc mắc, mình thi vật lý 1 không đạt với",khai_bao_mon_chua_dat,co_dem,khai_bao_mon_chua_dat#25,train
+minh thi vat ly 1 khong dat,khai_bao_mon_chua_dat,khong_dau,khai_bao_mon_chua_dat#25,train
+mk thi khoa học dữ liệu ko đạt,khai_bao_mon_chua_dat,viet_tat,khai_bao_mon_chua_dat#25,train
+mạng máy tính mình chưa vượt qua,khai_bao_mon_chua_dat,chuan,khai_bao_mon_chua_dat#26,train
+à thị giác máy tính mình chưa vượt qua đi,khai_bao_mon_chua_dat,co_dem,khai_bao_mon_chua_dat#26,train
+Giai tich 1 minh chua vuot qua,khai_bao_mon_chua_dat,khong_dau,khai_bao_mon_chua_dat#26,train
+học máy mk chưa vượt qua,khai_bao_mon_chua_dat,viet_tat,khai_bao_mon_chua_dat#26,train
+cập nhật giúp mình là mình rớt phát triển ứng dụng web và hệ điều hành,khai_bao_mon_chua_dat,chuan,khai_bao_mon_chua_dat#27,train
+ê cập nhật giúp mình là mình rớt an ninh thông tin và XSTK ạ,khai_bao_mon_chua_dat,co_dem,khai_bao_mon_chua_dat#27,train
+cap nhat giup minh la minh rot XSTK va Toan roi rac,khai_bao_mon_chua_dat,khong_dau,khai_bao_mon_chua_dat#27,train
+cập nhật giúp mk là mk rớt an ninh thông tin và Giải tích 1,khai_bao_mon_chua_dat,viet_tat,khai_bao_mon_chua_dat#27,train
+mình trượt khoa học dữ liệu hồi kỳ 1,khai_bao_mon_chua_dat,chuan,khai_bao_mon_chua_dat#28,train
+xin hỏi mình trượt nhập môn lập trình hồi kỳ 3 đi,khai_bao_mon_chua_dat,co_dem,khai_bao_mon_chua_dat#28,train
+minh truot AET2014 hoi ky 3,khai_bao_mon_chua_dat,khong_dau,khai_bao_mon_chua_dat#28,train
+mk truot hoc may hoi ki 4,khai_bao_mon_chua_dat,viet_tat,khai_bao_mon_chua_dat#28,train
+"mình thiếu môn triết học Mác Lênin, chưa đạt",khai_bao_mon_chua_dat,chuan,khai_bao_mon_chua_dat#29,train
+"mình thiếu môn đại số tuyến tính, chưa đạt",khai_bao_mon_chua_dat,co_dem,khai_bao_mon_chua_dat#29,train
+"minh thieu mon CSE3050, chua dat",khai_bao_mon_chua_dat,khong_dau,khai_bao_mon_chua_dat#29,train
+"mk thiếu môn xác suất thống kê, chưa đạt",khai_bao_mon_chua_dat,viet_tat,khai_bao_mon_chua_dat#29,train
+mình là sinh viên khóa 2023,khai_bao_thong_tin,chuan,khai_bao_thong_tin#0,test
+à mình là sinh viên khóa 2022 nhé,khai_bao_thong_tin,co_dem,khai_bao_thong_tin#0,test
+minh la sinh vien khoa 2024,khai_bao_thong_tin,khong_dau,khai_bao_thong_tin#0,test
+minh la sv khoa 2022,khai_bao_thong_tin,viet_tat,khai_bao_thong_tin#0,test
+mình đang học kỳ 7,khai_bao_thong_tin,chuan,khai_bao_thong_tin#1,train
+nhờ bạn: mình đang học kỳ 2 giúp mình với,khai_bao_thong_tin,co_dem,khai_bao_thong_tin#1,train
+minh dang hoc ky 4,khai_bao_thong_tin,khong_dau,khai_bao_thong_tin#1,train
+mk đang học kì 6,khai_bao_thong_tin,viet_tat,khai_bao_thong_tin#1,train
+"mình học khóa 2025, kỳ 4",khai_bao_thong_tin,chuan,khai_bao_thong_tin#2,train
+"nhờ bạn: mình học khóa 2022, kỳ 3 đi",khai_bao_thong_tin,co_dem,khai_bao_thong_tin#2,train
+"minh hoc khoa 2023, ky 7",khai_bao_thong_tin,khong_dau,khai_bao_thong_tin#2,train
+"mk học khóa 2022, kì 1",khai_bao_thong_tin,viet_tat,khai_bao_thong_tin#2,train
+em năm 1 rồi,khai_bao_thong_tin,chuan,khai_bao_thong_tin#3,train
+ê em năm 4 rồi ạ,khai_bao_thong_tin,co_dem,khai_bao_thong_tin#3,train
+em nam 3 roi,khai_bao_thong_tin,khong_dau,khai_bao_thong_tin#3,train
+em nam 4 r,khai_bao_thong_tin,viet_tat,khai_bao_thong_tin#3,train
+mình theo hướng kỹ thuật phần mềm,khai_bao_thong_tin,chuan,khai_bao_thong_tin#4,train
+bạn ơi mình theo hướng trí tuệ nhân tạo,khai_bao_thong_tin,co_dem,khai_bao_thong_tin#4,train
+minh theo huong IoT,khai_bao_thong_tin,khong_dau,khai_bao_thong_tin#4,train
+mình theo hướng IoT,khai_bao_thong_tin,viet_tat,khai_bao_thong_tin#4,train
+mình muốn chọn hướng trí tuệ nhân tạo,khai_bao_thong_tin,chuan,khai_bao_thong_tin#5,test
+"mình thắc mắc, mình muốn chọn hướng trí tuệ nhân tạo",khai_bao_thong_tin,co_dem,khai_bao_thong_tin#5,test
+minh muon chon huong tri tue nhan tao,khai_bao_thong_tin,khong_dau,khai_bao_thong_tin#5,test
+mk muốn chọn hướng công nghệ tài chính,khai_bao_thong_tin,viet_tat,khai_bao_thong_tin#5,test
+mình sắp lên kỳ 7,khai_bao_thong_tin,chuan,khai_bao_thong_tin#6,train
+xin hỏi mình sắp lên kỳ 4 đi,khai_bao_thong_tin,co_dem,khai_bao_thong_tin#6,train
+minh sap len ky 7,khai_bao_thong_tin,khong_dau,khai_bao_thong_tin#6,train
+mk sap len ky 7,khai_bao_thong_tin,viet_tat,khai_bao_thong_tin#6,train
+mình là sinh viên năm 4 ngành khoa học máy tính,khai_bao_thong_tin,chuan,khai_bao_thong_tin#7,train
+này mình là sinh viên năm 4 ngành khoa học máy tính với,khai_bao_thong_tin,co_dem,khai_bao_thong_tin#7,train
+minh la sinh vien nam 2 nganh khoa hoc may tinh,khai_bao_thong_tin,khong_dau,khai_bao_thong_tin#7,train
+mk la sv nam 2 nganh khoa hoc may tinh,khai_bao_thong_tin,viet_tat,khai_bao_thong_tin#7,train
+mình thuộc khóa 2024 đang học hướng AI,khai_bao_thong_tin,chuan,khai_bao_thong_tin#8,train
+này mình thuộc khóa 2024 đang học hướng SE,khai_bao_thong_tin,co_dem,khai_bao_thong_tin#8,train
+minh thuoc khoa 2023 dang hoc huong IoT,khai_bao_thong_tin,khong_dau,khai_bao_thong_tin#8,train
+mk thuoc khoa 2024 dang hoc huong IoT,khai_bao_thong_tin,viet_tat,khai_bao_thong_tin#8,train
+kỳ này là kỳ 1 của mình,khai_bao_thong_tin,chuan,khai_bao_thong_tin#9,test
+kỳ này là kỳ 2 của mình ạ,khai_bao_thong_tin,co_dem,khai_bao_thong_tin#9,test
+ky nay la ky 2 cua minh,khai_bao_thong_tin,khong_dau,khai_bao_thong_tin#9,test
+kì này là kì 7 của mk,khai_bao_thong_tin,viet_tat,khai_bao_thong_tin#9,test
+"mình đang là năm 2, định hướng SE",khai_bao_thong_tin,chuan,khai_bao_thong_tin#10,train
+"mình đang là năm 3, định hướng trí tuệ nhân tạo với",khai_bao_thong_tin,co_dem,khai_bao_thong_tin#10,train
+"minh dang la nam 1, dinh huong vi mach",khai_bao_thong_tin,khong_dau,khai_bao_thong_tin#10,train
+"mk đang là năm 2, định hướng kỹ thuật phần mềm",khai_bao_thong_tin,viet_tat,khai_bao_thong_tin#10,train
+"thông tin của mình: khóa 2025, học kỳ 8",khai_bao_thong_tin,chuan,khai_bao_thong_tin#11,train
+"mình thắc mắc, thông tin của mình: khóa 2023, học kỳ 5 giúp mình với",khai_bao_thong_tin,co_dem,khai_bao_thong_tin#11,train
+"thong tin cua minh: khoa 2024, hoc ky 1",khai_bao_thong_tin,khong_dau,khai_bao_thong_tin#11,train
+"thông tin của mình: khóa 2025, học kỳ 7",khai_bao_thong_tin,viet_tat,khai_bao_thong_tin#11,train
+mình khóa 2022,khai_bao_thong_tin,chuan,khai_bao_thong_tin#12,train
+"cho mình hỏi, mình khóa 2024 ạ",khai_bao_thong_tin,co_dem,khai_bao_thong_tin#12,train
+minh khoa 2022,khai_bao_thong_tin,khong_dau,khai_bao_thong_tin#12,train
+mk khóa 2025,khai_bao_thong_tin,viet_tat,khai_bao_thong_tin#12,train
+em là sinh viên khóa 2024 ngành khoa học máy tính,khai_bao_thong_tin,chuan,khai_bao_thong_tin#13,test
+"cho mình hỏi, em là sinh viên khóa 2024 ngành khoa học máy tính nha",khai_bao_thong_tin,co_dem,khai_bao_thong_tin#13,test
+em la sinh vien khoa 2024 nganh khoa hoc may tinh,khai_bao_thong_tin,khong_dau,khai_bao_thong_tin#13,test
+em la sinh vien khoa 2023 nganh khoa hoc may tinh,khai_bao_thong_tin,viet_tat,khai_bao_thong_tin#13,test
+mình đang ở học kỳ 3,khai_bao_thong_tin,chuan,khai_bao_thong_tin#14,train
+ê mình đang ở học kỳ 3,khai_bao_thong_tin,co_dem,khai_bao_thong_tin#14,train
+minh dang o hoc ky 6,khai_bao_thong_tin,khong_dau,khai_bao_thong_tin#14,train
+mk đang ở học kì 6,khai_bao_thong_tin,viet_tat,khai_bao_thong_tin#14,train
+mình học năm 2,khai_bao_thong_tin,chuan,khai_bao_thong_tin#15,train
+xin hỏi mình học năm 3 nhé,khai_bao_thong_tin,co_dem,khai_bao_thong_tin#15,train
+minh hoc nam 2,khai_bao_thong_tin,khong_dau,khai_bao_thong_tin#15,train
+mk học năm 3,khai_bao_thong_tin,viet_tat,khai_bao_thong_tin#15,train
+mình chọn hướng fintech,khai_bao_thong_tin,chuan,khai_bao_thong_tin#16,train
+ê mình chọn hướng kỹ thuật phần mềm,khai_bao_thong_tin,co_dem,khai_bao_thong_tin#16,train
+minh chon huong cong nghe tai chinh,khai_bao_thong_tin,khong_dau,khai_bao_thong_tin#16,train
+mk chọn hướng trí tuệ nhân tạo,khai_bao_thong_tin,viet_tat,khai_bao_thong_tin#16,train
+định hướng của mình là fintech,khai_bao_thong_tin,chuan,khai_bao_thong_tin#17,train
+định hướng của mình là công nghệ tài chính ạ,khai_bao_thong_tin,co_dem,khai_bao_thong_tin#17,train
+dinh huong cua minh la AI,khai_bao_thong_tin,khong_dau,khai_bao_thong_tin#17,train
+định hướng của mk là trí tuệ nhân tạo,khai_bao_thong_tin,viet_tat,khai_bao_thong_tin#17,train
+mình học kỳ 3 khóa 2025,khai_bao_thong_tin,chuan,khai_bao_thong_tin#18,train
+à mình học kỳ 5 khóa 2023 ạ,khai_bao_thong_tin,co_dem,khai_bao_thong_tin#18,train
+minh hoc ky 7 khoa 2023,khai_bao_thong_tin,khong_dau,khai_bao_thong_tin#18,train
+mk học kì 4 khóa 2023,khai_bao_thong_tin,viet_tat,khai_bao_thong_tin#18,train
+mình là K2023 đang kỳ 8,khai_bao_thong_tin,chuan,khai_bao_thong_tin#19,train
+nhờ bạn: mình là K2023 đang kỳ 8 nhé,khai_bao_thong_tin,co_dem,khai_bao_thong_tin#19,train
+minh la K2022 dang ky 5,khai_bao_thong_tin,khong_dau,khai_bao_thong_tin#19,train
+mình là K2025 đang kì 6,khai_bao_thong_tin,viet_tat,khai_bao_thong_tin#19,train
+em đang học năm thứ 3,khai_bao_thong_tin,chuan,khai_bao_thong_tin#20,train
+"cho mình hỏi, em đang học năm thứ 3 giúp mình với",khai_bao_thong_tin,co_dem,khai_bao_thong_tin#20,train
+em dang hoc nam thu 1,khai_bao_thong_tin,khong_dau,khai_bao_thong_tin#20,train
+mình đã chọn chuyên sâu IoT,khai_bao_thong_tin,chuan,khai_bao_thong_tin#21,train
+xin hỏi mình đã chọn chuyên sâu fintech giúp mình với,khai_bao_thong_tin,co_dem,khai_bao_thong_tin#21,train
+minh da chon chuyen sau SE,khai_bao_thong_tin,khong_dau,khai_bao_thong_tin#21,train
+mk đã chọn chuyên sâu kỹ thuật phần mềm,khai_bao_thong_tin,viet_tat,khai_bao_thong_tin#21,train
+mình muốn theo vi mạch,khai_bao_thong_tin,chuan,khai_bao_thong_tin#22,train
+à mình muốn theo IoT,khai_bao_thong_tin,co_dem,khai_bao_thong_tin#22,train
+minh muon theo tri tue nhan tao,khai_bao_thong_tin,khong_dau,khai_bao_thong_tin#22,train
+mình muốn theo AI,khai_bao_thong_tin,viet_tat,khai_bao_thong_tin#22,train
+mình nhập học năm 2025,khai_bao_thong_tin,chuan,khai_bao_thong_tin#23,test
+mình nhập học năm 2024 nha,khai_bao_thong_tin,co_dem,khai_bao_thong_tin#23,test
+minh nhap hoc nam 2025,khai_bao_thong_tin,khong_dau,khai_bao_thong_tin#23,test
+minh nhap hoc nam 2023,khai_bao_thong_tin,viet_tat,khai_bao_thong_tin#23,test
+hiện tại mình đang học kỳ 2,khai_bao_thong_tin,chuan,khai_bao_thong_tin#24,train
+này hiện tại mình đang học kỳ 3 với,khai_bao_thong_tin,co_dem,khai_bao_thong_tin#24,train
+hien tai minh dang hoc ky 2,khai_bao_thong_tin,khong_dau,khai_bao_thong_tin#24,train
+hien tai mk dang hoc ki 5,khai_bao_thong_tin,viet_tat,khai_bao_thong_tin#24,train
+mình thuộc khóa 2023,khai_bao_thong_tin,chuan,khai_bao_thong_tin#25,train
+bạn ơi mình thuộc khóa 2025,khai_bao_thong_tin,co_dem,khai_bao_thong_tin#25,train
+minh thuoc khoa 2023,khai_bao_thong_tin,khong_dau,khai_bao_thong_tin#25,train
+"thông tin mình: năm 1, hướng SE",khai_bao_thong_tin,chuan,khai_bao_thong_tin#26,train
+"xin hỏi thông tin mình: năm 1, hướng công nghệ tài chính giúp mình với",khai_bao_thong_tin,co_dem,khai_bao_thong_tin#26,train
+"thong tin minh: nam 4, huong ky thuat phan mem",khai_bao_thong_tin,khong_dau,khai_bao_thong_tin#26,train
+"thông tin mình: năm 2, hướng SE",khai_bao_thong_tin,viet_tat,khai_bao_thong_tin#26,train
+mình sắp học kỳ 4,khai_bao_thong_tin,chuan,khai_bao_thong_tin#27,test
+"cho mình hỏi, mình sắp học kỳ 4 ạ",khai_bao_thong_tin,co_dem,khai_bao_thong_tin#27,test
+minh sap hoc ky 2,khai_bao_thong_tin,khong_dau,khai_bao_thong_tin#27,test
+mình sắp học kì 1,khai_bao_thong_tin,viet_tat,khai_bao_thong_tin#27,test
+mình học ngành khoa học máy tính khóa 2025,khai_bao_thong_tin,chuan,khai_bao_thong_tin#28,train
+mình học ngành khoa học máy tính khóa 2022 nha,khai_bao_thong_tin,co_dem,khai_bao_thong_tin#28,train
+minh hoc nganh khoa hoc may tinh khoa 2024,khai_bao_thong_tin,khong_dau,khai_bao_thong_tin#28,train
+mk học ngành khoa học máy tính khóa 2023,khai_bao_thong_tin,viet_tat,khai_bao_thong_tin#28,train
+"mình là sinh viên mới, khóa 2024",khai_bao_thong_tin,chuan,khai_bao_thong_tin#29,train
+"mình thắc mắc, mình là sinh viên mới, khóa 2024",khai_bao_thong_tin,co_dem,khai_bao_thong_tin#29,train
+"minh la sinh vien moi, khoa 2024",khai_bao_thong_tin,khong_dau,khai_bao_thong_tin#29,train
+"mk la sinh vien moi, khoa 2025",khai_bao_thong_tin,viet_tat,khai_bao_thong_tin#29,train
+em theo chuyên ngành AI,khai_bao_thong_tin,chuan,khai_bao_thong_tin#30,train
+"cho mình hỏi, em theo chuyên ngành IoT giúp mình với",khai_bao_thong_tin,co_dem,khai_bao_thong_tin#30,train
+em theo chuyen nganh vi mach,khai_bao_thong_tin,khong_dau,khai_bao_thong_tin#30,train
+em theo chuyen nganh IoT,khai_bao_thong_tin,viet_tat,khai_bao_thong_tin#30,train
+vật lý 1 mấy tín chỉ,hoi_thong_tin_mon,chuan,hoi_thong_tin_mon#0,test
+bạn ơi AET2014 mấy tín chỉ với,hoi_thong_tin_mon,co_dem,hoi_thong_tin_mon#0,test
+dien toan dam may may tin chi,hoi_thong_tin_mon,khong_dau,hoi_thong_tin_mon#0,test
+an ninh thong tin may tin chi,hoi_thong_tin_mon,viet_tat,hoi_thong_tin_mon#0,test
+môn XSTK học ở kỳ mấy,hoi_thong_tin_mon,chuan,hoi_thong_tin_mon#1,train
+"cho mình hỏi, môn nhập môn lập trình học ở kỳ mấy",hoi_thong_tin_mon,co_dem,hoi_thong_tin_mon#1,train
+mon CTDL hoc o ky may,hoi_thong_tin_mon,khong_dau,hoi_thong_tin_mon#1,train
+mon an ninh thong tin hoc o ki may,hoi_thong_tin_mon,viet_tat,hoi_thong_tin_mon#1,train
+nhập môn lập trình có bắt buộc không,hoi_thong_tin_mon,chuan,hoi_thong_tin_mon#2,train
+an ninh thông tin có bắt buộc không,hoi_thong_tin_mon,co_dem,hoi_thong_tin_mon#2,train
+hoc may co bat buoc khong,hoi_thong_tin_mon,khong_dau,hoi_thong_tin_mon#2,train
+đại số tuyến tính có bắt buộc ko,hoi_thong_tin_mon,viet_tat,hoi_thong_tin_mon#2,train
+triết học Mác Lênin là môn gì,hoi_thong_tin_mon,chuan,hoi_thong_tin_mon#3,test
+à CTDL là môn gì đi,hoi_thong_tin_mon,co_dem,hoi_thong_tin_mon#3,test
+hoc may la mon gi,hoi_thong_tin_mon,khong_dau,hoi_thong_tin_mon#3,test
+XSTK la mon j,hoi_thong_tin_mon,viet_tat,hoi_thong_tin_mon#3,test
+hệ điều hành thuộc khối nào,hoi_thong_tin_mon,chuan,hoi_thong_tin_mon#4,train
+nhờ bạn: cấu trúc dữ liệu thuộc khối nào giúp mình với,hoi_thong_tin_mon,co_dem,hoi_thong_tin_mon#4,train
+thi giac may tinh thuoc khoi nao,hoi_thong_tin_mon,khong_dau,hoi_thong_tin_mon#4,train
+thiet ke luan ly so thuoc khoi nao,hoi_thong_tin_mon,viet_tat,hoi_thong_tin_mon#4,train
+học tư tưởng Hồ Chí Minh cần học trước môn nào,hoi_thong_tin_mon,chuan,hoi_thong_tin_mon#5,test
+này học hệ điều hành cần học trước môn nào giúp mình với,hoi_thong_tin_mon,co_dem,hoi_thong_tin_mon#5,test
+hoc xac suat thong ke can hoc truoc mon nao,hoi_thong_tin_mon,khong_dau,hoi_thong_tin_mon#5,test
+hoc he dieu hanh can hoc truoc mon nao,hoi_thong_tin_mon,viet_tat,hoi_thong_tin_mon#5,test
+môn khoa học dữ liệu có phải môn tự chọn không,hoi_thong_tin_mon,chuan,hoi_thong_tin_mon#6,train
+"mình thắc mắc, môn hệ điều hành có phải môn tự chọn không",hoi_thong_tin_mon,co_dem,hoi_thong_tin_mon#6,train
+mon he dieu hanh co phai mon tu chon khong,hoi_thong_tin_mon,khong_dau,hoi_thong_tin_mon#6,train
+môn AET2014 có phải môn tự chọn không,hoi_thong_tin_mon,viet_tat,hoi_thong_tin_mon#6,train
+cho mình thông tin về môn phát triển ứng dụng web,hoi_thong_tin_mon,chuan,hoi_thong_tin_mon#7,train
+cho mình thông tin về môn kiến trúc máy tính đi,hoi_thong_tin_mon,co_dem,hoi_thong_tin_mon#7,train
+cho minh thong tin ve mon dai so tuyen tinh,hoi_thong_tin_mon,khong_dau,hoi_thong_tin_mon#7,train
+cho minh thong tin ve mon triet hoc Mac Lenin,hoi_thong_tin_mon,viet_tat,hoi_thong_tin_mon#7,train
+mạng máy tính bao nhiêu tín,hoi_thong_tin_mon,chuan,hoi_thong_tin_mon#8,train
+thiết kế luận lý số bao nhiêu tín nhé,hoi_thong_tin_mon,co_dem,hoi_thong_tin_mon#8,train
+CSE3050 bao nhieu tin,hoi_thong_tin_mon,khong_dau,hoi_thong_tin_mon#8,train
+Giai tich 1 bao nhieu tin,hoi_thong_tin_mon,viet_tat,hoi_thong_tin_mon#8,train
+môn nào nên học trước triết học Mác Lênin,hoi_thong_tin_mon,chuan,hoi_thong_tin_mon#9,train
+"mình thắc mắc, môn nào nên học trước triết học Mác Lênin nha",hoi_thong_tin_mon,co_dem,hoi_thong_tin_mon#9,train
+mon nao nen hoc truoc Giai tich 1,hoi_thong_tin_mon,khong_dau,hoi_thong_tin_mon#9,train
+môn nào nên học trước XSTK,hoi_thong_tin_mon,viet_tat,hoi_thong_tin_mon#9,train
+AET2014 thuộc hướng nào,hoi_thong_tin_mon,chuan,hoi_thong_tin_mon#10,train
+công nghệ phần mềm thuộc hướng nào nhé,hoi_thong_tin_mon,co_dem,hoi_thong_tin_mon#10,train
+vat ly 1 thuoc huong nao,hoi_thong_tin_mon,khong_dau,hoi_thong_tin_mon#10,train
+mã môn của cơ sở dữ liệu là gì,hoi_thong_tin_mon,chuan,hoi_thong_tin_mon#11,test
+này mã môn của trí tuệ nhân tạo là gì nha,hoi_thong_tin_mon,co_dem,hoi_thong_tin_mon#11,test
+ma mon cua AET2014 la gi,hoi_thong_tin_mon,khong_dau,hoi_thong_tin_mon#11,test
+mã môn của điện toán đám mây là gì,hoi_thong_tin_mon,viet_tat,hoi_thong_tin_mon#11,test
+an ninh thông tin học bao nhiêu tín chỉ vậy,hoi_thong_tin_mon,chuan,hoi_thong_tin_mon#12,train
+xin hỏi CSE3050 học bao nhiêu tín chỉ vậy,hoi_thong_tin_mon,co_dem,hoi_thong_tin_mon#12,train
+lap trinh nang cao hoc bao nhieu tin chi vay,hoi_thong_tin_mon,khong_dau,hoi_thong_tin_mon#12,train
+cau truc du lieu hoc bao nhieu tc z,hoi_thong_tin_mon,viet_tat,hoi_thong_tin_mon#12,train
+cho mình biết trí tuệ nhân tạo thuộc kỳ nào,hoi_thong_tin_mon,chuan,hoi_thong_tin_mon#13,test
+này cho mình biết đại số tuyến tính thuộc kỳ nào nha,hoi_thong_tin_mon,co_dem,hoi_thong_tin_mon#13,test
+cho minh biet khoa hoc du lieu thuoc ky nao,hoi_thong_tin_mon,khong_dau,hoi_thong_tin_mon#13,test
+cho mk biet thi giac may tinh thuoc ki nao,hoi_thong_tin_mon,viet_tat,hoi_thong_tin_mon#13,test
+mạng máy tính có phải môn bắt buộc không,hoi_thong_tin_mon,chuan,hoi_thong_tin_mon#14,train
+bạn ơi phát triển ứng dụng web có phải môn bắt buộc không,hoi_thong_tin_mon,co_dem,hoi_thong_tin_mon#14,train
+xac suat thong ke co phai mon bat buoc khong,hoi_thong_tin_mon,khong_dau,hoi_thong_tin_mon#14,train
+xác suất thống kê có phải môn bắt buộc ko,hoi_thong_tin_mon,viet_tat,hoi_thong_tin_mon#14,train
+môn điện toán đám mây cần môn tiên quyết nào,hoi_thong_tin_mon,chuan,hoi_thong_tin_mon#15,train
+xin hỏi môn mạng máy tính cần môn tiên quyết nào giúp mình với,hoi_thong_tin_mon,co_dem,hoi_thong_tin_mon#15,train
+mon lap trinh nang cao can mon tien quyet nao,hoi_thong_tin_mon,khong_dau,hoi_thong_tin_mon#15,train
+giải tích 2 nằm ở khối kiến thức nào,hoi_thong_tin_mon,chuan,hoi_thong_tin_mon#16,train
+đại số tuyến tính nằm ở khối kiến thức nào đi,hoi_thong_tin_mon,co_dem,hoi_thong_tin_mon#16,train
+XSTK nam o khoi kien thuc nao,hoi_thong_tin_mon,khong_dau,hoi_thong_tin_mon#16,train
+cau truc du lieu nam o khoi kien thuc nao,hoi_thong_tin_mon,viet_tat,hoi_thong_tin_mon#16,train
+mã học phần của Toán rời rạc là gì,hoi_thong_tin_mon,chuan,hoi_thong_tin_mon#17,train
+bạn ơi mã học phần của trí tuệ nhân tạo là gì ạ,hoi_thong_tin_mon,co_dem,hoi_thong_tin_mon#17,train
+ma hoc phan cua Toan roi rac la gi,hoi_thong_tin_mon,khong_dau,hoi_thong_tin_mon#17,train
+ma hp cua phat trien ung dung web la j,hoi_thong_tin_mon,viet_tat,hoi_thong_tin_mon#17,train
+môn xác suất thống kê có thực hành không,hoi_thong_tin_mon,chuan,hoi_thong_tin_mon#18,test
+ê môn điện toán đám mây có thực hành không giúp mình với,hoi_thong_tin_mon,co_dem,hoi_thong_tin_mon#18,test
+mon tu tuong Ho Chi Minh co thuc hanh khong,hoi_thong_tin_mon,khong_dau,hoi_thong_tin_mon#18,test
+mon CSE3050 co thuc hanh khong,hoi_thong_tin_mon,viet_tat,hoi_thong_tin_mon#18,test
+giới thiệu giúp mình môn Giải tích 1,hoi_thong_tin_mon,chuan,hoi_thong_tin_mon#19,train
+giới thiệu giúp mình môn cấu trúc dữ liệu,hoi_thong_tin_mon,co_dem,hoi_thong_tin_mon#19,train
+gioi thieu giup minh mon he dieu hanh,hoi_thong_tin_mon,khong_dau,hoi_thong_tin_mon#19,train
+gioi thieu giup mk mon hoc may,hoi_thong_tin_mon,viet_tat,hoi_thong_tin_mon#19,train
+xác suất thống kê dạy về cái gì,hoi_thong_tin_mon,chuan,hoi_thong_tin_mon#20,train
+"mình thắc mắc, AET2014 dạy về cái gì",hoi_thong_tin_mon,co_dem,hoi_thong_tin_mon#20,train
+an ninh thong tin day ve cai gi,hoi_thong_tin_mon,khong_dau,hoi_thong_tin_mon#20,train
+an ninh thong tin day ve cai j,hoi_thong_tin_mon,viet_tat,hoi_thong_tin_mon#20,train
+học Giải tích 1 trước khi học môn nào,hoi_thong_tin_mon,chuan,hoi_thong_tin_mon#21,train
+này học XSTK trước khi học môn nào nhé,hoi_thong_tin_mon,co_dem,hoi_thong_tin_mon#21,train
+hoc thiet ke luan ly so truoc khi hoc mon nao,hoi_thong_tin_mon,khong_dau,hoi_thong_tin_mon#21,train
+hoc cau truc du lieu truoc khi hoc mon nao,hoi_thong_tin_mon,viet_tat,hoi_thong_tin_mon#21,train
+nhập môn lập trình thuộc nhóm tự chọn hay bắt buộc,hoi_thong_tin_mon,chuan,hoi_thong_tin_mon#22,train
+ê CTDL thuộc nhóm tự chọn hay bắt buộc,hoi_thong_tin_mon,co_dem,hoi_thong_tin_mon#22,train
+dai so tuyen tinh thuoc nhom tu chon hay bat buoc,hoi_thong_tin_mon,khong_dau,hoi_thong_tin_mon#22,train
+Toan roi rac thuoc nhom tu chon hay bat buoc,hoi_thong_tin_mon,viet_tat,hoi_thong_tin_mon#22,train
+cấu trúc dữ liệu có mấy tín chỉ thế,hoi_thong_tin_mon,chuan,hoi_thong_tin_mon#23,train
+nhờ bạn: CSE3050 có mấy tín chỉ thế đi,hoi_thong_tin_mon,co_dem,hoi_thong_tin_mon#23,train
+triet hoc Mac Lenin co may tin chi the,hoi_thong_tin_mon,khong_dau,hoi_thong_tin_mon#23,train
+kinh tế lượng có mấy tc thế,hoi_thong_tin_mon,viet_tat,hoi_thong_tin_mon#23,train
+môn AET2014 nên học vào năm mấy,hoi_thong_tin_mon,chuan,hoi_thong_tin_mon#24,train
+"cho mình hỏi, môn AET2014 nên học vào năm mấy đi",hoi_thong_tin_mon,co_dem,hoi_thong_tin_mon#24,train
+mon co so du lieu nen hoc vao nam may,hoi_thong_tin_mon,khong_dau,hoi_thong_tin_mon#24,train
+mon xac suat thong ke nen hoc vao nam may,hoi_thong_tin_mon,viet_tat,hoi_thong_tin_mon#24,train
+vật lý 1 dành cho hướng nào,hoi_thong_tin_mon,chuan,hoi_thong_tin_mon#25,train
+này thiết kế luận lý số dành cho hướng nào,hoi_thong_tin_mon,co_dem,hoi_thong_tin_mon#25,train
+cau truc du lieu danh cho huong nao,hoi_thong_tin_mon,khong_dau,hoi_thong_tin_mon#25,train
+thị giác máy tính dành cho hướng nào,hoi_thong_tin_mon,viet_tat,hoi_thong_tin_mon#25,train
+tiếng Anh B1 có phải môn cốt lõi không,hoi_thong_tin_mon,chuan,hoi_thong_tin_mon#26,train
+đại số tuyến tính có phải môn cốt lõi không nha,hoi_thong_tin_mon,co_dem,hoi_thong_tin_mon#26,train
+thi giac may tinh co phai mon cot loi khong,hoi_thong_tin_mon,khong_dau,hoi_thong_tin_mon#26,train
+cong nghe phan mem co phai mon cot loi ko,hoi_thong_tin_mon,viet_tat,hoi_thong_tin_mon#26,train
+môn điện toán đám mây học kỳ nào thì hợp,hoi_thong_tin_mon,chuan,hoi_thong_tin_mon#27,train
+này môn kinh tế lượng học kỳ nào thì hợp với,hoi_thong_tin_mon,co_dem,hoi_thong_tin_mon#27,train
+mon cau truc du lieu hoc ky nao thi hop,hoi_thong_tin_mon,khong_dau,hoi_thong_tin_mon#27,train
+mon hoc may hoc ki nao thi hop,hoi_thong_tin_mon,viet_tat,hoi_thong_tin_mon#27,train
+tìm thông tin môn Giải tích 1,hoi_thong_tin_mon,chuan,hoi_thong_tin_mon#28,train
+"cho mình hỏi, tìm thông tin môn phát triển ứng dụng web ạ",hoi_thong_tin_mon,co_dem,hoi_thong_tin_mon#28,train
+tim thong tin mon XSTK,hoi_thong_tin_mon,khong_dau,hoi_thong_tin_mon#28,train
+tìm thông tin môn phát triển ứng dụng web,hoi_thong_tin_mon,viet_tat,hoi_thong_tin_mon#28,train
+vật lý 1 là môn mấy tín,hoi_thong_tin_mon,chuan,hoi_thong_tin_mon#29,train
+bạn ơi khoa học dữ liệu là môn mấy tín,hoi_thong_tin_mon,co_dem,hoi_thong_tin_mon#29,train
+thiet ke luan ly so la mon may tin,hoi_thong_tin_mon,khong_dau,hoi_thong_tin_mon#29,train
+cấu trúc dữ liệu là môn mấy tín,hoi_thong_tin_mon,viet_tat,hoi_thong_tin_mon#29,train
+muốn học thiết kế luận lý số thì cần điều kiện gì,hoi_thong_tin_mon,chuan,hoi_thong_tin_mon#30,train
+"cho mình hỏi, muốn học lập trình nâng cao thì cần điều kiện gì ạ",hoi_thong_tin_mon,co_dem,hoi_thong_tin_mon#30,train
+muon hoc giai tich 2 thi can dieu kien gi,hoi_thong_tin_mon,khong_dau,hoi_thong_tin_mon#30,train
+muốn học phát triển ứng dụng web thì cần điều kiện j,hoi_thong_tin_mon,viet_tat,hoi_thong_tin_mon#30,train
+tại sao bạn gợi ý môn này,hoi_ly_do,chuan,hoi_ly_do#0,train
+tai sao ban goi y mon nay,hoi_ly_do,khong_dau,hoi_ly_do#0,train
+vì sao mình phải học lại CTDL,hoi_ly_do,chuan,hoi_ly_do#1,train
+vì sao mình phải học lại khoa học dữ liệu ạ,hoi_ly_do,co_dem,hoi_ly_do#1,train
+vi sao minh phai hoc lai he dieu hanh,hoi_ly_do,khong_dau,hoi_ly_do#1,train
+vì sao mk phải học lại học máy,hoi_ly_do,viet_tat,hoi_ly_do#1,train
+lý do bạn xếp giải tích 2 vào kỳ này là gì,hoi_ly_do,chuan,hoi_ly_do#2,test
+bạn ơi lý do bạn xếp thiết kế luận lý số vào kỳ này là gì,hoi_ly_do,co_dem,hoi_ly_do#2,test
+ly do ban xep kinh te luong vao ky nay la gi,hoi_ly_do,khong_dau,hoi_ly_do#2,test
+lý do b xếp cơ sở dữ liệu vào kì này là j,hoi_ly_do,viet_tat,hoi_ly_do#2,test
+giải thích giúp mình vì sao lại chọn lớp đó,hoi_ly_do,chuan,hoi_ly_do#3,train
+bạn ơi giải thích giúp mình vì sao lại chọn lớp đó,hoi_ly_do,co_dem,hoi_ly_do#3,train
+giai thich giup minh vi sao lai chon lop do,hoi_ly_do,khong_dau,hoi_ly_do#3,train
+giải thích giúp mk vì sao lại chọn lớp đó,hoi_ly_do,viet_tat,hoi_ly_do#3,train
+sao lại bị trùng lịch,hoi_ly_do,chuan,hoi_ly_do#4,train
+"cho mình hỏi, sao lại bị trùng lịch",hoi_ly_do,co_dem,hoi_ly_do#4,train
+sao lai bi trung lich,hoi_ly_do,khong_dau,hoi_ly_do#4,train
+tại sao xác suất thống kê không xếp được,hoi_ly_do,chuan,hoi_ly_do#5,train
+xin hỏi tại sao công nghệ phần mềm không xếp được với,hoi_ly_do,co_dem,hoi_ly_do#5,train
+tai sao co so du lieu khong xep duoc,hoi_ly_do,khong_dau,hoi_ly_do#5,train
+tại sao CSE3050 ko xếp được,hoi_ly_do,viet_tat,hoi_ly_do#5,train
+dựa vào đâu mà bạn gợi ý vậy,hoi_ly_do,chuan,hoi_ly_do#6,test
+à dựa vào đâu mà bạn gợi ý vậy với,hoi_ly_do,co_dem,hoi_ly_do#6,test
+dua vao dau ma ban goi y vay,hoi_ly_do,khong_dau,hoi_ly_do#6,test
+dua vao dau ma b goi y z,hoi_ly_do,viet_tat,hoi_ly_do#6,test
+vì sao lớp này bị báo đầy,hoi_ly_do,chuan,hoi_ly_do#7,train
+à vì sao lớp này bị báo đầy đi,hoi_ly_do,co_dem,hoi_ly_do#7,train
+vi sao lop nay bi bao day,hoi_ly_do,khong_dau,hoi_ly_do#7,train
+bạn căn cứ vào đâu để khuyên mình học môn này,hoi_ly_do,chuan,hoi_ly_do#8,train
+à bạn căn cứ vào đâu để khuyên mình học môn này giúp mình với,hoi_ly_do,co_dem,hoi_ly_do#8,train
+ban can cu vao dau de khuyen minh hoc mon nay,hoi_ly_do,khong_dau,hoi_ly_do#8,train
+bạn căn cứ vào đâu để khuyên mk học môn này,hoi_ly_do,viet_tat,hoi_ly_do#8,train
+giải thích cho mình rõ hơn đi,hoi_ly_do,chuan,hoi_ly_do#9,test
+"cho mình hỏi, giải thích cho mình rõ hơn đi với",hoi_ly_do,co_dem,hoi_ly_do#9,test
+giai thich cho minh ro hon di,hoi_ly_do,khong_dau,hoi_ly_do#9,test
+giải thích cho mk rõ hơn đi,hoi_ly_do,viet_tat,hoi_ly_do#9,test
+tại sao lại là cấu trúc dữ liệu mà không phải môn khác,hoi_ly_do,chuan,hoi_ly_do#10,train
+xin hỏi tại sao lại là XSTK mà không phải môn khác nha,hoi_ly_do,co_dem,hoi_ly_do#10,train
+tai sao lai la thi giac may tinh ma khong phai mon khac,hoi_ly_do,khong_dau,hoi_ly_do#10,train
+tai sao lai la CSE3050 ma ko phai mon khac,hoi_ly_do,viet_tat,hoi_ly_do#10,train
+mình chưa hiểu vì sao lại gợi ý như vậy,hoi_ly_do,chuan,hoi_ly_do#11,train
+mình chưa hiểu vì sao lại gợi ý như vậy nhé,hoi_ly_do,co_dem,hoi_ly_do#11,train
+minh chua hieu vi sao lai goi y nhu vay,hoi_ly_do,khong_dau,hoi_ly_do#11,train
+mk chưa hiểu vì sao lại gợi ý như z,hoi_ly_do,viet_tat,hoi_ly_do#11,train
+vì sao bạn xếp nhập môn lập trình vào kỳ này,hoi_ly_do,chuan,hoi_ly_do#12,train
+bạn ơi vì sao bạn xếp kiến trúc máy tính vào kỳ này giúp mình với,hoi_ly_do,co_dem,hoi_ly_do#12,train
+vi sao ban xep CTDL vao ky nay,hoi_ly_do,khong_dau,hoi_ly_do#12,train
+vi sao ban xep giai tich 2 vao ki nay,hoi_ly_do,viet_tat,hoi_ly_do#12,train
+giải thích giúp mình tại sao lại báo trùng lịch,hoi_ly_do,chuan,hoi_ly_do#13,train
+giải thích giúp mình tại sao lại báo trùng lịch giúp mình với,hoi_ly_do,co_dem,hoi_ly_do#13,train
+giai thich giup minh tai sao lai bao trung lich,hoi_ly_do,khong_dau,hoi_ly_do#13,train
+tại sao bạn không gợi ý nhập môn lập trình,hoi_ly_do,chuan,hoi_ly_do#14,train
+tại sao bạn không gợi ý lập trình nâng cao nha,hoi_ly_do,co_dem,hoi_ly_do#14,train
+tai sao ban khong goi y tu tuong Ho Chi Minh,hoi_ly_do,khong_dau,hoi_ly_do#14,train
+tại sao b ko gợi ý điện toán đám mây,hoi_ly_do,viet_tat,hoi_ly_do#14,train
+sao bạn bảo mình phải học môn này,hoi_ly_do,chuan,hoi_ly_do#15,test
+nhờ bạn: sao bạn bảo mình phải học môn này,hoi_ly_do,co_dem,hoi_ly_do#15,test
+sao ban bao minh phai hoc mon nay,hoi_ly_do,khong_dau,hoi_ly_do#15,test
+sao bạn bảo mk phải học môn này,hoi_ly_do,viet_tat,hoi_ly_do#15,test
+lý do gì mà lớp này không chọn được,hoi_ly_do,chuan,hoi_ly_do#16,test
+à lý do gì mà lớp này không chọn được giúp mình với,hoi_ly_do,co_dem,hoi_ly_do#16,test
+ly do gi ma lop nay khong chon duoc,hoi_ly_do,khong_dau,hoi_ly_do#16,test
+lý do j mà lớp này ko chọn đc,hoi_ly_do,viet_tat,hoi_ly_do#16,test
+bạn dựa trên quy tắc nào vậy,hoi_ly_do,chuan,hoi_ly_do#17,train
+nhờ bạn: bạn dựa trên quy tắc nào vậy nhé,hoi_ly_do,co_dem,hoi_ly_do#17,train
+ban dua tren quy tac nao vay,hoi_ly_do,khong_dau,hoi_ly_do#17,train
+cho mình biết lý do bạn khuyên như vậy,hoi_ly_do,chuan,hoi_ly_do#18,train
+cho mình biết lý do bạn khuyên như vậy đi,hoi_ly_do,co_dem,hoi_ly_do#18,train
+cho minh biet ly do ban khuyen nhu vay,hoi_ly_do,khong_dau,hoi_ly_do#18,train
+cho mk biet ly do b khuyen nhu z,hoi_ly_do,viet_tat,hoi_ly_do#18,train
+tại sao lại có cảnh báo ở lớp này,hoi_ly_do,chuan,hoi_ly_do#19,train
+xin hỏi tại sao lại có cảnh báo ở lớp này,hoi_ly_do,co_dem,hoi_ly_do#19,train
+tai sao lai co canh bao o lop nay,hoi_ly_do,khong_dau,hoi_ly_do#19,train
+vì sao lớp tiếng Anh B1 bị loại,hoi_ly_do,chuan,hoi_ly_do#20,train
+vì sao lớp khoa học dữ liệu bị loại với,hoi_ly_do,co_dem,hoi_ly_do#20,train
+vi sao lop co so du lieu bi loai,hoi_ly_do,khong_dau,hoi_ly_do#20,train
+vì sao lớp hệ điều hành bị loại,hoi_ly_do,viet_tat,hoi_ly_do#20,train
+bạn giải thích kết quả này giúp mình với,hoi_ly_do,chuan,hoi_ly_do#21,test
+à bạn giải thích kết quả này giúp mình với ạ,hoi_ly_do,co_dem,hoi_ly_do#21,test
+ban giai thich ket qua nay giup minh voi,hoi_ly_do,khong_dau,hoi_ly_do#21,test
+b giai thich ket qua nay giup minh vs,hoi_ly_do,viet_tat,hoi_ly_do#21,test
+sao lại gợi ý mạng máy tính cho mình,hoi_ly_do,chuan,hoi_ly_do#22,train
+ê sao lại gợi ý vật lý 1 cho mình ạ,hoi_ly_do,co_dem,hoi_ly_do#22,train
+sao lai goi y xac suat thong ke cho minh,hoi_ly_do,khong_dau,hoi_ly_do#22,train
+sao lại gợi ý trí tuệ nhân tạo cho mk,hoi_ly_do,viet_tat,hoi_ly_do#22,train
+tại sao mình không đăng ký được lớp đó,hoi_ly_do,chuan,hoi_ly_do#23,train
+ê tại sao mình không đăng ký được lớp đó nha,hoi_ly_do,co_dem,hoi_ly_do#23,train
+tai sao minh khong dang ky duoc lop do,hoi_ly_do,khong_dau,hoi_ly_do#23,train
+căn cứ nào để bạn xếp lịch như vậy,hoi_ly_do,chuan,hoi_ly_do#24,train
+căn cứ nào để bạn xếp lịch như vậy nha,hoi_ly_do,co_dem,hoi_ly_do#24,train
+can cu nao de ban xep lich nhu vay,hoi_ly_do,khong_dau,hoi_ly_do#24,train
+can cu nao de b xep lich nhu z,hoi_ly_do,viet_tat,hoi_ly_do#24,train
+mình muốn biết vì sao lại có kết quả này,hoi_ly_do,chuan,hoi_ly_do#25,train
+"mình thắc mắc, mình muốn biết vì sao lại có kết quả này",hoi_ly_do,co_dem,hoi_ly_do#25,train
+minh muon biet vi sao lai co ket qua nay,hoi_ly_do,khong_dau,hoi_ly_do#25,train
+bạn nói rõ lý do được không,hoi_ly_do,chuan,hoi_ly_do#26,train
+à bạn nói rõ lý do được không nhé,hoi_ly_do,co_dem,hoi_ly_do#26,train
+ban noi ro ly do duoc khong,hoi_ly_do,khong_dau,hoi_ly_do#26,train
+b noi ro ly do dc ko,hoi_ly_do,viet_tat,hoi_ly_do#26,train
+tại sao lại khuyên mình học bù đại số tuyến tính,hoi_ly_do,chuan,hoi_ly_do#27,train
+này tại sao lại khuyên mình học bù thị giác máy tính đi,hoi_ly_do,co_dem,hoi_ly_do#27,train
+tai sao lai khuyen minh hoc bu Giai tich 1,hoi_ly_do,khong_dau,hoi_ly_do#27,train
+tại sao lại khuyên mình học bù XSTK,hoi_ly_do,viet_tat,hoi_ly_do#27,train
+vì sao kinh tế lượng được ưu tiên,hoi_ly_do,chuan,hoi_ly_do#28,train
+"mình thắc mắc, vì sao XSTK được ưu tiên",hoi_ly_do,co_dem,hoi_ly_do#28,train
+vi sao thiet ke luan ly so duoc uu tien,hoi_ly_do,khong_dau,hoi_ly_do#28,train
+vì sao hệ điều hành đc ưu tiên,hoi_ly_do,viet_tat,hoi_ly_do#28,train
+sao bạn lại chọn lớp này cho mình,hoi_ly_do,chuan,hoi_ly_do#29,train
+"cho mình hỏi, sao bạn lại chọn lớp này cho mình với",hoi_ly_do,co_dem,hoi_ly_do#29,train
+sao ban lai chon lop nay cho minh,hoi_ly_do,khong_dau,hoi_ly_do#29,train
+sao b lại chọn lớp này cho mk,hoi_ly_do,viet_tat,hoi_ly_do#29,train
+tại sao thế,hoi_ly_do,chuan,hoi_ly_do#30,train
+bạn ơi tại sao thế đi,hoi_ly_do,co_dem,hoi_ly_do#30,train
+tai sao the,hoi_ly_do,khong_dau,hoi_ly_do#30,train
+mình còn thiếu bao nhiêu tín chỉ tự chọn,hoi_tu_chon,chuan,hoi_tu_chon#0,train
+xin hỏi mình còn thiếu bao nhiêu tín chỉ tự chọn,hoi_tu_chon,co_dem,hoi_tu_chon#0,train
+minh con thieu bao nhieu tin chi tu chon,hoi_tu_chon,khong_dau,hoi_tu_chon#0,train
+mk con thieu bao nhieu tc tu chon,hoi_tu_chon,viet_tat,hoi_tu_chon#0,train
+mình nên chọn môn tự chọn nào,hoi_tu_chon,chuan,hoi_tu_chon#1,train
+xin hỏi mình nên chọn môn tự chọn nào,hoi_tu_chon,co_dem,hoi_tu_chon#1,train
+minh nen chon mon tu chon nao,hoi_tu_chon,khong_dau,hoi_tu_chon#1,train
+môn tự chọn nào hợp với hướng kỹ thuật phần mềm,hoi_tu_chon,chuan,hoi_tu_chon#2,train
+"mình thắc mắc, môn tự chọn nào hợp với hướng công nghệ tài chính nha",hoi_tu_chon,co_dem,hoi_tu_chon#2,train
+mon tu chon nao hop voi huong ky thuat phan mem,hoi_tu_chon,khong_dau,hoi_tu_chon#2,train
+mon tu chon nao hop vs huong ky thuat phan mem,hoi_tu_chon,viet_tat,hoi_tu_chon#2,train
+mình cần bao nhiêu tín chỉ tự chọn M5,hoi_tu_chon,chuan,hoi_tu_chon#3,test
+này mình cần bao nhiêu tín chỉ tự chọn M5 nha,hoi_tu_chon,co_dem,hoi_tu_chon#3,test
+minh can bao nhieu tin chi tu chon M5,hoi_tu_chon,khong_dau,hoi_tu_chon#3,test
+mk cần bao nhiêu tc tự chọn M5,hoi_tu_chon,viet_tat,hoi_tu_chon#3,test
+gợi ý môn tự chọn cho mình,hoi_tu_chon,chuan,hoi_tu_chon#4,train
+goi y mon tu chon cho minh,hoi_tu_chon,khong_dau,hoi_tu_chon#4,train
+goi y mon tu chon cho mk,hoi_tu_chon,viet_tat,hoi_tu_chon#4,train
+hướng công nghệ tài chính học những môn gì,hoi_tu_chon,chuan,hoi_tu_chon#5,train
+hướng vi mạch học những môn gì nhé,hoi_tu_chon,co_dem,hoi_tu_chon#5,train
+huong ky thuat phan mem hoc nhung mon gi,hoi_tu_chon,khong_dau,hoi_tu_chon#5,train
+hướng fintech học những môn j,hoi_tu_chon,viet_tat,hoi_tu_chon#5,train
+nhóm tự chọn M2 gồm những môn nào,hoi_tu_chon,chuan,hoi_tu_chon#6,train
+à nhóm tự chọn M2 gồm những môn nào nha,hoi_tu_chon,co_dem,hoi_tu_chon#6,train
+nhom tu chon M2 gom nhung mon nao,hoi_tu_chon,khong_dau,hoi_tu_chon#6,train
+nhóm tự chọn M2 gồm nhg môn nào,hoi_tu_chon,viet_tat,hoi_tu_chon#6,train
+mình cần đủ bao nhiêu tín chỉ tự chọn để tốt nghiệp,hoi_tu_chon,chuan,hoi_tu_chon#7,train
+à mình cần đủ bao nhiêu tín chỉ tự chọn để tốt nghiệp với,hoi_tu_chon,co_dem,hoi_tu_chon#7,train
+minh can du bao nhieu tin chi tu chon de tot nghiep,hoi_tu_chon,khong_dau,hoi_tu_chon#7,train
+mk can du bao nhieu tin chi tu chon de tot nghiep,hoi_tu_chon,viet_tat,hoi_tu_chon#7,train
+môn cốt lõi của hướng kỹ thuật phần mềm là gì,hoi_tu_chon,chuan,hoi_tu_chon#8,test
+môn cốt lõi của hướng fintech là gì,hoi_tu_chon,co_dem,hoi_tu_chon#8,test
+mon cot loi cua huong vi mach la gi,hoi_tu_chon,khong_dau,hoi_tu_chon#8,test
+môn cốt lõi của hướng kỹ thuật phần mềm là j,hoi_tu_chon,viet_tat,hoi_tu_chon#8,test
+"mình chưa biết chọn hướng nào, tư vấn giúp",hoi_tu_chon,chuan,hoi_tu_chon#9,test
+"mình chưa biết chọn hướng nào, tư vấn giúp nhé",hoi_tu_chon,co_dem,hoi_tu_chon#9,test
+"minh chua biet chon huong nao, tu van giup",hoi_tu_chon,khong_dau,hoi_tu_chon#9,test
+"mk chua biet chon huong nao, tu van giup",hoi_tu_chon,viet_tat,hoi_tu_chon#9,test
+tự chọn kỳ này có những môn nào,hoi_tu_chon,chuan,hoi_tu_chon#10,train
+xin hỏi tự chọn kỳ này có những môn nào với,hoi_tu_chon,co_dem,hoi_tu_chon#10,train
+tu chon ky nay co nhung mon nao,hoi_tu_chon,khong_dau,hoi_tu_chon#10,train
+tự chọn kì này có những môn nào,hoi_tu_chon,viet_tat,hoi_tu_chon#10,train
+mình nên theo hướng nào,hoi_tu_chon,chuan,hoi_tu_chon#11,train
+mình nên theo hướng nào nhé,hoi_tu_chon,co_dem,hoi_tu_chon#11,train
+minh nen theo huong nao,hoi_tu_chon,khong_dau,hoi_tu_chon#11,train
+mk nên theo hướng nào,hoi_tu_chon,viet_tat,hoi_tu_chon#11,train
+tự chọn của mình còn thiếu bao nhiêu tín,hoi_tu_chon,chuan,hoi_tu_chon#12,test
+này tự chọn của mình còn thiếu bao nhiêu tín ạ,hoi_tu_chon,co_dem,hoi_tu_chon#12,test
+tu chon cua minh con thieu bao nhieu tin,hoi_tu_chon,khong_dau,hoi_tu_chon#12,test
+tu chon cua mk con thieu bao nhieu tin,hoi_tu_chon,viet_tat,hoi_tu_chon#12,test
+mình nên đăng ký môn tự chọn nào kỳ này,hoi_tu_chon,chuan,hoi_tu_chon#13,train
+xin hỏi mình nên đăng ký môn tự chọn nào kỳ này,hoi_tu_chon,co_dem,hoi_tu_chon#13,train
+minh nen dang ky mon tu chon nao ky nay,hoi_tu_chon,khong_dau,hoi_tu_chon#13,train
+mk nen dang ky mon tu chon nao ki nay,hoi_tu_chon,viet_tat,hoi_tu_chon#13,train
+những môn tự chọn của hướng AI gồm gì,hoi_tu_chon,chuan,hoi_tu_chon#14,train
+những môn tự chọn của hướng trí tuệ nhân tạo gồm gì giúp mình với,hoi_tu_chon,co_dem,hoi_tu_chon#14,train
+nhung mon tu chon cua huong cong nghe tai chinh gom gi,hoi_tu_chon,khong_dau,hoi_tu_chon#14,train
+những môn tự chọn của hướng kỹ thuật phần mềm gồm j,hoi_tu_chon,viet_tat,hoi_tu_chon#14,train
+cho mình xem danh sách môn tự chọn,hoi_tu_chon,chuan,hoi_tu_chon#15,train
+cho mình xem danh sách môn tự chọn giúp mình với,hoi_tu_chon,co_dem,hoi_tu_chon#15,train
+cho minh xem danh sach mon tu chon,hoi_tu_chon,khong_dau,hoi_tu_chon#15,train
+cho mk xem danh sách môn tự chọn,hoi_tu_chon,viet_tat,hoi_tu_chon#15,train
+tự chọn khối M5 cần mấy tín chỉ,hoi_tu_chon,chuan,hoi_tu_chon#16,test
+này tự chọn khối M5 cần mấy tín chỉ với,hoi_tu_chon,co_dem,hoi_tu_chon#16,test
+tu chon khoi M5 can may tin chi,hoi_tu_chon,khong_dau,hoi_tu_chon#16,test
+mình học hướng vi mạch thì chọn môn tự chọn nào,hoi_tu_chon,chuan,hoi_tu_chon#17,train
+ê mình học hướng fintech thì chọn môn tự chọn nào với,hoi_tu_chon,co_dem,hoi_tu_chon#17,train
+minh hoc huong AI thi chon mon tu chon nao,hoi_tu_chon,khong_dau,hoi_tu_chon#17,train
+mình học hướng AI thì chọn môn tự chọn nào,hoi_tu_chon,viet_tat,hoi_tu_chon#17,train
+mình cần học thêm bao nhiêu tín chỉ tự chọn nữa,hoi_tu_chon,chuan,hoi_tu_chon#18,train
+nhờ bạn: mình cần học thêm bao nhiêu tín chỉ tự chọn nữa ạ,hoi_tu_chon,co_dem,hoi_tu_chon#18,train
+minh can hoc them bao nhieu tin chi tu chon nua,hoi_tu_chon,khong_dau,hoi_tu_chon#18,train
+mk can hoc them bao nhieu tc tu chon nua,hoi_tu_chon,viet_tat,hoi_tu_chon#18,train
+có những môn tự chọn nào cho mình,hoi_tu_chon,chuan,hoi_tu_chon#19,train
+bạn ơi có những môn tự chọn nào cho mình giúp mình với,hoi_tu_chon,co_dem,hoi_tu_chon#19,train
+co nhung mon tu chon nao cho minh,hoi_tu_chon,khong_dau,hoi_tu_chon#19,train
+môn tự chọn nào dễ học,hoi_tu_chon,chuan,hoi_tu_chon#20,train
+ê môn tự chọn nào dễ học nhé,hoi_tu_chon,co_dem,hoi_tu_chon#20,train
+mon tu chon nao de hoc,hoi_tu_chon,khong_dau,hoi_tu_chon#20,train
+nhóm tự chọn M3 là gì,hoi_tu_chon,chuan,hoi_tu_chon#21,train
+ê nhóm tự chọn M3 là gì giúp mình với,hoi_tu_chon,co_dem,hoi_tu_chon#21,train
+nhom tu chon M3 la gi,hoi_tu_chon,khong_dau,hoi_tu_chon#21,train
+nhóm tự chọn M3 là j,hoi_tu_chon,viet_tat,hoi_tu_chon#21,train
+hướng chuyên sâu nào hợp với mình,hoi_tu_chon,chuan,hoi_tu_chon#22,train
+ê hướng chuyên sâu nào hợp với mình,hoi_tu_chon,co_dem,hoi_tu_chon#22,train
+huong chuyen sau nao hop voi minh,hoi_tu_chon,khong_dau,hoi_tu_chon#22,train
+huong chuyen sau nao hop vs minh,hoi_tu_chon,viet_tat,hoi_tu_chon#22,train
+mình chưa chọn hướng thì nên chọn gì,hoi_tu_chon,chuan,hoi_tu_chon#23,train
+bạn ơi mình chưa chọn hướng thì nên chọn gì,hoi_tu_chon,co_dem,hoi_tu_chon#23,train
+minh chua chon huong thi nen chon gi,hoi_tu_chon,khong_dau,hoi_tu_chon#23,train
+mk chưa chọn hướng thì nên chọn gì,hoi_tu_chon,viet_tat,hoi_tu_chon#23,train
+tư vấn giúp mình chọn chuyên sâu,hoi_tu_chon,chuan,hoi_tu_chon#24,test
+tư vấn giúp mình chọn chuyên sâu giúp mình với,hoi_tu_chon,co_dem,hoi_tu_chon#24,test
+tu van giup minh chon chuyen sau,hoi_tu_chon,khong_dau,hoi_tu_chon#24,test
+tự chọn của hướng công nghệ tài chính có những môn nào,hoi_tu_chon,chuan,hoi_tu_chon#25,train
+à tự chọn của hướng công nghệ tài chính có những môn nào đi,hoi_tu_chon,co_dem,hoi_tu_chon#25,train
+tu chon cua huong AI co nhung mon nao,hoi_tu_chon,khong_dau,hoi_tu_chon#25,train
+tự chọn của hướng SE có nhg môn nào,hoi_tu_chon,viet_tat,hoi_tu_chon#25,train
+học hướng vi mạch cần những môn nào,hoi_tu_chon,chuan,hoi_tu_chon#26,train
+xin hỏi học hướng AI cần những môn nào,hoi_tu_chon,co_dem,hoi_tu_chon#26,train
+hoc huong cong nghe tai chinh can nhung mon nao,hoi_tu_chon,khong_dau,hoi_tu_chon#26,train
+hoc huong AI can nhg mon nao,hoi_tu_chon,viet_tat,hoi_tu_chon#26,train
+mình đã đủ tín chỉ tự chọn chưa,hoi_tu_chon,chuan,hoi_tu_chon#27,train
+mình đã đủ tín chỉ tự chọn chưa với,hoi_tu_chon,co_dem,hoi_tu_chon#27,train
+minh da du tin chi tu chon chua,hoi_tu_chon,khong_dau,hoi_tu_chon#27,train
+mk da du tc tu chon chua,hoi_tu_chon,viet_tat,hoi_tu_chon#27,train
+kỳ này mở những môn tự chọn nào,hoi_tu_chon,chuan,hoi_tu_chon#28,train
+bạn ơi kỳ này mở những môn tự chọn nào giúp mình với,hoi_tu_chon,co_dem,hoi_tu_chon#28,train
+ky nay mo nhung mon tu chon nao,hoi_tu_chon,khong_dau,hoi_tu_chon#28,train
+ki nay mo nhung mon tu chon nao,hoi_tu_chon,viet_tat,hoi_tu_chon#28,train
+so sánh giúp mình hướng kỹ thuật phần mềm và hướng kỹ thuật phần mềm,hoi_tu_chon,chuan,hoi_tu_chon#29,train
+"mình thắc mắc, so sánh giúp mình hướng kỹ thuật phần mềm và hướng kỹ thuật phần mềm ạ",hoi_tu_chon,co_dem,hoi_tu_chon#29,train
+so sanh giup minh huong vi mach va huong vi mach,hoi_tu_chon,khong_dau,hoi_tu_chon#29,train
+so sánh giúp mình hướng SE và hướng SE,hoi_tu_chon,viet_tat,hoi_tu_chon#29,train
+mình nên chọn tự chọn nào để hợp hướng trí tuệ nhân tạo,hoi_tu_chon,chuan,hoi_tu_chon#30,train
+nhờ bạn: mình nên chọn tự chọn nào để hợp hướng IoT,hoi_tu_chon,co_dem,hoi_tu_chon#30,train
+minh nen chon tu chon nao de hop huong IoT,hoi_tu_chon,khong_dau,hoi_tu_chon#30,train
+mk nên chọn tự chọn nào để hợp hướng công nghệ tài chính,hoi_tu_chon,viet_tat,hoi_tu_chon#30,train
+"không phải, ý mình là môn khác",sua_loi,chuan,sua_loi#0,test
+"à không phải, ý mình là môn khác",sua_loi,co_dem,sua_loi#0,test
+"khong phai, y minh la mon khac",sua_loi,khong_dau,sua_loi#0,test
+"ko phải, ý mk là môn khác",sua_loi,viet_tat,sua_loi#0,test
+bạn hiểu sai ý mình rồi,sua_loi,chuan,sua_loi#1,train
+này bạn hiểu sai ý mình rồi ạ,sua_loi,co_dem,sua_loi#1,train
+ban hieu sai y minh roi,sua_loi,khong_dau,sua_loi#1,train
+b hiểu sai ý mk rồi,sua_loi,viet_tat,sua_loi#1,train
+sai rồi,sua_loi,chuan,sua_loi#2,test
+sai rồi với,sua_loi,co_dem,sua_loi#2,test
+sai roi,sua_loi,khong_dau,sua_loi#2,test
+sai r,sua_loi,viet_tat,sua_loi#2,test
+không đúng,sua_loi,chuan,sua_loi#3,train
+bạn ơi không đúng giúp mình với,sua_loi,co_dem,sua_loi#3,train
+khong dung,sua_loi,khong_dau,sua_loi#3,train
+ko đúng,sua_loi,viet_tat,sua_loi#3,train
+ý mình không phải vậy,sua_loi,chuan,sua_loi#4,train
+"cho mình hỏi, ý mình không phải vậy giúp mình với",sua_loi,co_dem,sua_loi#4,train
+y minh khong phai vay,sua_loi,khong_dau,sua_loi#4,train
+ý mk không phải z,sua_loi,viet_tat,sua_loi#4,train
+mình muốn hỏi chuyện khác,sua_loi,chuan,sua_loi#5,train
+à mình muốn hỏi chuyện khác nhé,sua_loi,co_dem,sua_loi#5,train
+minh muon hoi chuyen khac,sua_loi,khong_dau,sua_loi#5,train
+mk muốn hỏi chuyện khác,sua_loi,viet_tat,sua_loi#5,train
+"bạn hiểu nhầm rồi, mình hỏi về khoa học dữ liệu",sua_loi,chuan,sua_loi#6,train
+"bạn hiểu nhầm rồi, mình hỏi về hệ điều hành",sua_loi,co_dem,sua_loi#6,train
+"ban hieu nham roi, minh hoi ve kinh te luong",sua_loi,khong_dau,sua_loi#6,train
+"b hieu nham roi, minh hoi ve an ninh thong tin",sua_loi,viet_tat,sua_loi#6,train
+"không phải kinh tế lượng, mình nói XSTK cơ",sua_loi,chuan,sua_loi#7,test
+"xin hỏi không phải mạng máy tính, mình nói tư tưởng Hồ Chí Minh cơ nha",sua_loi,co_dem,sua_loi#7,test
+"khong phai tieng Anh B1, minh noi lap trinh nang cao co",sua_loi,khong_dau,sua_loi#7,test
+"ko phải xác suất thống kê, mk nói học máy cơ",sua_loi,viet_tat,sua_loi#7,test
+"nhầm rồi, mình nói kỳ 1 chứ không phải kỳ khác",sua_loi,chuan,sua_loi#8,test
+"à nhầm rồi, mình nói kỳ 8 chứ không phải kỳ khác giúp mình với",sua_loi,co_dem,sua_loi#8,test
+"nham roi, minh noi ky 8 chu khong phai ky khac",sua_loi,khong_dau,sua_loi#8,test
+"nhầm r, mình nói kỳ 8 chứ ko phải kỳ khác",sua_loi,viet_tat,sua_loi#8,test
+thôi không phải cái đó,sua_loi,chuan,sua_loi#9,train
+thôi không phải cái đó nhé,sua_loi,co_dem,sua_loi#9,train
+thoi khong phai cai do,sua_loi,khong_dau,sua_loi#9,train
+thoi ko phai cai do,sua_loi,viet_tat,sua_loi#9,train
+ý mình là xếp lịch chứ không phải gợi ý môn,sua_loi,chuan,sua_loi#10,train
+"cho mình hỏi, ý mình là xếp lịch chứ không phải gợi ý môn",sua_loi,co_dem,sua_loi#10,train
+y minh la xep lich chu khong phai goi y mon,sua_loi,khong_dau,sua_loi#10,train
+ý mk là xếp lịch chứ ko phải gợi ý môn,sua_loi,viet_tat,sua_loi#10,train
+bạn trả lời lạc đề rồi,sua_loi,chuan,sua_loi#11,train
+à bạn trả lời lạc đề rồi giúp mình với,sua_loi,co_dem,sua_loi#11,train
+ban tra loi lac de roi,sua_loi,khong_dau,sua_loi#11,train
+b tra loi lac de r,sua_loi,viet_tat,sua_loi#11,train
+"không phải thế, nghe mình nói lại nhé",sua_loi,chuan,sua_loi#12,train
+"à không phải thế, nghe mình nói lại nhé giúp mình với",sua_loi,co_dem,sua_loi#12,train
+"khong phai the, nghe minh noi lai nhe",sua_loi,khong_dau,sua_loi#12,train
+"khong phai the, nghe mk noi lai nhe",sua_loi,viet_tat,sua_loi#12,train
+"ý mình không phải vậy, nghe lại nhé",sua_loi,chuan,sua_loi#13,train
+"xin hỏi ý mình không phải vậy, nghe lại nhé",sua_loi,co_dem,sua_loi#13,train
+"y minh khong phai vay, nghe lai nhe",sua_loi,khong_dau,sua_loi#13,train
+"ý mk ko phải z, nghe lại nhé",sua_loi,viet_tat,sua_loi#13,train
+bạn trả lời sai ý mình rồi,sua_loi,chuan,sua_loi#14,train
+bạn ơi bạn trả lời sai ý mình rồi nhé,sua_loi,co_dem,sua_loi#14,train
+ban tra loi sai y minh roi,sua_loi,khong_dau,sua_loi#14,train
+b trả lời sai ý mình r,sua_loi,viet_tat,sua_loi#14,train
+không phải cái mình hỏi,sua_loi,chuan,sua_loi#15,test
+khong phai cai minh hoi,sua_loi,khong_dau,sua_loi#15,test
+ko phải cái mình hỏi,sua_loi,viet_tat,sua_loi#15,test
+bạn hiểu lầm rồi,sua_loi,chuan,sua_loi#16,train
+"mình thắc mắc, bạn hiểu lầm rồi nhé",sua_loi,co_dem,sua_loi#16,train
+ban hieu lam roi,sua_loi,khong_dau,sua_loi#16,train
+b hieu lam r,sua_loi,viet_tat,sua_loi#16,train
+mình không hỏi về điều đó,sua_loi,chuan,sua_loi#17,train
+bạn ơi mình không hỏi về điều đó ạ,sua_loi,co_dem,sua_loi#17,train
+minh khong hoi ve dieu do,sua_loi,khong_dau,sua_loi#17,train
+mk khong hoi ve dieu do,sua_loi,viet_tat,sua_loi#17,train
+"sai rồi, mình muốn hỏi kiến trúc máy tính",sua_loi,chuan,sua_loi#18,train
+"này sai rồi, mình muốn hỏi giải tích 2",sua_loi,co_dem,sua_loi#18,train
+"sai roi, minh muon hoi Toan roi rac",sua_loi,khong_dau,sua_loi#18,train
+"sai r, minh muon hoi cau truc du lieu",sua_loi,viet_tat,sua_loi#18,train
+mình nói môn hệ điều hành chứ không phải đại số tuyến tính,sua_loi,chuan,sua_loi#19,train
+nhờ bạn: mình nói môn Giải tích 1 chứ không phải điện toán đám mây ạ,sua_loi,co_dem,sua_loi#19,train
+minh noi mon vat ly 1 chu khong phai nhap mon lap trinh,sua_loi,khong_dau,sua_loi#19,train
+mk nói môn thị giác máy tính chứ ko phải công nghệ phần mềm,sua_loi,viet_tat,sua_loi#19,train
+"không, mình muốn xếp lịch cơ",sua_loi,chuan,sua_loi#20,test
+"à không, mình muốn xếp lịch cơ ạ",sua_loi,co_dem,sua_loi#20,test
+"khong, minh muon xep lich co",sua_loi,khong_dau,sua_loi#20,test
+"không, mk muốn xếp lịch cơ",sua_loi,viet_tat,sua_loi#20,test
+"bạn nhầm rồi, mình đang học kỳ 3",sua_loi,chuan,sua_loi#21,train
+"à bạn nhầm rồi, mình đang học kỳ 7 ạ",sua_loi,co_dem,sua_loi#21,train
+"ban nham roi, minh dang hoc ky 6",sua_loi,khong_dau,sua_loi#21,train
+"bạn nhầm r, mk đang học kỳ 1",sua_loi,viet_tat,sua_loi#21,train
+không đúng ý mình,sua_loi,chuan,sua_loi#22,train
+"cho mình hỏi, không đúng ý mình",sua_loi,co_dem,sua_loi#22,train
+khong dung y minh,sua_loi,khong_dau,sua_loi#22,train
+khong dung y mk,sua_loi,viet_tat,sua_loi#22,train
+"khác rồi, mình hỏi chuyện khác",sua_loi,chuan,sua_loi#23,train
+"mình thắc mắc, khác rồi, mình hỏi chuyện khác ạ",sua_loi,co_dem,sua_loi#23,train
+"khac roi, minh hoi chuyen khac",sua_loi,khong_dau,sua_loi#23,train
+"khác r, mk hỏi chuyện khác",sua_loi,viet_tat,sua_loi#23,train
+bạn hiểu sai câu hỏi của mình,sua_loi,chuan,sua_loi#24,train
+à bạn hiểu sai câu hỏi của mình,sua_loi,co_dem,sua_loi#24,train
+ban hieu sai cau hoi cua minh,sua_loi,khong_dau,sua_loi#24,train
+b hieu sai cau hoi cua mk,sua_loi,viet_tat,sua_loi#24,train
+nhầm rồi bạn ơi,sua_loi,chuan,sua_loi#25,train
+bạn ơi nhầm rồi bạn ơi nha,sua_loi,co_dem,sua_loi#25,train
+nham roi ban oi,sua_loi,khong_dau,sua_loi#25,train
+nhầm r bạn ơi,sua_loi,viet_tat,sua_loi#25,train
+"không phải, mình nói khóa 2022",sua_loi,chuan,sua_loi#26,train
+"ê không phải, mình nói khóa 2025 giúp mình với",sua_loi,co_dem,sua_loi#26,train
+"khong phai, minh noi khoa 2023",sua_loi,khong_dau,sua_loi#26,train
+"ko phải, mk nói khóa 2025",sua_loi,viet_tat,sua_loi#26,train
+mình muốn nói lại,sua_loi,chuan,sua_loi#27,train
+bạn ơi mình muốn nói lại nha,sua_loi,co_dem,sua_loi#27,train
+minh muon noi lai,sua_loi,khong_dau,sua_loi#27,train
+mk muốn nói lại,sua_loi,viet_tat,sua_loi#27,train
+đó không phải điều mình cần,sua_loi,chuan,sua_loi#28,train
+à đó không phải điều mình cần nha,sua_loi,co_dem,sua_loi#28,train
+do khong phai dieu minh can,sua_loi,khong_dau,sua_loi#28,train
+đó ko phải điều mk cần,sua_loi,viet_tat,sua_loi#28,train
+ý mình là hỏi về lớp học cơ,sua_loi,chuan,sua_loi#29,train
+ê ý mình là hỏi về lớp học cơ,sua_loi,co_dem,sua_loi#29,train
+y minh la hoi ve lop hoc co,sua_loi,khong_dau,sua_loi#29,train
+ý mk là hỏi về lớp học cơ,sua_loi,viet_tat,sua_loi#29,train
+"bạn lạc đề rồi, mình hỏi về triết học Mác Lênin",sua_loi,chuan,sua_loi#30,train
+"này bạn lạc đề rồi, mình hỏi về cơ sở dữ liệu nhé",sua_loi,co_dem,sua_loi#30,train
+"ban lac de roi, minh hoi ve lap trinh nang cao",sua_loi,khong_dau,sua_loi#30,train
+"b lạc đề r, mk hỏi về xác suất thống kê",sua_loi,viet_tat,sua_loi#30,train
+"sửa lại giúp mình, mình học khóa 2023",sua_loi,chuan,sua_loi#31,train
+"ê sửa lại giúp mình, mình học khóa 2025",sua_loi,co_dem,sua_loi#31,train
+"sua lai giup minh, minh hoc khoa 2024",sua_loi,khong_dau,sua_loi#31,train
+"sửa lại giúp mình, mình học khóa 2022",sua_loi,viet_tat,sua_loi#31,train
+hôm nay thời tiết thế nào,ngoai_pham_vi,chuan,ngoai_pham_vi#0,train
+"mình thắc mắc, hôm nay thời tiết thế nào ạ",ngoai_pham_vi,co_dem,ngoai_pham_vi#0,train
+hom nay thoi tiet the nao,ngoai_pham_vi,khong_dau,ngoai_pham_vi#0,train
+đăng ký giúp mình luôn đi,ngoai_pham_vi,chuan,ngoai_pham_vi#1,train
+bạn ơi đăng ký giúp mình luôn đi nha,ngoai_pham_vi,co_dem,ngoai_pham_vi#1,train
+dang ky giup minh luon di,ngoai_pham_vi,khong_dau,ngoai_pham_vi#1,train
+kể chuyện cười đi,ngoai_pham_vi,chuan,ngoai_pham_vi#2,train
+à kể chuyện cười đi với,ngoai_pham_vi,co_dem,ngoai_pham_vi#2,train
+ke chuyen cuoi di,ngoai_pham_vi,khong_dau,ngoai_pham_vi#2,train
+giá vàng hôm nay bao nhiêu,ngoai_pham_vi,chuan,ngoai_pham_vi#3,train
+"mình thắc mắc, giá vàng hôm nay bao nhiêu",ngoai_pham_vi,co_dem,ngoai_pham_vi#3,train
+gia vang hom nay bao nhieu,ngoai_pham_vi,khong_dau,ngoai_pham_vi#3,train
+học phí kỳ này là bao nhiêu,ngoai_pham_vi,chuan,ngoai_pham_vi#4,train
+"cho mình hỏi, học phí kỳ này là bao nhiêu nhé",ngoai_pham_vi,co_dem,ngoai_pham_vi#4,train
+hoc phi ky nay la bao nhieu,ngoai_pham_vi,khong_dau,ngoai_pham_vi#4,train
+điểm của mình là bao nhiêu,ngoai_pham_vi,chuan,ngoai_pham_vi#5,train
+"cho mình hỏi, điểm của mình là bao nhiêu",ngoai_pham_vi,co_dem,ngoai_pham_vi#5,train
+diem cua minh la bao nhieu,ngoai_pham_vi,khong_dau,ngoai_pham_vi#5,train
+điểm của mk là bao nhiêu,ngoai_pham_vi,viet_tat,ngoai_pham_vi#5,train
+cho mình số điện thoại phòng đào tạo,ngoai_pham_vi,chuan,ngoai_pham_vi#6,train
+bạn ơi cho mình số điện thoại phòng đào tạo,ngoai_pham_vi,co_dem,ngoai_pham_vi#6,train
+cho minh so dien thoai phong dao tao,ngoai_pham_vi,khong_dau,ngoai_pham_vi#6,train
+giải giúp mình bài tập tư tưởng Hồ Chí Minh,ngoai_pham_vi,chuan,ngoai_pham_vi#7,train
+bạn ơi giải giúp mình bài tập Toán rời rạc với,ngoai_pham_vi,co_dem,ngoai_pham_vi#7,train
+giai giup minh bai tap mang may tinh,ngoai_pham_vi,khong_dau,ngoai_pham_vi#7,train
+giai giup mk bai tap thi giac may tinh,ngoai_pham_vi,viet_tat,ngoai_pham_vi#7,train
+trường mình có câu lạc bộ nào,ngoai_pham_vi,chuan,ngoai_pham_vi#8,train
+"cho mình hỏi, trường mình có câu lạc bộ nào nha",ngoai_pham_vi,co_dem,ngoai_pham_vi#8,train
+truong minh co cau lac bo nao,ngoai_pham_vi,khong_dau,ngoai_pham_vi#8,train
+trưa nay ăn gì,ngoai_pham_vi,chuan,ngoai_pham_vi#9,test
+à trưa nay ăn gì nhé,ngoai_pham_vi,co_dem,ngoai_pham_vi#9,test
+trua nay an gi,ngoai_pham_vi,khong_dau,ngoai_pham_vi#9,test
+trua nay an j,ngoai_pham_vi,viet_tat,ngoai_pham_vi#9,test
+viết giúp mình bài luận,ngoai_pham_vi,chuan,ngoai_pham_vi#10,train
+xin hỏi viết giúp mình bài luận,ngoai_pham_vi,co_dem,ngoai_pham_vi#10,train
+viet giup minh bai luan,ngoai_pham_vi,khong_dau,ngoai_pham_vi#10,train
+dịch giúp mình câu này sang tiếng Anh,ngoai_pham_vi,chuan,ngoai_pham_vi#11,train
+"mình thắc mắc, dịch giúp mình câu này sang tiếng Anh đi",ngoai_pham_vi,co_dem,ngoai_pham_vi#11,train
+dich giup minh cau nay sang tieng Anh,ngoai_pham_vi,khong_dau,ngoai_pham_vi#11,train
+bao giờ có lịch thi,ngoai_pham_vi,chuan,ngoai_pham_vi#12,train
+bao giờ có lịch thi với,ngoai_pham_vi,co_dem,ngoai_pham_vi#12,train
+bao gio co lich thi,ngoai_pham_vi,khong_dau,ngoai_pham_vi#12,train
+đăng ký học phần trên hệ thống giúp mình,ngoai_pham_vi,chuan,ngoai_pham_vi#13,train
+"mình thắc mắc, đăng ký học phần trên hệ thống giúp mình giúp mình với",ngoai_pham_vi,co_dem,ngoai_pham_vi#13,train
+dang ky hoc phan tren he thong giup minh,ngoai_pham_vi,khong_dau,ngoai_pham_vi#13,train
+dang ky hoc phan tren he thong giup mk,ngoai_pham_vi,viet_tat,ngoai_pham_vi#13,train
+bao giờ thi cuối kỳ,ngoai_pham_vi,chuan,ngoai_pham_vi#14,test
+xin hỏi bao giờ thi cuối kỳ với,ngoai_pham_vi,co_dem,ngoai_pham_vi#14,test
+bao gio thi cuoi ky,ngoai_pham_vi,khong_dau,ngoai_pham_vi#14,test
+học phí mình phải đóng là bao nhiêu,ngoai_pham_vi,chuan,ngoai_pham_vi#15,train
+học phí mình phải đóng là bao nhiêu đi,ngoai_pham_vi,co_dem,ngoai_pham_vi#15,train
+hoc phi minh phai dong la bao nhieu,ngoai_pham_vi,khong_dau,ngoai_pham_vi#15,train
+cho mình xem điểm kỳ trước,ngoai_pham_vi,chuan,ngoai_pham_vi#16,train
+"cho mình hỏi, cho mình xem điểm kỳ trước nhé",ngoai_pham_vi,co_dem,ngoai_pham_vi#16,train
+cho minh xem diem ky truoc,ngoai_pham_vi,khong_dau,ngoai_pham_vi#16,train
+cho minh xem diem ki truoc,ngoai_pham_vi,viet_tat,ngoai_pham_vi#16,train
+đăng ký môn thay mình luôn nhé,ngoai_pham_vi,chuan,ngoai_pham_vi#17,test
+dang ky mon thay minh luon nhe,ngoai_pham_vi,khong_dau,ngoai_pham_vi#17,test
+bạn có biết hát không,ngoai_pham_vi,chuan,ngoai_pham_vi#18,train
+ê bạn có biết hát không ạ,ngoai_pham_vi,co_dem,ngoai_pham_vi#18,train
+ban co biet hat khong,ngoai_pham_vi,khong_dau,ngoai_pham_vi#18,train
+hôm nay ăn gì ngon,ngoai_pham_vi,chuan,ngoai_pham_vi#19,train
+nhờ bạn: hôm nay ăn gì ngon giúp mình với,ngoai_pham_vi,co_dem,ngoai_pham_vi#19,train
+hom nay an gi ngon,ngoai_pham_vi,khong_dau,ngoai_pham_vi#19,train
+hôm nay ăn j ngon,ngoai_pham_vi,viet_tat,ngoai_pham_vi#19,train
+làm giúp mình bài tập lớn AET2014,ngoai_pham_vi,chuan,ngoai_pham_vi#20,train
+này làm giúp mình bài tập lớn tiếng Anh B1 nha,ngoai_pham_vi,co_dem,ngoai_pham_vi#20,train
+lam giup minh bai tap lon thiet ke luan ly so,ngoai_pham_vi,khong_dau,ngoai_pham_vi#20,train
+làm giúp mk bài tập lớn lập trình nâng cao,ngoai_pham_vi,viet_tat,ngoai_pham_vi#20,train
+ký túc xá còn phòng không,ngoai_pham_vi,chuan,ngoai_pham_vi#21,train
+xin hỏi ký túc xá còn phòng không ạ,ngoai_pham_vi,co_dem,ngoai_pham_vi#21,train
+ky tuc xa con phong khong,ngoai_pham_vi,khong_dau,ngoai_pham_vi#21,train
+ky tuc xa con phong ko,ngoai_pham_vi,viet_tat,ngoai_pham_vi#21,train
+xe buýt đi trường mấy giờ,ngoai_pham_vi,chuan,ngoai_pham_vi#22,test
+xin hỏi xe buýt đi trường mấy giờ nhé,ngoai_pham_vi,co_dem,ngoai_pham_vi#22,test
+xe buyt di truong may gio,ngoai_pham_vi,khong_dau,ngoai_pham_vi#22,test
+thủ tục xin học bổng thế nào,ngoai_pham_vi,chuan,ngoai_pham_vi#23,train
+thủ tục xin học bổng thế nào nha,ngoai_pham_vi,co_dem,ngoai_pham_vi#23,train
+thu tuc xin hoc bong the nao,ngoai_pham_vi,khong_dau,ngoai_pham_vi#23,train
+bạn nghĩ gì về trí tuệ nhân tạo,ngoai_pham_vi,chuan,ngoai_pham_vi#24,train
+bạn nghĩ gì về trí tuệ nhân tạo giúp mình với,ngoai_pham_vi,co_dem,ngoai_pham_vi#24,train
+ban nghi gi ve tri tue nhan tao,ngoai_pham_vi,khong_dau,ngoai_pham_vi#24,train
+b nghĩ j về trí tuệ nhân tạo,ngoai_pham_vi,viet_tat,ngoai_pham_vi#24,train
+kể cho mình một bí mật,ngoai_pham_vi,chuan,ngoai_pham_vi#25,train
+kể cho mình một bí mật giúp mình với,ngoai_pham_vi,co_dem,ngoai_pham_vi#25,train
+ke cho minh mot bi mat,ngoai_pham_vi,khong_dau,ngoai_pham_vi#25,train
+viết code Python giúp mình,ngoai_pham_vi,chuan,ngoai_pham_vi#26,test
+bạn ơi viết code Python giúp mình nhé,ngoai_pham_vi,co_dem,ngoai_pham_vi#26,test
+viet code Python giup minh,ngoai_pham_vi,khong_dau,ngoai_pham_vi#26,test
+tóm tắt giúp mình bài báo này,ngoai_pham_vi,chuan,ngoai_pham_vi#27,test
+tom tat giup minh bai bao nay,ngoai_pham_vi,khong_dau,ngoai_pham_vi#27,test
+tóm tắt giúp mk bài báo này,ngoai_pham_vi,viet_tat,ngoai_pham_vi#27,test
+cách nấu phở thế nào,ngoai_pham_vi,chuan,ngoai_pham_vi#28,train
+à cách nấu phở thế nào đi,ngoai_pham_vi,co_dem,ngoai_pham_vi#28,train
+cach nau pho the nao,ngoai_pham_vi,khong_dau,ngoai_pham_vi#28,train
+giá bitcoin bây giờ,ngoai_pham_vi,chuan,ngoai_pham_vi#29,test
+xin hỏi giá bitcoin bây giờ nhé,ngoai_pham_vi,co_dem,ngoai_pham_vi#29,test
+gia bitcoin bay gio,ngoai_pham_vi,khong_dau,ngoai_pham_vi#29,test
+thư viện trường mở cửa lúc nào,ngoai_pham_vi,chuan,ngoai_pham_vi#30,train
+bạn ơi thư viện trường mở cửa lúc nào,ngoai_pham_vi,co_dem,ngoai_pham_vi#30,train
+thu vien truong mo cua luc nao,ngoai_pham_vi,khong_dau,ngoai_pham_vi#30,train
+có việc làm thêm nào không,ngoai_pham_vi,chuan,ngoai_pham_vi#31,train
+"mình thắc mắc, có việc làm thêm nào không đi",ngoai_pham_vi,co_dem,ngoai_pham_vi#31,train
+co viec lam them nao khong,ngoai_pham_vi,khong_dau,ngoai_pham_vi#31,train
+có việc làm thêm nào ko,ngoai_pham_vi,viet_tat,ngoai_pham_vi#31,train
+bạn bao nhiêu tuổi,ngoai_pham_vi,chuan,ngoai_pham_vi#32,train
+bạn bao nhiêu tuổi ạ,ngoai_pham_vi,co_dem,ngoai_pham_vi#32,train
+ban bao nhieu tuoi,ngoai_pham_vi,khong_dau,ngoai_pham_vi#32,train
+b bao nhiêu tuổi,ngoai_pham_vi,viet_tat,ngoai_pham_vi#32,train
+cách xin giấy xác nhận sinh viên,ngoai_pham_vi,chuan,ngoai_pham_vi#33,train
+nhờ bạn: cách xin giấy xác nhận sinh viên,ngoai_pham_vi,co_dem,ngoai_pham_vi#33,train
+cach xin giay xac nhan sinh vien,ngoai_pham_vi,khong_dau,ngoai_pham_vi#33,train
+tin tức hôm nay có gì,ngoai_pham_vi,chuan,ngoai_pham_vi#34,train
+tin tức hôm nay có gì ạ,ngoai_pham_vi,co_dem,ngoai_pham_vi#34,train
+tin tuc hom nay co gi,ngoai_pham_vi,khong_dau,ngoai_pham_vi#34,train
+tin tức hôm nay có j,ngoai_pham_vi,viet_tat,ngoai_pham_vi#34,train

@@ -1,0 +1,28 @@
+# Dữ liệu riêng tư và khóa: KHÔNG BAO GIỜ đưa lên
+nhat_ky.db*
+*.log
+.env
+.env.*
+*khoa*api*
+ket_qua_*.csv
+ket_qua_*.json
+toan_ven.json
+
+# Sinh lại được bằng python load_data.py
+chatbot.db*
+
+# Mô hình PhoBERT (khoảng 540 MB, vượt giới hạn 100 MB của GitHub)
+nlu/phobert_y_dinh/
+*.safetensors
+pytorch_model.bin
+
+# Python, công cụ
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
