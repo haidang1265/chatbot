@@ -89,44 +89,4 @@ python -m cong_cu.thu_phobert
 
 Có mô hình thì chương trình tự dùng PhoBERT. Máy ít RAM có thể mất hơn một phút để nạp.
 
-### Bật Gemini (tùy chọn)
 
-```powershell
-$env:GEMINI_API_KEY = "khóa của bạn"
-```
-
-Chỉ đặt khóa trong biến môi trường, không ghi vào file. Với gói miễn phí, Google có thể dùng nội dung gửi đi để cải thiện dịch vụ, nên đừng nhập thông tin thật của sinh viên.
-
-![Khung xin phép trước khi gửi tới Gemini](docs/anh/xin_phep_gemini.png)
-
-## Kiểm thử
-
-```powershell
-pip install -r requirements-dev.txt
-playwright install chromium             # chỉ cần cho kiểm thử giao diện
-pytest -q
-```
-
-Có 689 kiểm thử và không kiểm thử nào gọi Gemini thật.
-
-| Phép đo | Kết quả |
-|---|---|
-| PhoBERT nhận đúng ý định, 308 câu kiểm tra | 87,7% (trung bình ba lần huấn luyện: 86,7%) |
-| TF-IDF, cùng 308 câu | 77,3% |
-| Kiểm tra trùng lịch trên toàn bộ 12.246 cặp lớp | 0 cặp sai |
-| 1.000 lần xếp lịch với môn chọn ngẫu nhiên | 0 lịch trùng giờ hoặc chọn lớp đầy |
-
-Chạy lại hai phép đo cuối bằng `python -m cong_cu.do_chi_tieu`.
-
-## Lưu ý về dữ liệu
-
-- Lịch lớp dựa trên bảng lịch học của một học kỳ và có thể đã thay đổi. **Sĩ số là số mô phỏng.** Hãy đối chiếu với hệ thống chính thức của trường trước khi đăng ký.
-- Câu huấn luyện và câu kiểm tra được tự viết theo mẫu, chưa phải câu hỏi thu từ sinh viên thật.
-- Hồ sơ trong `data/sinh_vien_mau.xlsx` là hồ sơ mô phỏng.
-
-## Tài liệu và công nghệ
-
-- [Tình huống xấu, bảo mật và mất kết nối](docs/BAO_MAT_VA_SU_CO.md)
-- Python, FastAPI, SQLAlchemy, SQLite, scikit-learn, [PhoBERT](https://github.com/VinAIResearch/PhoBERT), Gemini API
-
-Dự án được phát triển với sự hỗ trợ của AI (Claude).
