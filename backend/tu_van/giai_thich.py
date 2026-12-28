@@ -52,7 +52,7 @@ def viet(k: KetQua) -> str:
                 f"bạn nên đăng ký sớm.")
     if k.ma_quy_tac == "CB-02":
         return (f"Số liệu sĩ số của {ten_lop(c['lop'])} có thể chưa chính xác, "
-                f"bạn nên kiểm tra lại trên hệ thống đăng ký chính thức.")
+                f"bạn nên hỏi lại phòng đào tạo.")
     if k.ma_quy_tac == "CB-03":
         ds = ", ".join(ten_lop(x) for x in c["cac_lop"])
         return f"Bạn đã chọn hai lớp của cùng một môn ({ds}). Thông thường mỗi môn chỉ cần học một lớp."
@@ -80,7 +80,7 @@ def tra_loi(ket_qua: List[KetQua]) -> str:
             cau = viet(k)
             if k.ma_quy_tac == "CB-01" and any(x.ma_quy_tac == "CB-02" and x.bang_chung["lop"]["ma_lop"] ==
                                                k.bang_chung["lop"]["ma_lop"] for x in cb):
-                cau += " Số liệu sĩ số này có thể chưa chính xác, hãy kiểm tra lại trên hệ thống đăng ký chính thức."
+                cau += " Số liệu sĩ số này có thể chưa chính xác, bạn nên hỏi lại phòng đào tạo."
             dong.append(f"- {cau}")
     return "\n".join(dong)
 

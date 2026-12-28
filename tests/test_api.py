@@ -85,6 +85,6 @@ def test_phien_duoc_luu_ben_vung_qua_khoi_dong_lai(tmp_path, monkeypatch):
 
 def test_trang_chu_va_truong_co_giai_thich(client):
     r = client.get("/")
-    assert r.status_code == 200 and "Trợ lý đăng ký học phần" in r.text
+    assert r.status_code == 200 and "Hệ thống đăng ký học cho sinh viên BCSE" in r.text
     a = chat(client, "khóa 2023 kỳ 5 nên học gì")
     assert "co_giai_thich" in a

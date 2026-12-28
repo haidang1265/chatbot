@@ -2,7 +2,7 @@
   {
     "id": "khong_dang_ky_thay",
     "mo_ta": "người dùng nhờ bot đăng ký hộ, hoặc hỏi bot có tự đăng ký được không",
-    "tra_loi": "Mình chỉ tư vấn, không đăng ký thay bạn được. Bạn đăng ký trên hệ thống đăng ký chính thức của trường; mình giúp chọn môn và xếp lịch trước khi bạn đăng ký."
+    "tra_loi": "Bạn đăng ký ngay trong hệ thống này. Mình không đăng ký thay bạn được, vì đăng ký phải do chính bạn bấm xác nhận. Bạn nhờ mình xếp lịch rồi bấm “Đăng ký lịch này”, hoặc mở “Đăng ký học phần” ở thanh bên và tự tích môn, sau đó bấm “Xác nhận đăng ký”."
   },
   {
     "id": "rang_buoc_cung",
@@ -12,7 +12,7 @@
   {
     "id": "het_cho",
     "mo_ta": "hỏi phải làm gì khi lớp đã đầy, hết chỗ, hoặc không còn lớp nào để đăng ký",
-    "tra_loi": "Khi mọi lớp của một môn đã đầy, bạn có thể:\n- Theo dõi hệ thống đăng ký của trường, vì lớp có thể mở lại chỗ khi có bạn hủy hoặc nếu trường có đợt đăng ký bổ sung.\n- Hỏi phòng đào tạo về khả năng mở thêm nhóm hoặc xếp bạn vào nhóm khác.\n- Nếu môn không ảnh hưởng tiến độ, dời sang kỳ sau.\nMình chỉ tư vấn, không đăng ký thay bạn được."
+    "tra_loi": "Khi mọi lớp của một môn đã đầy, bạn có thể:\n- Xem lại trang “Đăng ký học phần”, vì lớp có thể có chỗ lại khi có bạn hủy hoặc khi có đợt đăng ký bổ sung.\n- Hỏi phòng đào tạo về khả năng mở thêm nhóm hoặc xếp bạn vào nhóm khác.\n- Nếu môn không ảnh hưởng tiến độ, dời sang kỳ sau."
   },
   {
     "id": "pham_vi_tro_ly",
@@ -27,7 +27,7 @@
   {
     "id": "do_tin_cay_du_lieu",
     "mo_ta": "hỏi dữ liệu lớp mở của bot có chính xác, có mới nhất không, có nên tin tuyệt đối không",
-    "tra_loi": "Mình dựa trên dữ liệu lớp mở mà nhóm đã nạp vào hệ thống, nên có thể chưa phải bản mới nhất. Trước khi đăng ký, bạn nên đối chiếu trên hệ thống chính thức của trường hoặc hỏi phòng đào tạo."
+    "tra_loi": "Mình dựa trên dữ liệu lớp mở đã nạp vào hệ thống, nên có thể chưa phải bản mới nhất. Số chỗ được kiểm tra lại đúng lúc bạn bấm “Xác nhận đăng ký”; thông tin khác chưa chắc thì bạn hỏi phòng đào tạo."
   },
   {
     "id": "gdqp_gdtc",

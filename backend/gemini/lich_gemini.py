@@ -16,6 +16,7 @@ from dataclasses import dataclass, field
 from typing import Dict, List, Optional, Tuple
 
 from backend.hieu_cau.rut_thong_tin import doc_ma_khac
+from backend.tu_van.giai_thich import nhan_lop
 
 TOI_DA_LOP_LICH = 20
 CAU_DUNG_LICH = "Dùng lịch này"
@@ -226,7 +227,7 @@ def don_chu(de, noi: str, lich: Lich) -> str:
 def viet(de, lich: Lich, tc_muon: Optional[int] = None) -> str:
     """Phần lịch trong câu trả lời. Mỗi dòng "- Môn (mã, nhóm n): thứ ..." là đúng dạng static/app.js đọc để vẽ lưới."""
     tc = sum(de.mon[l.ma]["tc"] for l in lich.lop)
-    dong = [MO_DAU] + [f"- {de.mon[l.ma]['ten']} ({l.ma}, nhóm {l.nhom}): {'; '.join(_viet(b) for b in sorted(l.buoi))}" for l in lich.lop]
+    dong = [MO_DAU] + [f"- {de.mon[l.ma]['ten']} ({nhan_lop(l.ma, l.nhom, l.ma_lop).split(';')[0]}): {'; '.join(_viet(b) for b in sorted(l.buoi))}" for l in lich.lop]
     tong = f"Tổng: {tc} TC, {len(lich.lop)} môn."
     if tc_muon and abs(tc - tc_muon) >= 2:
         tong += f" {'Thấp' if tc < tc_muon else 'Cao'} hơn {abs(tc - tc_muon)} TC so với mức khoảng {tc_muon} TC bạn muốn."

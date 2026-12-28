@@ -6,18 +6,9 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#141518">
 <link rel="icon" href="/static/logo.png" type="image/png">
-<title>Trợ lý đăng ký học phần – BCSE</title>
+<title>Hệ thống đăng ký học cho sinh viên BCSE</title>
+<link rel="stylesheet" href="/static/phong-chu.css">
 <style>
-  /* phông chữ nằm sẵn trên máy (giấy phép OFL): mở trang không phải gọi ra Google */
-  @font-face { font-family: "Gelasio"; font-weight: 400; font-display: swap; src: url(/static/fonts/tieu-de-400.woff2) format("woff2"); }
-  @font-face { font-family: "Be Vietnam Pro"; font-weight: 400; font-display: swap; src: url(/static/fonts/vietnamese-400.woff2) format("woff2"); unicode-range: U+D, U+20, U+A0, U+102-103, U+110-111, U+128-129, U+168-169, U+1A0-1A1, U+1AF-1B0, U+300-301, U+303-304, U+308-309, U+323, U+1EA0-1EF9, U+20AB; }
-  @font-face { font-family: "Be Vietnam Pro"; font-weight: 500; font-display: swap; src: url(/static/fonts/vietnamese-500.woff2) format("woff2"); unicode-range: U+D, U+20, U+A0, U+102-103, U+110-111, U+128-129, U+168-169, U+1A0-1A1, U+1AF-1B0, U+300-301, U+303-304, U+308-309, U+323, U+1EA0-1EF9, U+20AB; }
-  @font-face { font-family: "Be Vietnam Pro"; font-weight: 600; font-display: swap; src: url(/static/fonts/vietnamese-600.woff2) format("woff2"); unicode-range: U+D, U+20, U+A0, U+102-103, U+110-111, U+128-129, U+168-169, U+1A0-1A1, U+1AF-1B0, U+300-301, U+303-304, U+308-309, U+323, U+1EA0-1EF9, U+20AB; }
-  @font-face { font-family: "Be Vietnam Pro"; font-weight: 700; font-display: swap; src: url(/static/fonts/vietnamese-700.woff2) format("woff2"); unicode-range: U+D, U+20, U+A0, U+102-103, U+110-111, U+128-129, U+168-169, U+1A0-1A1, U+1AF-1B0, U+300-301, U+303-304, U+308-309, U+323, U+1EA0-1EF9, U+20AB; }
-  @font-face { font-family: "Be Vietnam Pro"; font-weight: 400; font-display: swap; src: url(/static/fonts/latin-400.woff2) format("woff2"); unicode-range: U+D, U+20-7E, U+A0-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+300-301, U+303-304, U+308-309, U+323, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2212, U+2215; }
-  @font-face { font-family: "Be Vietnam Pro"; font-weight: 500; font-display: swap; src: url(/static/fonts/latin-500.woff2) format("woff2"); unicode-range: U+D, U+20-7E, U+A0-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+300-301, U+303-304, U+308-309, U+323, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2212, U+2215; }
-  @font-face { font-family: "Be Vietnam Pro"; font-weight: 600; font-display: swap; src: url(/static/fonts/latin-600.woff2) format("woff2"); unicode-range: U+D, U+20-7E, U+A0-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+300-301, U+303-304, U+308-309, U+323, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2212, U+2215; }
-  @font-face { font-family: "Be Vietnam Pro"; font-weight: 700; font-display: swap; src: url(/static/fonts/latin-700.woff2) format("woff2"); unicode-range: U+D, U+20-7E, U+A0-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+300-301, U+303-304, U+308-309, U+323, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2212, U+2215; }
   :root {
     color-scheme: dark;
     --nen: #141518;          /* nền ngoài khung */
@@ -47,11 +38,8 @@
   * { scrollbar-width: thin; scrollbar-color: #3A3D46 transparent; }
 
   /* ---------- khung tổng ---------- */
-  #app { height: 100%; max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: 272px 1fr; grid-template-rows: auto 1fr; background: var(--mat); border-left: 1px solid var(--vien); border-right: 1px solid var(--vien); }
-  header { grid-column: 1 / -1; display: flex; align-items: center; gap: 12px; padding: 10px 20px; border-bottom: 1px solid var(--vien); }
+  #app { height: 100%; display: flex; background: var(--mat); }
   .logo { width: 36px; height: 36px; border-radius: 50%; flex: none; display: block; }   /* góc trái: logo trường, ảnh tròn nền trong suốt */
-  .ten-bot { flex: 1; min-width: 0; }
-  .ten-bot b { display: block; font-size: 15.5px; font-weight: 600; letter-spacing: -.005em; }
   .nut { border: 1px solid transparent; background: transparent; color: var(--muc-phu); border-radius: 8px; padding: 6px 12px; font-size: 13.5px; transition: background .15s, color .15s; }
   .nut:hover { background: var(--nang); color: var(--muc); }
   .nut.chinh { background: var(--thong); border-color: var(--thong); color: #fff; font-weight: 500; }
@@ -60,21 +48,54 @@
   .cong-tac input { accent-color: var(--thong-dam); width: 16px; height: 16px; margin: 0; }
 
   /* ---------- cột "bot đang nhớ" ---------- */
-  aside { border-right: 1px solid var(--vien); padding: 20px; overflow-y: auto; background: var(--cot); }
-  aside h2 { font-size: 13.5px; font-weight: 600; margin: 0 0 2px; }
-  aside .chu-thich { font-size: 12.5px; color: var(--muc-phu); margin: 0 0 14px; line-height: 1.5; }
+  /* Mở: 272px. Thu gọn: dải biểu tượng 64px. Biểu tượng luôn nằm ở cột giữa 64px đầu tiên nên không xê dịch khi đóng mở. */
+  #ben { flex: none; width: 272px; display: flex; flex-direction: column; overflow: hidden; overflow: clip; background: var(--cot); border-right: 1px solid var(--vien); transition: width var(--em); --em: .3s cubic-bezier(.22, .8, .28, 1); }
+  .dau-ben { flex: none; display: flex; align-items: center; gap: 10px; height: 60px; padding: 4px 10px 0; white-space: nowrap; }
+  .dau-ben .logo { width: 28px; height: 28px; } .dau-ben b { font-size: 15px; font-weight: 600; letter-spacing: -.005em; }
+  .nut-vuong { flex: none; display: grid; place-items: center; width: 44px; height: 40px; border: 0; border-radius: 10px; background: none; color: var(--muc-phu); transition: background .18s, color .18s; }
+  .nut-vuong:hover { background: var(--nang); color: var(--muc); }
+  #ben svg, .dinh svg { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  #ben nav { display: grid; gap: 2px; padding: 4px 10px 10px; }
+  .muc { position: relative; display: flex; align-items: center; gap: 12px; width: 100%; height: 42px; padding: 0 12px; border: 0; border-radius: 11px; background: none; color: #CBCDD4; font-size: 14.5px; font-weight: 500; text-align: left; white-space: nowrap; overflow: hidden; transition: background .2s ease, color .2s ease, transform .2s ease; }
+  .muc[hidden] { display: none; } .muc[aria-current] { background: var(--nang); color: var(--muc); }
+  .muc:hover { background: var(--nang); color: var(--muc); } .muc:active { transform: scale(.975); background: #30323A; } .muc:focus-visible { outline-offset: -2px; }
+  .muc > svg { transition: color .2s ease; } .muc:hover > svg { color: var(--thong-sang); }
+  .muc .vong { display: grid; place-items: center; width: 26px; height: 26px; margin: 0 -3px; border-radius: 50%; background: var(--thong); color: #fff; flex: none; transition: transform .3s cubic-bezier(.22, .8, .28, 1), background .2s; }
+  .muc .vong svg { width: 16px; height: 16px; stroke-width: 2.2; } .muc:hover .vong { background: var(--thong-dam); transform: rotate(90deg); }
+  .chu { min-width: 0; overflow: hidden; text-overflow: ellipsis; transition: opacity .2s ease; }
+  .giua-ben { flex: 1; min-height: 0; overflow: hidden auto; padding: 10px; border-top: 1px solid var(--vien); }
+  .muc .dem { margin-left: auto; font-size: 12.5px; font-weight: 400; color: var(--muc-phu); transition: opacity .2s ease; } .muc .mui { width: 16px !important; height: 16px !important; color: var(--muc-phu) !important; transition: transform var(--em), opacity .2s ease; } .muc[aria-expanded=true] .mui { transform: rotate(90deg); }
+  .muc .dem + .mui { margin-left: -4px; } .muc .chu + .mui { margin-left: auto; }
+  .muc .cham { position: absolute; left: 27px; top: 9px; width: 8px; height: 8px; border-radius: 50%; background: var(--thong-sang); box-shadow: 0 0 0 2px var(--cot); opacity: 0; transition: opacity .2s; }
+  .gap { display: grid; grid-template-rows: 0fr; visibility: hidden; opacity: 0; transition: grid-template-rows var(--em), opacity .2s ease, visibility .3s; } .gap.mo { grid-template-rows: 1fr; visibility: visible; opacity: 1; }
+  .gap > div { overflow: hidden; min-height: 0; min-width: 236px; padding: 0 12px; } .gap > div::before { content: ""; display: block; height: 4px; } .gap > div::after { content: ""; display: block; height: 14px; }
+  .chan-ben { padding: 8px 10px 10px; border-top: 1px solid var(--vien); }
+  .nguoi-dung { display: flex; align-items: center; gap: 8px; height: 42px; padding: 0 8px; white-space: nowrap; overflow: hidden; } .nguoi-dung[hidden] { display: none; }
+  .nguoi-dung span:first-child { flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--thong-nhat); color: #FFC4BB; font-size: 13px; font-weight: 600; }
+  #meo { position: fixed; z-index: 6; padding: 5px 10px; border-radius: 8px; background: var(--muc); color: #141518; font-size: 13px; font-weight: 500; pointer-events: none; opacity: 0; transform: translate(-4px, -50%); transition: opacity .15s, transform .15s; } #meo.hien { opacity: 1; transform: translate(0, -50%); }
+  .khong-dong, .khong-dong * { transition: none !important; }
+  .dinh, #man-che { display: none; }
+  .chu-thich { font-size: 12.5px; color: var(--muc-phu); margin: 2px 0 8px; line-height: 1.5; }
+  @media (min-width: 861px) {
+    .thu #ben { width: 65px; }
+    .thu .chu, .thu .dem, .thu .mui, .thu .dau-ben > *:not(#dong-mo) { opacity: 0; pointer-events: none; }
+    .thu .gap { grid-template-rows: 0fr; visibility: hidden; opacity: 0; }
+    .thu #nut-nho.co .cham { opacity: 1; }
+    .dau-ben > * { transition: opacity .2s ease; }
+  }
   .nho { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
   .nho li { display: flex; justify-content: space-between; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--vien); font-size: 14px; }
   .nho li span:first-child { color: var(--muc-phu); }
   .nho li span:last-child { font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
   .nho li.trong span:last-child { font-weight: 400; color: var(--muc-phu); }
   .gia-dinh { margin: 12px 0 0; font-size: 12.5px; color: var(--muc-phu); padding-left: 10px; border-left: 3px solid var(--ho-phach); }
-  .nguoi-thu { margin-top: 22px; }
+  .nguoi-thu { margin-top: 12px; }
   .nguoi-thu label { display: block; font-size: 12.5px; color: var(--muc-phu); margin-bottom: 4px; }
   .nguoi-thu input { width: 100%; border: 1px solid var(--vien); border-radius: 8px; padding: 7px 10px; background: var(--nang); }
 
   /* ---------- hội thoại ---------- */
-  main { display: grid; grid-template-rows: 1fr auto; min-height: 0; min-width: 0; }
+  main { flex: 1; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; min-height: 0; min-width: 0; }
+  #mat-mang { grid-row: 1; } main #log { grid-row: 2; } main footer { grid-row: 3; }
   #log { overflow-y: auto; padding: 24px 28px 8px; scroll-behavior: smooth; }
   .cot { max-width: 720px; margin: 0 auto; display: flex; flex-direction: column; gap: 22px; }
   .luot { display: flex; flex-direction: column; min-width: 0; }
@@ -130,6 +151,93 @@
   .xin-gemini .hang-nut { justify-content: flex-start; }
   .xin-gemini .nut { border-color: var(--vien); color: var(--muc); }
 
+  /* ---------- màn hình đăng nhập ---------- */
+  #man-dn { position: fixed; inset: 0; z-index: 5; display: grid; place-items: center; padding: 24px 16px; overflow-y: auto; background: var(--nen); }
+  #man-dn[hidden] { display: none; }
+  #form-dn { width: min(400px, 100%); }
+  #form-dn .logo { width: 64px; height: 64px; }
+  #form-dn h1 { font: 400 29px/1.25 var(--font-chao); letter-spacing: -.01em; margin: 18px 0 6px; text-wrap: balance; }
+  #form-dn .phu { font-size: 14px; }
+  #form-dn label { display: block; margin: 18px 0 5px; font-size: 14px; font-weight: 500; }
+  #form-dn input { width: 100%; border: 1px solid #3A3D46; border-radius: 10px; padding: 11px 13px; background: var(--nang); }
+  .o-mk { position: relative; } #form-dn .o-mk input { padding-right: 68px; }
+  .o-mk button { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); }
+  #form-dn .loi { min-height: 1.6em; margin: 8px 0 6px; font-size: 14px; color: var(--canh-bao); }
+  #nut-dn { width: 100%; padding: 11px; font-size: 15px; border-radius: 10px; } #nut-dn:disabled { opacity: .6; cursor: default; }
+  .do-an { margin: 22px 0 0; text-align: center; font-size: 12.5px; color: var(--muc-phu); }
+  #vao-thu { width: 100%; margin-top: 8px; padding: 10px; font-size: 14px; }
+
+  /* ---------- thẻ xác nhận trong chat ---------- */
+  .the { margin-top: 4px; max-width: 560px; padding: 16px 18px; border: 1px solid #4A4D58; border-radius: 14px; background: var(--cot); }
+  .the h3 { margin: 0 0 6px; font-size: 17px; font-weight: 600; } .the p { margin: 0 0 6px; } .the p.nhac { color: var(--ho-phach); font-size: 14px; }
+  .the .hang-nut { justify-content: flex-start; margin-top: 12px; } .the .nut { padding: 8px 16px; font-size: 14px; border-color: #4A4D58; color: var(--muc); } .the .nut.chinh { border-color: var(--thong); color: #fff; }
+
+  /* ---------- trang đăng ký và trang kết quả: thay chỗ khung chat, không phải cửa sổ ---------- */
+  [tabindex="-1"]:focus { outline: none; }
+  .phu { margin: 0; font-size: 13px; color: var(--muc-phu); }
+  #ten-dn { font-size: 14px; color: var(--muc); font-weight: 500; }
+  main { container: trang / inline-size; }
+  main[data-trang] > #log, main[data-trang] > footer { display: none; }
+  .trang { grid-row: 2; min-height: 0; min-width: 0; display: flex; flex-direction: column; gap: 10px; padding: 12px 22px 14px; } .trang[hidden] { display: none; }
+  .dau-ui { flex: none; display: flex; align-items: center; flex-wrap: wrap; gap: 8px 14px; } .dau-ui .ten { flex: 1; min-width: 200px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 14px; }
+  .dau-ui h2 { margin: 0; font: 400 25px/1.25 var(--font-chao); letter-spacing: -.01em; }
+  .trang .nut { border-color: var(--vien); color: var(--muc); } .trang .nut.chinh { border-color: var(--thong); color: #fff; } .nut:disabled { opacity: .5; cursor: default; }
+  .ve-chat { display: inline-flex; align-items: center; gap: 6px; } .ve-chat svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  #dk-bao { flex: none; padding: 10px 14px; border-radius: 10px; font-size: 14px; background: var(--thong-nhat); color: #FFC4BB; max-height: 24vh; overflow: auto; }
+  #dk-bao.tot { background: #17332F; color: #B5EADF; } #dk-bao.tin { background: #3A2F12; color: #F1DFA0; } #dk-bao[hidden] { display: none; } #dk-bao p { margin: 0; } #dk-bao ul { margin: 4px 0 0; padding-left: 20px; }
+  .hai-cot { flex: 1; min-height: 0; display: grid; gap: 0 16px; grid-template: "mo chon" minmax(0, 1fr) "mo chan" auto / minmax(0, 1fr) clamp(330px, 32cqw, 420px); }
+  .khung-dk { display: flex; flex-direction: column; min-height: 0; border: 1px solid var(--vien); border-radius: 12px; overflow: hidden; background: var(--cot); }
+  #khung-mo { grid-area: mo; } #khung-chon { grid-area: chon; border-radius: 12px 12px 0 0; border-bottom: 0; }
+  .chan-dk { grid-area: chan; padding: 9px 14px 12px; border: 1px solid var(--vien); border-radius: 0 0 12px 12px; background: var(--nang); }
+  .chan-dk p { margin: 0; } .chan-dk > div:first-child { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; } #dk-tong { font-size: 15.5px; font-weight: 600; } #dk-doi { font-size: 13.5px; color: var(--muc-phu); } #dk-it { font-size: 13.5px; color: var(--ho-phach); } #dk-it:empty { display: none; }
+  .chan-dk .hang-nut { margin-top: 8px; } .chan-dk .nut { padding: 9px 14px; font-size: 14.5px; border-color: #4A4D58; } .chan-dk .chinh { flex: 1; }
+  .khung-dk > .thanh { flex: none; display: flex; align-items: center; flex-wrap: wrap; gap: 8px 16px; padding: 9px 14px; background: var(--nang); border-bottom: 1px solid var(--vien); }
+  .khung-dk h3 { margin: 0 auto 0 0; font-size: 15px; font-weight: 600; } .khung-dk h3 span { font-weight: 400; color: var(--muc-phu); font-size: 13px; margin-left: 6px; }
+  .thanh input[type=search] { width: 230px; border: 1px solid #3A3D46; border-radius: 8px; padding: 5px 10px; background: var(--mat); font-size: 14px; }
+  .cuon { overflow: auto; flex: 1; min-height: 0; }
+  .bang-mon { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.45; }
+  .bang-mon th { position: sticky; top: 0; z-index: 1; background: var(--cot); text-align: left; font-size: 12.5px; font-weight: 600; color: var(--muc-phu); padding: 8px 10px; box-shadow: inset 0 -1px var(--vien); white-space: nowrap; }
+  .bang-mon td { padding: 7px 10px; border-bottom: 1px solid var(--vien); vertical-align: top; }
+  .bang-mon tr:not(.trong) { cursor: pointer; } .bang-mon tr.khong { cursor: default; } .bang-mon tr:not(.trong):not(.khong):hover td { box-shadow: inset 0 0 0 99px rgba(255, 255, 255, .035); }
+  .bang-mon .so { text-align: center; font-variant-numeric: tabular-nums; } .bang-mon .lich span { display: block; white-space: nowrap; }
+  .bang-mon .tich { width: 44px; text-align: center; } .bang-mon input[type=checkbox] { accent-color: var(--thong-dam); width: 18px; height: 18px; margin: 1px 0 0; cursor: pointer; }
+  .bang-mon input:disabled { cursor: default; } .bang-mon b { font-weight: 500; }
+  .bang-mon tr.chon td { background: #17332F; } .bang-mon tr.co td { background: #1A2742; } .bang-mon tr.huy td { background: #331D22; } .bang-mon tr.huy b { text-decoration: line-through; text-decoration-color: var(--canh-bao); }
+  .bang-mon tr.khong td:not(.tt) { color: var(--muc-phu); } .bang-mon tr.khong .tt, .bang-mon tr.huy .tt { color: var(--canh-bao); } .bang-mon .it { color: var(--ho-phach); }
+  .bang-mon .nhom { white-space: nowrap; } .bang-mon small { font-size: 12.5px; color: var(--muc-phu); } .bang-mon small.ma { display: none; margin-right: 10px; } .bang-mon td b { display: block; } .bang-mon small.goi-y { color: #7FD6C6; white-space: nowrap; }
+  .bang-mon tr.trong td { padding: 22px 14px; color: var(--muc-phu); }
+  #dk-chon { list-style: none; margin: 0; padding: 0; } #dk-chon h4 { margin: 0; padding: 7px 14px 5px; font-size: 12.5px; font-weight: 600; color: var(--muc-phu); }
+  #dk-chon .hang { display: grid; grid-template-columns: 1fr auto; gap: 0 6px; align-items: center; padding: 4px 6px 5px 14px; border-top: 1px solid var(--vien); font-size: 14px; line-height: 1.4; }
+  #dk-chon .hang b { font-weight: 500; } #dk-chon .hang span { display: block; font-size: 12.5px; color: var(--muc-phu); } #dk-chon .hang button { grid-column: 2; grid-row: 1; }
+  #dk-chon .chon { background: #17332F; } #dk-chon .co { background: #1A2742; } #dk-chon .huy { background: #331D22; } #dk-chon .huy b { text-decoration: line-through; text-decoration-color: var(--canh-bao); } #dk-chon .chon span, #dk-chon .co span, #dk-chon .huy span { color: #B4B9C4; }
+  #dk-chon .trong { padding: 22px 14px; color: var(--muc-phu); font-size: 14px; }
+  .nut-xoa { min-width: 40px; min-height: 36px; display: grid; place-items: center; border: 0; background: none; color: var(--canh-bao); border-radius: 8px; padding: 5px 8px; font-size: 13.5px; white-space: nowrap; } .nut-xoa:hover { background: rgba(255, 138, 122, .14); } .nut-xoa svg { display: block; } .nut-xoa.giu { color: var(--muc); }
+  #dk-huy { padding: 8px 14px; font-size: 13.5px; color: var(--muc-phu); } #dk-huy summary { cursor: pointer; }
+  .bang-mon th:nth-child(2) { min-width: 205px; } .bang-mon .tt { min-width: 128px; width: 25%; } .bang-mon th.so, .bang-mon td.so, .bang-mon .lich, .bang-mon .nhom { width: 1%; } .bang-mon small.ma { white-space: nowrap; }
+  @container trang (max-width: 1420px) { .bang-mon .nhom { display: none; } .bang-mon small.ma { display: inline; } }
+  @container trang (max-width: 900px) {      /* hẹp: một cột, cả trang cùng cuộn, phần xác nhận luôn nằm dưới đáy */
+    #trang-dk { overflow-y: auto; padding-bottom: 0; } .hai-cot { display: flex; flex-direction: column; flex: none; gap: 14px; } .khung-dk { overflow: visible; flex: none; } #khung-chon { order: -1; border-radius: 12px; border-bottom: 1px solid var(--vien); } .cuon { overflow: visible; }
+    .khung-dk > .thanh { border-radius: 12px 12px 0 0; } .bang-mon th { position: static; }
+    .chan-dk { position: sticky; bottom: 0; z-index: 2; margin: 0 -22px; border-radius: 0; border-width: 1px 0 0; }
+  }
+
+  /* ---------- phiếu kết quả: tờ giấy trắng để nhìn trước đúng bản in ---------- */
+  .chuyen { display: inline-flex; gap: 2px; padding: 3px; border-radius: 10px; background: var(--cot); border: 1px solid var(--vien); }
+  .chuyen button { border: 0; background: none; border-radius: 7px; padding: 4px 12px; font-size: 13.5px; color: var(--muc-phu); } .chuyen button[aria-selected=true] { background: var(--nang); color: var(--muc); }
+  #kq-than { flex: 1; overflow: auto; min-height: 0; } #kq-than > .tkb { max-width: 1240px; margin: 0 auto; }
+  .to-giay { background: #fff; color: #111; color-scheme: light; padding: 34px 40px; font: 15px/1.45 "Times New Roman", "Liberation Serif", serif; border-radius: 4px; min-width: 860px; max-width: 1160px; margin: 0 auto; }
+  .to-giay .hai { display: grid; grid-template-columns: 1fr 1fr; text-align: center; } .to-giay p { margin: 0; }
+  .to-giay h2 { font-size: 20px; margin: 22px 0 0; text-align: center; } .to-giay .giua { text-align: center; font-weight: 700; }
+  .to-giay dl { display: grid; grid-template-columns: 170px 1fr 120px 1fr; gap: 2px 10px; margin: 18px 0 16px; } .to-giay dd { margin: 0; font-weight: 700; }
+  .to-giay table { width: 100%; border-collapse: collapse; } .to-giay th, .to-giay td { border: 1px solid #111; padding: 3px 7px; } .to-giay th { text-align: center; } .to-giay .so { text-align: center; } .to-giay .so span { display: block; white-space: nowrap; }
+  .to-giay .ky { margin-top: 24px; } .to-giay .ky .ten { margin-top: 64px; font-weight: 700; } .to-giay i { display: block; }
+  @media print {
+    @page { size: A4 landscape; margin: 12mm; }
+    html, body, #app, main, #trang-kq { display: block !important; height: auto !important; background: #fff !important; overflow: visible !important; padding: 0 !important; container: none; }
+    #ben, .dinh, #meo, #man-che, #mat-mang, #log, footer, #trang-dk, .dau-ui, #thong-bao { display: none !important; }
+    #kq-than { overflow: visible; } .to-giay { padding: 0; min-width: 0; max-width: none; }
+  }
+
   .danh-gia { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 4px; margin-top: 6px; font-size: 12.5px; color: var(--muc-phu); }
   .danh-gia button { border: 0; background: none; padding: 3px 8px; border-radius: 6px; color: var(--muc-phu); }
   .danh-gia button:hover { background: var(--nang); color: var(--muc); }
@@ -172,29 +280,31 @@
   .nut.xoa { color: var(--canh-bao); }
   .nut.xoa:hover { background: rgba(255, 138, 122, .12); color: var(--canh-bao); }
   .hang-nut .xoa { margin-right: auto; padding-left: 0; }
-  .rieng-tu { margin-top: 14px; } .rieng-tu .nut { border-color: var(--vien); }
+  .rieng-tu { border-color: var(--vien); }
   .dau-trang .ghi-rieng-tu { font-size: 12.5px; line-height: 1.55; color: var(--muc-phu); margin: 18px 0 0; max-width: 56ch; }
-  #thong-bao { position: fixed; left: 50%; bottom: 84px; transform: translateX(-50%); background: var(--muc); color: #141518; padding: 9px 16px; border-radius: 10px; font-size: 14px; opacity: 0; pointer-events: none; transition: opacity .2s; }
+  #thong-bao { position: fixed; inset: auto; margin: 0; border: 0; width: max-content; max-width: 90vw; left: 50%; bottom: 84px; transform: translateX(-50%); background: var(--muc); color: #141518; padding: 9px 16px; border-radius: 10px; font-size: 14px; opacity: 0; pointer-events: none; transition: opacity .2s; }
   #thong-bao.hien { opacity: 1; }
 
   /* ---------- điện thoại ---------- */
   @media (max-width: 860px) {
-    #app { grid-template-columns: 1fr; grid-template-rows: auto auto 1fr; border: 0; }
-    aside { border-right: 0; border-bottom: 1px solid var(--vien); padding: 10px 16px; }
-    aside h2, aside .chu-thich, .nguoi-thu, .rieng-tu { display: none; }
-    .nho { display: flex; flex-wrap: wrap; gap: 6px; }
-    .nho li { border: 1px solid var(--vien); border-radius: 14px; padding: 2px 10px; font-size: 13px; gap: 6px; background: var(--nang); }
-    .gia-dinh { display: none; }
-    header { padding: 8px 16px; gap: 8px; }
-    .cong-tac { display: none; }
-    .ten-bot b { font-size: 14.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    #moi .dai { display: none; } #moi .ngan { text-transform: capitalize; }   /* điện thoại hẹp: nút chỉ còn chữ "Mới" */
+    #app { flex-direction: column; }
+    .dinh { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-bottom: 1px solid var(--vien); } .dinh b { flex: 1; min-width: 0; font-size: 15px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    #ben { position: fixed; inset: 0 auto 0 0; z-index: 4; width: min(300px, 84vw); transform: translateX(-102%); visibility: hidden; transition: transform var(--em), visibility .3s; }
+    .mo-ngan #ben { transform: none; visibility: visible; box-shadow: 0 0 40px rgba(0, 0, 0, .5); }
+    #man-che { display: block; position: fixed; inset: 0; z-index: 3; background: rgba(0, 0, 0, .6); opacity: 0; pointer-events: none; transition: opacity .3s; } .mo-ngan #man-che { opacity: 1; pointer-events: auto; }
+    .muc { height: 46px; }
     .nut { padding: 6px 9px; }
-    .nho li.trong { display: none; }
-    aside:has(.nho li:not(.trong)) { display: block; } aside:not(:has(.nho li:not(.trong))) { display: none; }
     #log { padding: 16px 16px 4px; } footer { padding: 6px 16px 12px; }
     .luu-y-chan { display: none; }
     .dau-trang h1 { font-size: 25px; }
+    /* bảng đăng ký trên điện thoại: mỗi lớp thành một khối, không phải kéo ngang */
+    .trang { padding: 12px 12px 14px; } .dau-ui h2 { font-size: 22px; } .chan-dk { margin: 0 -12px; padding: 10px 12px 12px; }
+    .dau-ui .ve-chat { font-size: 0; gap: 0; padding: 9px; } .dau-ui .ten { min-width: 150px; } #dk-xem-kq:disabled { display: none; }
+    .thanh input[type=search] { width: 100%; font-size: 16px; } .bang-mon thead { display: none; } .bang-mon, .bang-mon tbody { display: block; }
+    .bang-mon tr { display: grid; grid-template-columns: 34px 1fr auto; gap: 1px 8px; padding: 9px 12px; border-bottom: 1px solid var(--vien); } .bang-mon tr[hidden] { display: none; }
+    .bang-mon td { padding: 0; border: 0; background: none !important; grid-column: 2; } .bang-mon tr.chon { background: #17332F; } .bang-mon tr.co { background: #1A2742; } .bang-mon tr.huy { background: #331D22; } .bang-mon tr.trong { display: block; }
+    .bang-mon td.tich { grid-column: 1; grid-row: 1 / span 5; width: auto; text-align: left; } .bang-mon td.tc { grid-column: 3; grid-row: 1; white-space: nowrap; } .bang-mon td.tc::after { content: " TC"; }
+    .bang-mon td.si { display: none; }
   }
   /* ---------- mất kết nối ---------- */
   #mat-mang { padding: 10px 28px; background: #3A2F12; border-bottom: 1px solid #6B5A1E; color: #F1DFA0; font-size: 14px; }
@@ -213,27 +323,37 @@
 </head>
 <body>
 <div id="app">
-  <header>
-    <img class="logo" src="/static/logo.png" width="36" height="36" alt="Trường Đại học Việt Nhật">
-    <div class="ten-bot"><b>Trợ lý đăng ký học phần</b></div>
-    <label class="cong-tac"><input type="checkbox" id="ct-ky-thuat"> Chi tiết kỹ thuật</label>
-    <button class="nut" id="ket-thuc">Kết thúc</button>
-    <button class="nut" id="moi" aria-label="Cuộc trò chuyện mới"><span class="dai">Cuộc trò chuyện </span><span class="ngan">mới</span></button>
-  </header>
-
-  <aside aria-label="Thông tin trợ lý đang nhớ">
-    <h2>Trợ lý đang nhớ</h2>
-    <p class="chu-thich">Nếu có gì sai, bạn cứ nhắn lại, ví dụ “mình khóa 2024”.</p>
-    <ul class="nho" id="nho"></ul>
-    <p class="gia-dinh" id="gia-dinh" hidden></p>
-    <div class="nguoi-thu">
-      <label for="ten">Tên người thử (để thống kê)</label>
-      <input id="ten" maxlength="64" autocomplete="off">
+  <div class="dinh"><button class="nut-vuong" id="mo-ngan" type="button" aria-label="Mở thanh bên" aria-controls="ben" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9.5 4v16"/></svg></button><b>Đăng ký học BCSE</b><button class="nut-vuong" id="moi-nho" type="button" aria-label="Cuộc trò chuyện mới"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
+  <div id="man-che"></div>
+  <aside id="ben" aria-label="Thanh bên">
+    <div class="dau-ben"><button class="nut-vuong" id="dong-mo" type="button" aria-controls="ben" aria-expanded="true" aria-label="Thu gọn thanh bên"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9.5 4v16"/></svg></button><img class="logo" src="/static/logo.png" width="28" height="28" alt="Trường Đại học Việt Nhật"><b class="chu">Đăng ký học BCSE</b></div>
+    <nav aria-label="Chức năng">
+      <button class="muc" id="moi" type="button"><span class="vong"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span><span class="chu">Cuộc trò chuyện mới</span></button>
+      <button class="muc" id="mo-chat" type="button" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14a1.5 1.5 0 0 1 1.5 1.5v9A1.5 1.5 0 0 1 19 17h-7l-4.5 3.5V17H5a1.5 1.5 0 0 1-1.5-1.5v-9A1.5 1.5 0 0 1 5 5z"/></svg><span class="chu">Trò chuyện</span></button>
+      <button class="muc" id="mo-dk" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4.5" width="14" height="16.5" rx="2.5"/><path d="M9 3h6v3.5H9zM8.8 13.6l2.2 2.2 4.4-4.6"/></svg><span class="chu">Đăng ký học phần</span></button>
+      <button class="muc" id="mo-kq" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h4"/></svg><span class="chu">Kết quả đăng ký</span></button>
+      <button class="muc" id="ket-thuc" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.3 12.3l2.5 2.5 4.9-5.3"/></svg><span class="chu">Kết thúc</span></button>
+    </nav>
+    <div class="giua-ben">
+      <button class="muc" id="nut-nho" type="button" aria-expanded="true" aria-controls="gap-nho"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 4h11a1 1 0 0 1 1 1v15.5L12 16.3l-6.5 4.2V5a1 1 0 0 1 1-1z"/></svg><span class="cham"></span><span class="chu">Trợ lý đang nhớ</span><span class="dem" id="dem-nho"></span><svg class="mui" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+      <div class="gap mo" id="gap-nho"><div>
+        <ul class="nho" id="nho"></ul>
+        <p class="gia-dinh" id="gia-dinh" hidden></p>
+        <p class="chu-thich" style="margin-top:12px">Nếu có gì sai, bạn cứ nhắn lại, ví dụ “mình khóa 2024”.</p>
+        <button class="nut xoa rieng-tu" id="xoa-phien" type="button">Xóa cuộc trò chuyện này</button>
+      </div></div>
+      <button class="muc" id="nut-tuy" type="button" aria-expanded="false" aria-controls="gap-tuy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h9M19 8h1M4 16h1M11 16h9"/><circle cx="16" cy="8" r="2.6"/><circle cx="8" cy="16" r="2.6"/></svg><span class="chu">Tùy chọn</span><svg class="mui" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+      <div class="gap" id="gap-tuy"><div>
+        <label class="cong-tac"><input type="checkbox" id="ct-ky-thuat"> Hiện chi tiết kỹ thuật</label>
+        <div class="nguoi-thu"><label for="ten">Tên người thử (để thống kê)</label><input id="ten" maxlength="64" autocomplete="off"></div>
+      </div></div>
     </div>
-    <div class="rieng-tu">
-      <button class="nut xoa" id="xoa-phien" type="button">Xóa cuộc trò chuyện này</button>
+    <div class="chan-ben">
+      <div class="nguoi-dung" id="o-nguoi" hidden><span id="chu-cai" aria-hidden="true"></span><span class="chu" id="ten-dn"></span></div>
+      <button class="muc" id="tai-khoan" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4M15 8l4 4-4 4M19 12H9"/></svg><span class="chu">Đăng nhập</span></button>
     </div>
   </aside>
+  <div id="meo" aria-hidden="true"></div>
 
   <main>
     <div id="mat-mang" role="alert" hidden>
@@ -241,7 +361,7 @@
         <button class="nut" id="mm-thu-lai" type="button">Thử lại ngay</button></p>
       <details><summary>Trong lúc chờ, bạn có thể tự làm</summary>
         <ol>
-          <li>Mở hệ thống đăng ký học phần của trường để xem lớp còn chỗ. Đó là nguồn chính thức.</li>
+          <li>Kiểm tra máy đang chạy hệ thống còn mở và còn chung mạng với bạn không.</li>
           <li>Đối chiếu khung chương trình 152 tín chỉ theo khóa của bạn để biết kỳ này nên học môn nào.</li>
           <li>Ghi giờ các lớp định chọn ra giấy rồi kiểm tra có hai lớp nào cùng thứ và cùng tiết không.</li>
           <li>Nếu việc đăng ký đang gấp, hỏi trực tiếp phòng đào tạo.</li>
@@ -256,9 +376,36 @@
           <textarea id="o" rows="1" maxlength="500" placeholder="Nhắn cho trợ lý, ví dụ: mình khóa 2023, kỳ 5 nên học gì?" aria-label="Tin nhắn"></textarea>
           <button class="gui" id="gui" type="submit">Gửi</button>
         </form>
-        <p class="luu-y-chan">Trợ lý chỉ tư vấn và giải thích. Bạn tự đăng ký trên hệ thống của trường.</p>
+        <p class="luu-y-chan">Hệ thống đăng ký học cho sinh viên BCSE. Môn chỉ được đăng ký khi bạn tự bấm “Xác nhận đăng ký”.</p>
       </div>
     </footer>
+    <section class="trang" id="trang-dk" aria-labelledby="dk-tieu-de" hidden>
+      <header class="dau-ui"><button class="nut ve-chat" id="dong-dk" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Trò chuyện</button>
+        <div class="ten"><h2 id="dk-tieu-de" tabindex="-1">Đăng ký học phần</h2><p class="phu" id="dk-ky"></p></div>
+        <button class="nut" id="dk-xem-kq" type="button">Xem kết quả đăng ký</button></header>
+      <div id="dk-bao" role="alert" hidden></div>
+      <div class="hai-cot">
+        <section class="khung-dk" id="khung-mo" aria-labelledby="tt-mo">
+          <div class="thanh"><h3 id="tt-mo">Môn học đang mở<span id="dk-dem"></span></h3>
+            <label class="cong-tac"><input type="checkbox" id="dk-chi-duoc"> Chỉ lớp còn đăng ký được</label>
+            <input type="search" id="dk-tim" placeholder="Tìm tên hoặc mã môn" aria-label="Tìm môn học"></div>
+          <div class="cuon"><table class="bang-mon"><thead><tr><th class="tich">Chọn</th><th>Môn học</th><th class="so">TC</th><th class="nhom">Lớp môn học</th><th>Lịch học</th><th class="so">Đã đăng ký</th><th>Tình trạng</th></tr></thead><tbody id="dk-mo"></tbody></table></div>
+        </section>
+        <section class="khung-dk" id="khung-chon" aria-labelledby="tt-chon">
+          <div class="thanh"><h3 id="tt-chon" tabindex="-1">Đăng ký của bạn</h3></div>
+          <div class="cuon"><div id="dk-chon"></div><details id="dk-huy" hidden><summary></summary><ul class="ds"></ul></details></div>
+        </section>
+        <div class="chan-dk"><div aria-live="polite"><p id="dk-tong"></p><p id="dk-doi"></p><p id="dk-it"></p></div>
+          <div class="hang-nut"><button class="nut" id="dk-hoan-tac" type="button">Hoàn tác</button><button class="nut chinh" id="dk-gui" type="button">Xác nhận đăng ký</button></div></div>
+      </div>
+    </section>
+    <section class="trang" id="trang-kq" aria-labelledby="kq-tieu-de" hidden>
+      <header class="dau-ui"><button class="nut ve-chat" id="dong-kq" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Trò chuyện</button>
+        <div class="ten"><h2 id="kq-tieu-de" tabindex="-1">Kết quả đăng ký</h2><p class="phu" id="kq-phu"></p></div>
+        <div class="chuyen" role="tablist"><button type="button" role="tab" id="kq-phieu" aria-selected="true">Phiếu</button><button type="button" role="tab" id="kq-luoi" aria-selected="false">Thời khóa biểu</button></div>
+        <button class="nut" id="kq-in" type="button">In phiếu</button><button class="nut chinh" id="kq-word" type="button">Xuất ra Word</button></header>
+      <div id="kq-than"></div>
+    </section>
   </main>
 </div>
 
@@ -275,14 +422,32 @@
 <dialog id="hop-khoa">
   <form id="form-khoa">
     <h3>Cần mã truy cập</h3>
-    <p>Mở trang bằng đường dẫn hiện trong cửa sổ khởi động trợ lý, hoặc dán đường dẫn đó vào đây.</p>
-    <input id="ma-vao" type="password" autocomplete="off" aria-label="Mã truy cập hoặc đường dẫn">
+    <p>Mã gồm 8 ký tự, ví dụ <b>K7P4-9QXM</b>, nằm ở dòng “Mã truy cập” trong cửa sổ PowerShell đang chạy chatbot. Không thấy thì bấm Enter trong cửa sổ đó để hiện lại. Mỗi lần khởi động là một mã mới.</p>
+    <p>Bạn dùng máy khác thì hỏi mã từ người đang chạy chatbot. Đây không phải mật khẩu nhật ký hay mật khẩu tài khoản sinh viên.</p>
+    <input id="ma-vao" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Mã truy cập hoặc đường dẫn">
     <p class="loi" id="loi-khoa" role="alert"></p>
     <div class="hang-nut"><button class="nut chinh" type="submit">Mở trợ lý</button></div>
   </form>
 </dialog>
-<div id="thong-bao" role="status"></div>
+<section id="man-dn" aria-labelledby="dn-tieu-de" hidden>
+  <form id="form-dn">
+    <img class="logo" src="/static/logo.png" width="64" height="64" alt="Trường Đại học Việt Nhật">
+    <h1 id="dn-tieu-de">Hệ thống đăng ký học cho sinh viên BCSE</h1>
+    <p class="phu">Đăng nhập bằng tài khoản được cấp cho hệ thống này.</p>
+    <label for="dn-ten">Tên đăng nhập</label><input id="dn-ten" maxlength="64" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+    <label for="dn-mk">Mật khẩu</label>
+    <div class="o-mk"><input id="dn-mk" type="password" maxlength="200" autocomplete="current-password" required><button class="nut" id="hien-mk" type="button" aria-pressed="false" aria-label="Hiện mật khẩu">Hiện</button></div>
+    <p class="loi" id="loi-dn" role="alert"></p>
+    <button class="nut chinh" id="nut-dn" type="submit">Đăng nhập</button>
+    <button class="nut" id="vao-thu" type="button">Chỉ hỏi và xếp lịch, chưa đăng nhập</button>
+    <p class="do-an">Đồ án môn Tương tác người và máy</p>
+  </form>
+</section>
+
+<div id="thong-bao" role="status" popover="manual"></div>
 
 <script src="/static/app.js" defer></script>
+<script src="/static/thanh-ben.js" defer></script>
+<script src="/static/dang-ky.js" defer></script>
 </body>
 </html>

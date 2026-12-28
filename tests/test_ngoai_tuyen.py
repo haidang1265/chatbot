@@ -43,7 +43,7 @@ def test_may_chu_chay_tron_ven_khi_chan_moi_ket_noi_mang(tmp_path, monkeypatch):
         a = c.post("/chat", json={"cau": "mình khóa 2023 kỳ 5 nên học gì"}).json()
         assert a["tra_loi"] and "Học kỳ 5" in a["tra_loi"]
         b = c.post("/chat", json={"cau": "xếp thời khóa biểu giúp mình", "phien_id": a["phien_id"]}).json()
-        assert "Mình chỉ tư vấn" in b["tra_loi"]
+        assert "Lịch này chưa được đăng ký" in b["tra_loi"]
         assert c.get("/thong-ke").json()["so_luot"] == 2 and c.get("/suc-khoe").json()["ok"]
 
 
@@ -140,6 +140,13 @@ def trinh_duyet():
             b = p.chromium.launch()
         except Exception as e:
             pytest.skip(f"chưa cài trình duyệt cho Playwright: {e}")
+        moi = b.new_context
+
+        def khach(**kw):                                       # các test hội thoại vào thẳng khung chat như người chưa đăng nhập
+            ctx = moi(**kw)
+            ctx.add_init_script("sessionStorage.setItem('vao_khong_dang_nhap', '1')")
+            return ctx
+        b.new_context, b.new_context_that = khach, moi         # new_context_that: mở trang như lần đầu, thấy màn hình đăng nhập
         yield b
         b.close()
 

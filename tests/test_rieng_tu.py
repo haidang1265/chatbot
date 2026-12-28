@@ -317,11 +317,11 @@ MA = "ma-thu-nghiem-rat-dai-0123456789"
 def test_moi_duong_du_lieu_deu_can_ma(tmp_path, monkeypatch):
     api = khoi(tmp_path, monkeypatch, CHATBOT_MA_TRUY_CAP=MA)
     with TestClient(api.app) as c:
-        for r in api.app.routes:                                                 # quét toàn bộ route: thêm đường mới mà quên khóa là test đỏ
+        for r in [x for x in api.app.routes if hasattr(x, "path")] + api.duong_dan.router.routes:                                                 # quét toàn bộ route: thêm đường mới mà quên khóa là test đỏ
             duong = "/static/app.js" if r.path == "/static" else re.sub(r"\{[^}]+\}", "x", r.path)
             for m in getattr(r, "methods", None) or {"GET"}:
                 kq = c.request(m, duong).status_code
-                cong_khai = r.path in ("/", "/sw.js", "/suc-khoe", "/vao") or r.path == "/static"
+                cong_khai = r.path in ("/", "/quan-tri", "/sw.js", "/suc-khoe", "/vao") or r.path == "/static"
                 assert (kq != 401) if cong_khai else (kq == 401), (m, duong, kq)
         for duong in ("/static/../thong-ke", "//thong-ke", "/thong-ke/", "/STATIC/../xuat-log"):
             r = c.get(duong)
@@ -369,6 +369,61 @@ def test_chay_dung_lai_khi_loi_lien_tuc_va_khong_ghi_bi_mat_vao_log(tmp_path, mo
     log = (tmp_path / "may_chu.log").read_text(encoding="utf-8")
     assert log.count("Khởi động máy chủ") == 1 and "chưa kịp sẵn sàng" in log and "lỗi khởi động" in log
     assert MK not in log and MA not in log
+
+
+def test_nap_cham_bao_lau_cung_doi_roi_moi_mo_trinh_duyet(tmp_path, monkeypatch, capsys):
+    """Lỗi cũ: quá 90 giây là thôi đợi, không in đường dẫn và không mở trình duyệt. Rút ngắn thời gian để thử: máy chủ giả mất 4 giây mới trả lời."""
+    with socket.socket() as s:
+        s.bind(("127.0.0.1", 0))
+        cong = s.getsockname()[1]
+    gia = ("import time, http.server as h\ntime.sleep(4)\nclass K(h.BaseHTTPRequestHandler):\n def do_GET(self): self.send_response(200); self.end_headers()\n log_message = lambda *a: None\n"
+           f"print('Application startup complete', flush=True)\ns = h.HTTPServer(('127.0.0.1', {cong}), K); s.timeout = 5\ns.handle_request()\ntime.sleep(1.5)\n")
+    mo, that = [], chay._cho_san_sang
+    monkeypatch.setattr(chay, "FILE_LOG", tmp_path / "may_chu.log")
+    monkeypatch.setattr(chay.webbrowser, "open", lambda u: mo.append(u))
+    monkeypatch.setattr(chay, "_cho_san_sang", lambda c, tt: that(c, tt, nhac=1))
+    monkeypatch.setattr(chay.time, "sleep", (lambda ngu: lambda g: (_ for _ in ()).throw(KeyboardInterrupt) if g == 77 else ngu(g))(time.sleep))   # dừng sau lần chạy đầu
+    with pytest.raises(KeyboardInterrupt):
+        chay.chay(cong, MK, "K7P4-9QXM", True, nghi=77, lenh=[sys.executable, "-c", gia])
+    ra = capsys.readouterr().out
+    assert mo == [f"http://127.0.0.1:{cong}/#ma=K7P4-9QXM"] and "vẫn đang nạp" in ra and ra.index("Mã truy cập:    K7P4-9QXM") < ra.index("vẫn đang nạp") < ra.index("đã sẵn sàng") < ra.index("#ma=")              # đường dẫn chỉ hiện khi bấm vào đã mở được
+    assert "K7P4" not in (tmp_path / "may_chu.log").read_text(encoding="utf-8")
+
+
+def test_go_tay_ma_khong_can_dung_hoa_thuong_hay_gach_noi(tmp_path, monkeypatch):
+    api = khoi(tmp_path, monkeypatch, CHATBOT_MA_TRUY_CAP="K7P4-9QXM")
+    for go in ("K7P4-9QXM", "k7p49qxm", " k7p4 9qxm "):
+        with TestClient(api.app) as c:
+            assert c.post("/vao", json={"ma": go}).status_code == 200 and c.get("/dang-ky").json()["detail"] == "Bạn cần đăng nhập."
+    with TestClient(api.app) as c:
+        assert c.post("/vao", json={"ma": "K7P4-9QXN"}).status_code == 403
+
+
+def test_chia_se_trong_mang_nhan_dia_chi_ip_va_van_chan_ten_mien_la(tmp_path, monkeypatch):
+    monkeypatch.setenv("CHATBOT_HOST_CHO_PHEP", "")
+    for bat in ("0", "1"):
+        api = khoi(tmp_path, monkeypatch, CHATBOT_MA_TRUY_CAP=MA, CHATBOT_CHIA_SE=bat)
+        with TestClient(api.app, base_url="http://127.0.0.1:8000") as c:
+            for h in ("192.168.1.20:8000", "10.0.0.5:8000", socket.gethostname() + ":8000"):
+                assert c.get("/", headers={"Host": h}).status_code == (200 if bat == "1" else 421), h
+                assert c.get("/thong-ke", headers={"Host": h}).status_code == (401 if bat == "1" else 421)            # vẫn phải có mã truy cập
+            for h in ("evil.example:8000", "192.168.1.20.evil.example", ""):
+                assert c.get("/", headers={"Host": h}).status_code == 421, h
+            assert c.post("/vao", json={"ma": MA}, headers={"Host": "192.168.1.20:8000", "Origin": "http://evil.example"}).status_code == (403 if bat == "1" else 421)
+
+
+def test_admin_mat_khau_mau_khong_dang_nhap_duoc_tu_may_khac(tmp_path, monkeypatch):
+    api = khoi(tmp_path, monkeypatch, CHATBOT_CHIA_SE="1")
+    ad = {"ten": "admin", "mat_khau": "12345"}
+    with TestClient(api.app, base_url="http://192.168.1.20:8000", client=("192.168.1.33", 5000)) as xa:
+        r = xa.post("/dang-nhap", json=ad)
+        assert r.status_code == 403 and "mật khẩu mẫu" in r.json()["detail"] and "ma" not in r.json() and api.app.state.kho._phien == {}
+        assert xa.post("/dang-nhap", json={"ten": "sinhvien1", "mat_khau": "12345"}).status_code == 200              # sinh viên thì vào được
+        assert xa.get("/suc-khoe").json()["may_khac"] is True and xa.get("/thong-ke").status_code == 403
+        api.app.state.kho.doi_mat_khau("admin", "mật khẩu riêng 9")
+        assert xa.post("/dang-nhap", json={"ten": "admin", "mat_khau": "mật khẩu riêng 9"}).json()["vai_tro"] == "admin"
+    with TestClient(khoi(tmp_path / "..", monkeypatch).app) as gan:
+        assert gan.get("/suc-khoe").json()["may_khac"] is False
 
 
 def test_soi_file_lech_ban(tmp_path, monkeypatch, capsys):
@@ -424,7 +479,10 @@ def test_chay_that_tu_khoi_dong_lai_va_giu_nguyen_ma(tmp_path):
     try:
         cho(lambda: any("#ma=" in d for d in dong))
         ma = re.search(r"#ma=(\S+)", "".join(dong)).group(1)
-        assert len(ma) >= 40 and thu(ma) == 200 and thu("sai") == 401
+        assert re.fullmatch(r"[A-HJKMNP-Z2-9]{4}-[A-HJKMNP-Z2-9]{4}", ma)
+        dau = next(i for i, d in enumerate(dong) if ma in d)
+        assert "Mã truy cập" in dong[dau] and dau < next(i for i, d in enumerate(dong) if "Started server process" in d)       # mã hiện ngay lúc bắt đầu, chưa cần nạp xong
+        assert thu(ma) == 200 and thu("sai") == 401
         pid = int(re.search(r"Started server process \[(\d+)\]", "".join(dong)).group(1))
         os.kill(pid, 9)
         cho(lambda: "".join(dong).count("Started server process") == 2 and thu(ma) == 200)

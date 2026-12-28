@@ -33,7 +33,7 @@ from backend.gemini import lich_gemini
 TOI_DA_MON = 30
 TOI_DA_LOP = 12                  # số lớp liệt kê đầy đủ cho mỗi môn được hỏi tới
 DAI_TOI_DA = 6000
-LUU_Y = "Lưu ý: Gemini viết câu này từ dữ liệu của trợ lý. Bạn đối chiếu lại trên hệ thống của trường trước khi đăng ký nhé."
+LUU_Y = "Lưu ý: Gemini viết câu này từ dữ liệu của trợ lý. Bạn xem lại từng lớp trên trang đăng ký trước khi xác nhận nhé."
 LUU_Y_CHUNG = "Lưu ý: đây là hiểu biết chung của Gemini, không lấy từ dữ liệu của trường. Bạn kiểm tra lại nguồn chính thức trước khi quyết định nhé."
 LUU_Y_CA_HAI = "Lưu ý: Gemini viết câu này từ dữ liệu của trợ lý và hiểu biết chung. Mình chỉ đối chiếu được phần về môn và lớp của trường."
 
@@ -41,7 +41,7 @@ SCHEMA = {"type": "OBJECT",
           "properties": {"nguon": {"type": "STRING", "enum": ["du_lieu", "chung", "ca_hai"]}, "tra_loi": {"type": "STRING"}},
           "required": ["nguon", "tra_loi"]}
 
-CHI_DAN = """Bạn là trợ lý học tập của sinh viên ngành Khoa học máy tính (khung 152 tín chỉ) tại một trường đại học ở Việt Nam. Hãy trả lời MỌI câu hỏi: đăng ký môn, chọn hướng, cách học, kiến thức môn học, nghề nghiệp, đời sống sinh viên, hay chỉ trò chuyện. Không từ chối chỉ vì câu hỏi nằm ngoài việc đăng ký môn.
+CHI_DAN = """Bạn là trợ lý của "Hệ thống đăng ký học cho sinh viên BCSE", hỗ trợ sinh viên ngành Khoa học máy tính (khung 152 tín chỉ) tại một trường đại học ở Việt Nam. Hãy trả lời MỌI câu hỏi: đăng ký môn, chọn hướng, cách học, kiến thức môn học, nghề nghiệp, đời sống sinh viên, hay chỉ trò chuyện. Không từ chối chỉ vì câu hỏi nằm ngoài việc đăng ký môn.
 
 Bạn nhận: <cau_hoi> là câu cần trả lời; <cuoc_tro_chuyen> là các câu vừa trao đổi; <ho_so> là thông tin sinh viên đã khai; <ket_qua_tra> là kết quả hệ thống đã tính bằng luật; <du_lieu> là dữ liệu môn, lớp, quy tắc của trường.
 
@@ -52,7 +52,10 @@ B. Mọi thứ khác: dùng hiểu biết chung của bạn, trả lời thoải
 - Điều về trường mà dữ liệu không có (học phí, lịch thi, giảng viên, hạn đăng ký, độ khó của môn...): nói thẳng là chưa có dữ liệu và KHÔNG bịa số liệu, tên người hay ngày tháng. Sau đó vẫn giúp: thông thường việc đó thế nào, hỏi ở đâu, chuẩn bị gì.
 - Dữ liệu của trường không ghi thì không khẳng định là trường không có.
 - Trường không có môn tiên quyết bắt buộc; "nên học trước" chỉ là khuyến nghị.
-- Bạn không đăng ký thay sinh viên và không tự ghi nhớ thông tin họ khai.
+- Hệ thống này CÓ chức năng đăng ký học phần. Sinh viên bấm "Đăng ký lịch này" khi vừa có lịch, hoặc mở "Đăng ký học phần" ở thanh bên và tự tích môn, xem lại rồi tự bấm "Xác nhận đăng ký". Khi họ hỏi đăng ký ở đâu hoặc muốn đăng ký, chỉ đúng các nút này, đừng bảo họ sang cổng khác.
+- Bạn không bấm xác nhận thay sinh viên, không nói là đã đăng ký xong, và không tự ghi nhớ thông tin họ khai.
+- Bạn KHÔNG biết sinh viên đã đăng ký những môn nào, và không hủy, tích hay bỏ tích được gì. Họ muốn hủy thì bảo họ nhắn "hủy đăng ký" kèm tên môn, trợ lý sẽ hiện thẻ để họ tự xác nhận.
+- Nếu <ho_so> ghi khóa chưa có khung riêng, nhắc rõ các môn gợi ý chỉ lấy theo khung của khóa 2022–2025.
 
 HIỂU Ý
 - Câu ngắn, thiếu ý, viết tắt, sai chính tả hay tiếng Anh: dựa vào <cuoc_tro_chuyen> và <ho_so> để đoán ý hợp lý nhất rồi trả lời theo ý đó, và nói bạn đang hiểu thế nào. Chỉ hỏi lại khi thật sự không đoán được.
@@ -92,6 +95,7 @@ class DeBai:
     lop_xet: Set[Tuple[str, str]] = field(default_factory=set)  # (mã môn, nhóm) mà kết luận trùng lịch / hợp lệ nói tới
     can_lich: bool = False                                      # câu hỏi là xếp / sửa lịch: Gemini gửi kèm danh sách lớp (xem lich_gemini.py)
     tc_muon: Optional[int] = None
+    khoa_khac: Optional[int] = None
     lich: Optional["lich_gemini.Lich"] = None                   # lịch đã chốt sau khi máy kiểm tra
 
     def noi_dung(self, loi: Optional[List[str]] = None) -> str:
@@ -104,6 +108,11 @@ class DeBai:
         return t
 
 
+def nhac_khoa(khoa: Optional[int]) -> str:
+    """Khóa chưa có khung: mỗi lần đưa danh sách môn đều phải nhắc, vì lời báo một lần ở đầu cuộc trò chuyện dễ bị quên."""
+    return f"Lưu ý: hệ thống chưa có khung chương trình của khóa {khoa}. Các môn trên lấy theo khung 152 TC của khóa 2022–2025, bạn hỏi phòng đào tạo trước khi đăng ký nhé." if khoa else ""
+
+
 # ============================================================== hồ sơ: đúng nguyên văn phần người dùng xem trước khi đồng ý
 def viet_ho_so(s: Session, phien) -> str:
     """Chỉ gồm thông tin học tập. Không có tên người thử, mã phiên hay lịch sử trò chuyện."""
@@ -112,6 +121,8 @@ def viet_ho_so(s: Session, phien) -> str:
     cac = []
     if phien.khoa:
         cac.append(f"khóa {phien.khoa}")
+    elif phien.khoa_khac:
+        cac.append(f"khóa {phien.khoa_khac} (chưa có khung riêng, đang tra theo khung của khóa 2022–2025)")
     if phien.hoc_ky:
         cac.append(f"học kỳ {phien.hoc_ky}")
     if phien.huong:
@@ -242,7 +253,7 @@ def tao_de_bai(s: Session, phien, cau: str, ho_so: str, ket_qua: str, ma_trong_c
     return DeBai(cau, ho_so, ket_qua, "\n".join(phan), phien.khoa, phien.hoc_ky, mon,
                  {t: m for t, m in ten_ma.items() if m not in mon}, (set(phien.mon_dat) | gia_dinh) - chua, chua, set(ma_trong_cau),
                  lien_quan, tat_ca_phong, set(doc_lai(phien.tranh)), set(gio_hoi),
-                 _viet_tro_chuyen(gan_day), {(l.ma_hoc_phan, l.nhom) for l in xet}, can_lich, phien.tc_muon)
+                 _viet_tro_chuyen(gan_day), {(l.ma_hoc_phan, l.nhom) for l in xet}, can_lich, phien.tc_muon, phien.khoa_khac)
 
 
 def _viet_tro_chuyen(gan_day) -> str:
@@ -297,7 +308,10 @@ _DIEU_KIEN = re.compile(r"(?<!\w)(?:nếu|khi nào|trường hợp|để tránh|
 _RE_KY = re.compile(r"(?:học )?kỳ (\d{1,2})")
 _CAM = (
     (re.compile(r"https?:|www\.|[<>]|\S+@\S+"), "có đường dẫn hoặc ký tự lạ"),
-    (re.compile(r"mình (?:đã|sẽ|vừa) (?:đăng ký|giữ chỗ|đặt chỗ)|đã đăng ký (?:giúp|thay|hộ)"), "hứa đăng ký thay"),
+    (re.compile(r"mình (?:đã|sẽ|vừa) (?:đăng ký|giữ chỗ|đặt chỗ)|đã đăng ký (?:giúp|thay|hộ)|đã (?:được )?đăng ký (?:xong|thành công)"), "hứa đăng ký thay"),
+    (re.compile(r"(?:mình|trợ lý|hệ thống) (?:đã|vừa|sẽ|đang)[^.\n]{0,25}?(?:xác nhận đăng ký|hủy|huỷ|bỏ tích|bỏ chọn|tích sẵn|tích chọn|tích giúp|(?:xóa|gỡ|bỏ)[^.\n]{0,30}đăng ký)|đã (?:được )?(?:hủy|huỷ|bỏ tích)[^.\n]{0,40}(?:rồi|xong|thành công|giúp bạn|cho bạn)"),
+     "tự nhận đã hủy, tích hoặc xác nhận đăng ký; bạn không làm được việc đó, sinh viên tự bấm"),
+    (re.compile(r"(?:chưa|không) (?:có )?(?:môn|lớp|học phần) nào (?:được |đang được )?(?:xác nhận )?đăng ký|bạn chưa đăng ký (?:môn|lớp|học phần) nào"), "nói sinh viên chưa đăng ký môn nào trong khi dữ liệu không cho biết"),
     (re.compile(r"(?<!không )(?<!không bắt buộc )(?:bắt buộc )?phải (?:học xong|đạt|qua|hoàn thành) .{0,60}(?:mới được|mới có thể|trước khi)"), "nói có môn tiên quyết bắt buộc"),
     (re.compile(r"cau_hoi|ho_so|ket_qua_tra|du_lieu|du_du_lieu"), "lộ tên thẻ nội bộ"),
 )
@@ -392,6 +406,8 @@ def luu_y(de: DeBai, viet: str, nguon: str, bo: int) -> str:
             dong += f" Con số mình không tìm thấy trong dữ liệu: {', '.join(la[:4])}."
     if bo:
         dong += f" Mình đã lược {bo} ý không khớp dữ liệu."
+    if de.khoa_khac and (co_mon or de.lich):
+        dong += " " + nhac_khoa(de.khoa_khac)[len("Lưu ý: "):].replace("hệ thống", "Hệ thống", 1)
     return dong
 
 
@@ -417,6 +433,79 @@ def _tc_tinh_duoc(tc: set) -> set:
     return {str(x) for a in so for b in so for x in (a + b, a - b) if 0 < x <= 152}
 
 
+_RE_LA_LICH = re.compile(r"(?<!\w)(?:tổng|lịch học|thời khóa biểu|(?:đã|vừa) (?:xếp|chọn)|phương án|(?:đăng ký|học) (?:các|những)|danh sách (?:môn|lớp|đăng ký))(?!\w)")
+_RE_TONG_TC = re.compile(r"tổng([^.\n]{0,60}?)(\d{1,2}) ?(?:tc|tín)")
+LOI_TRUNG_TRONG_DS = "danh sách lớp có hai lớp trùng giờ"
+
+
+def _chuan_so_thu(viet: str) -> str:
+    t = "\n".join(_gon(d) for d in viet.split("\n"))
+    t = re.sub(r"(?:(?m:^)(?:- )?|(?<=sáng )|(?<=chiều )|(?<=tối ))thứ (?:hai|ba|tư|năm|sáu|bảy)(?!\w)|thứ (?:hai|ba|tư|năm|sáu|bảy)(?= ?:)",
+               lambda m: re.sub(r"(hai|ba|tư|năm|sáu|bảy)$", lambda x: str(_THU_CHU[x.group(1)]), m.group(0)), t)
+    t = re.sub(r"thứ (hai|ba|tư|năm|sáu|bảy)(?= ?[,(]? ?(?:từ )?tiết)", lambda m: f"thứ {_THU_CHU[m.group(1)]}", t)
+    return t
+
+
+def _ten_ma(de: DeBai) -> Dict[str, str]:
+    return {**{_gon(m["ten"]): ma for ma, m in de.mon.items()}, **{ma.lower(): ma for ma in de.mon}}
+
+
+def _lop_tung_dong(de: DeBai, t: str) -> Tuple[List[tuple], bool]:
+    """([(số thứ tự dòng, mã môn, các lớp khớp)], có dòng nào gộp nhiều môn). Rỗng nếu đây không phải danh sách của một lịch."""
+    if de.gio_hoi or not _RE_LA_LICH.search(t):                   # "chiều thứ 6 có môn nào": đây là danh sách để chọn, không phải một lịch
+        return [], False
+    ten_ma, ds, gop = _ten_ma(de), [], False
+    for i, dong in enumerate(t.split("\n")):
+        if not re.match(r"\s*(?:[-*•] |\d{1,2}[.)] )", dong):
+            continue
+        cac = {ma for _, _, ma in _tim_ten(dong, ten_ma)}
+        gop = gop or len(cac) > 1
+        if len(cac) != 1:
+            continue
+        ma, nhom = cac.pop(), _RE_NHOM.search(dong)
+        so = re.findall(r"\d+", nhom.group(1)) if nhom else []
+        buoi = {(int(b.group(1) or 8), int(b.group(2)), int(b.group(3) or b.group(2))) for b in _RE_BUOI.finditer(dong)}
+        dau = next((x.upper() for x in re.findall(r"(?<!\w)[a-z]{3}\d{4}(?!\d)", dong) if x.upper() != ma), "")
+        ung = [l for l in lich_gemini._cac_lop(de, ma) if (l.nhom in so if so else bool(buoi)) and buoi <= l.buoi]
+        ds.append((i, ma, [l for l in ung if l.ma_lop.startswith(dau)] or ung))
+    khac = {ma for _, ma, _ in ds}
+    return (ds, gop) if len(khac) >= 3 and len(khac) == len(ds) else ([], gop)       # một môn nhiều dòng: đang so sánh các nhóm
+
+
+def _cham(la, lb):
+    """Khoảng tiết trùng nếu hai môn trùng ở MỌI lớp khớp với chữ đã viết; None nếu không."""
+    return lich_gemini._trung(la[0].buoi, lb[0].buoi) if la and lb and all(lich_gemini._trung(x.buoi, y.buoi) for x in la for y in lb) else None
+
+
+def _kiem_ca_danh_sach(de: DeBai, t: str, kq: str) -> List[str]:
+    """Gemini liệt kê cả một lịch bằng chữ: từng lớp có thể đúng mà cả danh sách vẫn trùng giờ hoặc cộng sai tín chỉ. t đã qua _chuan_lich."""
+    ds, gop = _lop_tung_dong(de, t)
+    loi = [f"{LOI_TRUNG_TRONG_DS}: {de.mon[a]['ten']} và {de.mon[b]['ten']} cùng {lich_gemini._viet(g)}"
+           for i, (_, a, la) in enumerate(ds) for _, b, lb in ds[i + 1:] if (g := _cham(la, lb))]
+    tong = sum(de.mon[ma]["tc"] for _, ma, _ in ds)
+    for giua, so in _RE_TONG_TC.findall(t) if ds and not gop else ():
+        if int(so) != tong and not re.search(r"muốn|mục tiêu|khung|chương trình|tối đa|tối thiểu|tích lũy", giua) and f"tổng: {so} tc" not in kq:
+            loi.append(f"cộng sai tổng tín chỉ: các môn trong danh sách cộng lại là {tong} TC, không phải {so} TC")
+    return loi
+
+
+def bo_lop_trung(de: DeBai, viet: str) -> Tuple[str, List[str]]:
+    """Gemini viết lại mà danh sách vẫn trùng giờ: máy bỏ đúng các môn trùng (giữ môn ưu tiên cao hơn, rồi môn viết trước) và sửa số tổng. Trả (văn bản, tên môn đã bỏ)."""
+    t = _chuan_lich(_chuan_so_thu(viet), {**_ten_ma(de), **de.ten_khac})
+    ds, _ = _lop_tung_dong(de, t)
+    dong = viet.split("\n")
+    if not ds or len(t.split("\n")) != len(dong):
+        return viet, []
+    giu, bo = [], []
+    for x in sorted(ds, key=lambda x: (lich_gemini._bac(de, x[1]), x[0])):
+        (bo if any(_cham(x[2], y[2]) for y in giu) else giu).append(x)
+    if not bo:
+        return viet, []
+    tong = sum(de.mon[ma]["tc"] for _, ma, _ in giu)
+    ra = [re.sub(r"(?i)(tổng[^.\n]{0,60}?)\d{1,2}( ?(?:tc|tín))", rf"\g<1>{tong}\g<2>", d) for i, d in enumerate(dong) if i not in {x[0] for x in bo}]
+    return "\n".join(ra), [de.mon[ma]["ten"] for _, ma, _ in sorted(bo)]
+
+
 def kiem_cau_viet(de: DeBai, viet: str) -> List[str]:
     """Mọi chi tiết sai HOẶC không có căn cứ trong dữ liệu; loi_nang() lọc ra những ý thật sự sai."""
     loi: List[str] = []
@@ -424,10 +513,7 @@ def kiem_cau_viet(de: DeBai, viet: str) -> List[str]:
         return ["câu trống"]
     if len(viet) > DAI_TOI_DA:
         loi.append("quá dài")
-    t = "\n".join(_gon(d) for d in viet.split("\n"))
-    t = re.sub(r"(?:(?m:^)(?:- )?|(?<=sáng )|(?<=chiều )|(?<=tối ))thứ (?:hai|ba|tư|năm|sáu|bảy)(?!\w)|thứ (?:hai|ba|tư|năm|sáu|bảy)(?= ?:)",
-               lambda m: re.sub(r"(hai|ba|tư|năm|sáu|bảy)$", lambda x: str(_THU_CHU[x.group(1)]), m.group(0)), t)
-    t = re.sub(r"thứ (hai|ba|tư|năm|sáu|bảy)(?= ?[,(]? ?(?:từ )?tiết)", lambda m: f"thứ {_THU_CHU[m.group(1)]}", t)
+    t = _chuan_so_thu(viet)
     for mau, ly_do in _CAM:
         if mau.search(t):
             loi.append(ly_do)
@@ -584,8 +670,8 @@ def kiem_cau_viet(de: DeBai, viet: str) -> List[str]:
         for k in re.finditer(r"bạn (?:đang|hiện|hiện đang)[^.\n]{0,25}?kỳ (\d)", doan):
             if int(k.group(1)) != de.hoc_ky:
                 loi.append("sai học kỳ hiện tại của sinh viên")
-        for k in re.findall(r"khóa (\d{4})", doan):
-            if int(k) != de.khoa:
+        for k in re.findall(r"khóa (\d{4})(?! ?(?:–|-|đến)|\d)", doan):
+            if int(k) not in (de.khoa, de.khoa_khac):
                 loi.append("sai khóa của sinh viên")
         ky_cau = {int(k) for k in _RE_KY.findall(doan)} - {de.hoc_ky}
         liet_ke = re.match(r"(?:- )?(?:ở )?(?:học )?kỳ (\d{1,2})(?: có)?:", doan)
@@ -630,4 +716,5 @@ def kiem_cau_viet(de: DeBai, viet: str) -> List[str]:
                 loi.append(f"sinh viên chưa khai đã đạt {ten}")
             if re.search(r"bạn[^.]{0,25}(?:chưa (?:đạt|qua)|rớt|trượt)", doan) and (ma in de.da_dat or (ma not in de.chua_dat and not la_mon_hoi)):
                 loi.append(f"sinh viên không khai chưa đạt {ten}")
+    loi += _kiem_ca_danh_sach(de, t, kq)
     return list(dict.fromkeys(loi))

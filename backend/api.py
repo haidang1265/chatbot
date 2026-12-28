@@ -13,13 +13,14 @@ Tài liệu tự sinh: http://127.0.0.1:8000/docs
   DELETE /phien/{id}         xóa cuộc trò chuyện
   GET  /phien/{id}           trạng thái bot đang nhớ + toàn bộ lịch sử lượt
   GET  /suc-khoe             máy chủ còn sống không, đang dùng mô hình nào, có đang ở chế độ an toàn không
+Đăng nhập, đăng ký học phần và trang /quan-tri: xem backend/dang_ky/duong_dan.py
 Dành cho quản trị (chỉ máy chạy chính nó, hoặc gửi header X-Admin-Key nếu đặt CHATBOT_ADMIN_KEY):
   GET  /thong-ke             các chỉ số đề tài
   GET  /xuat-log             CSV (cau, y_dinh, tin cậy, nhãn người gắn) để bổ sung dữ liệu huấn luyện
   GET  /quan-tri/toan-ven    kết quả đối chiếu dữ liệu với manifest và số sự cố đã chặn
   GET  /quan-tri/agent       số lượt agent đã gọi / lỗi / bị ngắt / hết hạn mức (agent là bậc dự phòng, xem agent.py)
 
-Biến môi trường: CHATBOT_NLU=auto|tfidf|phobert, CHATBOT_DB, CHATBOT_LOG_DB, CHATBOT_XLSX, CHATBOT_MANIFEST,
+Biến môi trường: CHATBOT_NLU=auto|tfidf|phobert, CHATBOT_DB, CHATBOT_LOG_DB, CHATBOT_DK_DB (đăng ký; mặc định dang_ky.db cạnh nhật ký), CHATBOT_XLSX, CHATBOT_MANIFEST,
 CHATBOT_CORS (mặc định: không mở CORS), CHATBOT_ADMIN_KEY, CHATBOT_RATE_CHAT (mặc định 40/phút/IP), CHATBOT_RATE_CHUNG (240),
 CHATBOT_MAT_KHAU (mật khẩu nhật ký) và CHATBOT_MA_TRUY_CAP (mã mở trang): chay.py tự đặt, bạn không cần ghi vào đâu.
 CHATBOT_TIN_PROXY=1 (chỉ đặt khi chạy sau nginx: lấy IP thật từ X-Forwarded-For).
@@ -33,11 +34,13 @@ import csv
 import hashlib
 import hmac
 import io
+import ipaddress
 import json
 import logging
 import math
 import os
 import re
+import socket
 import threading
 import time
 import uuid
@@ -57,6 +60,8 @@ from backend.gemini import agent as agent_dp
 from backend.an_toan import bao_mat
 from backend.an_toan import mat_ma
 from backend.an_toan import nhat_ky
+from backend.dang_ky import duong_dan
+from backend.dang_ky.kho import KhoDangKy, LoiDangKy
 from backend.hieu_cau.gio_hoc import viet_gio
 from backend.hoi_thoai import HoiThoai, PhanHoi, PhienChat
 from backend.hieu_cau.nhan_dien import tao_nhan_dien
@@ -66,12 +71,14 @@ log = logging.getLogger("chatbot.api")
 
 DB_HOC_VU = os.environ.get("CHATBOT_DB", "sqlite:///chatbot.db")
 DB_NHAT_KY = os.environ.get("CHATBOT_LOG_DB", "sqlite:///nhat_ky.db")
+FILE_DANG_KY = os.environ.get("CHATBOT_DK_DB") or str(Path(DB_NHAT_KY.removeprefix("sqlite:///")).with_name("dang_ky.db"))
 FILE_XLSX = os.environ.get("CHATBOT_XLSX", "data/BCSE_du_lieu.xlsx")
 FILE_TOAN_VEN = os.environ.get("CHATBOT_MANIFEST", "toan_ven.json")
 THU_MUC = Path(__file__).resolve().parents[1] / "frontend"
 MA_TRUY_CAP = os.environ.get("CHATBOT_MA_TRUY_CAP", "").strip()     # chay.py tạo ngẫu nhiên mỗi lần khởi động; rỗng = không yêu cầu
+CHIA_SE = os.environ.get("CHATBOT_CHIA_SE") == "1"                  # chay.py --chia-se: máy khác trong cùng mạng được vào (vẫn cần mã truy cập)
 TEN_COOKIE = "tro_ly_truy_cap"
-_CONG_KHAI = {"/", "/sw.js", "/suc-khoe", "/vao"}                   # vỏ giao diện và chỗ nộp mã: không chứa dữ liệu người dùng
+_CONG_KHAI = {"/", "/quan-tri", "/sw.js", "/suc-khoe", "/vao"}                   # vỏ giao diện và chỗ nộp mã: không chứa dữ liệu người dùng
 GIOI_HAN_CAU = 500            # ký tự; câu dài hơn bị cắt để tránh lạm dụng
 GIOI_HAN_BODY = 8 * 1024      # byte; yêu cầu lớn hơn bị từ chối ngay (một câu chat không bao giờ cần nhiều thế)
 _KHOA = threading.Lock()      # bot tạo/hoàn tác sinh viên ảo trong chatbot.db (SQLite chỉ cho 1 người ghi) nên xử lý lần lượt; mỗi lượt <0,1 s
@@ -84,7 +91,7 @@ _TOI_DA_DA_XU_LY = 500
 CAU_DONG_Y = nhat_ky.CAU_DONG_Y            # ghi vào nhật ký làm dấu vết là người dùng đã đồng ý
 _DANG_HOI: "dict[int, threading.Event]" = {}      # các lượt đang chờ Gemini (theo luot_id), để người dùng bấm thôi chờ
 CAU_LOI_NOI_BO = ("Mình gặp lỗi khi xử lý câu này. Bạn thử diễn đạt lại, hoặc hỏi trực tiếp phòng đào tạo nếu việc đăng ký đang gấp. "
-                  "Mình chỉ tư vấn, bạn đăng ký trên hệ thống chính thức của trường nhé.")
+                  "Bạn vẫn tự đăng ký được ở mục “Đăng ký học phần”.")
 _CSP = ("default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; "
         "font-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; "
         "form-action 'self'; frame-ancestors 'none'")
@@ -111,6 +118,7 @@ class ChatRa(BaseModel):
     thoi_gian_ms: float
     xin_gemini_gan_day: Optional[str] = None  # các câu người dùng vừa hỏi, gửi kèm để Gemini hiểu ngữ cảnh
     xin_gemini_ho_so: Optional[str] = None    # thông tin học tập gửi kèm (khóa, kỳ, hướng, môn đạt/chưa đạt), hiện cho người dùng xem trước
+    the: Optional[dict] = None                # thẻ xác nhận trong chat: {loai: dang_ky | huy, tieu_de, dong, nut, huy}. Bấm nút chỉ mở trang đăng ký, chưa ghi gì
     xin_gemini: Optional[str] = None          # khác None: đúng nguyên văn câu sẽ gửi tới Gemini NẾU người dùng đồng ý
 
 
@@ -172,6 +180,9 @@ async def vong_doi(app: FastAPI):
     app.state.an_toan = not app.state.khac_toan_ven
     if app.state.khac_toan_ven:
         log.error("DỮ LIỆU KHÁC MANIFEST, chuyển sang chế độ an toàn: %s", app.state.khac_toan_ven)
+    app.state.kho = app.state.ht.kho = KhoDangKy(FILE_DANG_KY, app.state.engine_hv)    # sau bước đối chiếu manifest: từ đây số chỗ trong RAM đổi theo đăng ký
+    app.state.khoa_hv, app.state.doc_lop_chon = _KHOA, _doc_lop_chon
+    app.state.kho.dong_bo(app.state.engine_hv)
     yield
 
 
@@ -192,7 +203,17 @@ def _host_cho_phep(host: str) -> bool:
     """Chỉ nhận yêu cầu gửi tới chính máy này. Chặn kiểu tấn công DNS rebinding: trang web lạ trỏ tên miền của nó về 127.0.0.1
     để trình duyệt của bạn gọi vào máy chủ cục bộ; khi đó tiêu đề Host là tên miền lạ nên bị từ chối."""
     them = {h.strip().lower() for h in os.environ.get("CHATBOT_HOST_CHO_PHEP", "").split(",") if h.strip()}
-    return _ten_host(host) in ({"127.0.0.1", "localhost", "::1"} | them)
+    ten = _ten_host(host)
+    if ten in ({"127.0.0.1", "localhost", "::1"} | them):
+        return True
+    if not CHIA_SE:
+        return False
+    try:                                                      # chia sẻ trong mạng: nhận mọi địa chỉ IP (IP có thể đổi khi đổi Wi-Fi) và tên của máy này.
+        ipaddress.ip_address(ten)                             # Kiểu tấn công trên cần một TÊN MIỀN của kẻ xấu nên vẫn bị chặn.
+        return True
+    except ValueError:
+        may = socket.gethostname().lower()
+        return ten in {may, may + ".local"}
 
 
 def _nguon_cho_phep(request: Request) -> bool:
@@ -202,6 +223,11 @@ def _nguon_cho_phep(request: Request) -> bool:
         return True
     cho_phep = {o.rstrip("/") for o in os.environ.get("CHATBOT_CORS", "").split(",") if o}
     return nguon.rstrip("/") in cho_phep or nguon.split("://", 1)[-1] == request.headers.get("host", "")
+
+
+def _chuan_ma(ma: str) -> bytes:
+    """Người dùng gõ tay mã trên máy khác: không phân biệt hoa thường, bỏ gạch nối và khoảng trắng."""
+    return re.sub(r"[\s-]", "", ma).upper().encode()
 
 
 def _cookie_dung() -> str:
@@ -228,7 +254,7 @@ def _ip(request: Request) -> str:
 async def bao_ve(request: Request, call_next):
     """Chỉ nhận Host/Origin của chính máy này, giới hạn tần suất theo IP, giới hạn kích thước yêu cầu, thêm header bảo mật."""
     if not _host_cho_phep(request.headers.get("host", "")):
-        return JSONResponse(status_code=421, content={"loi": "Máy chủ này chỉ nhận truy cập từ chính máy chạy nó."})
+        return JSONResponse(status_code=421, content={"loi": "Máy chủ này chỉ nhận truy cập từ chính máy chạy nó. Muốn cho máy khác trong cùng mạng vào, khởi động bằng: python chay.py --chia-se"})
     if request.method not in ("GET", "HEAD", "OPTIONS") and not _nguon_cho_phep(request):
         return JSONResponse(status_code=403, content={"loi": "Yêu cầu từ trang web khác bị từ chối."})
     ok, cho = (_GH_CHAT if request.url.path.startswith("/chat") or request.url.path == "/vao" else _GH_CHUNG).kiem_tra(_ip(request))
@@ -239,7 +265,7 @@ async def bao_ve(request: Request, call_next):
         return JSONResponse(status_code=429, headers={"Retry-After": str(giay)},
                             content={"loi": "Bạn gửi hơi nhanh, đợi một chút rồi thử lại nhé.", "thu_lai_sau_giay": giay})
     if request.url.path not in _CONG_KHAI and not request.url.path.startswith("/static/") and not _da_vao(request):
-        return JSONResponse(status_code=401, content={"loi": "Cần mã truy cập. Mở trang bằng đường dẫn trong cửa sổ khởi động."})
+        return JSONResponse(status_code=401, content={"loi": "Cần mã truy cập. Xem mã trong cửa sổ đang chạy chatbot (bấm Enter ở đó để hiện lại)."})
     dai = request.headers.get("content-length", "")
     if dai.isdigit() and int(dai) > GIOI_HAN_BODY:
         return JSONResponse(status_code=413, content={"loi": "Yêu cầu quá lớn."})
@@ -262,18 +288,29 @@ async def loi_chung(request: Request, exc: Exception):
     return JSONResponse(status_code=500, content={"loi": "Máy chủ gặp lỗi, bạn thử lại sau ít phút.", "ma_su_co": ma})
 
 
+@app.exception_handler(LoiDangKy)
+async def loi_dang_ky(request: Request, exc: LoiDangKy):
+    return JSONResponse(status_code=exc.ma, content={"detail": exc.loi, "lop": exc.chi_tiet})
+
+
 def can_quan_tri(request: Request):
     qua_proxy = "x-forwarded-for" in request.headers or "forwarded" in request.headers
     if not bao_mat.la_quan_tri(request.client.host if request.client else None, request.headers.get("x-admin-key"), qua_proxy):
         raise HTTPException(403, "Chỉ dành cho quản trị")
 
 
+app.include_router(duong_dan.router)
 app.mount("/static", StaticFiles(directory=str(THU_MUC)), name="static")
 
 
 @app.get("/", include_in_schema=False)
 def trang_chu():
     return FileResponse(THU_MUC / "index.html")
+
+
+@app.get("/quan-tri", include_in_schema=False)
+def trang_quan_tri():
+    return FileResponse(THU_MUC / "quan-tri.html")               # chỉ là vỏ trang; dữ liệu đòi đăng nhập bằng tài khoản quản trị
 
 
 @app.get("/sw.js", include_in_schema=False)
@@ -283,9 +320,9 @@ def service_worker():
 
 
 @app.get("/suc-khoe")
-def suc_khoe():
+def suc_khoe(request: Request):
     ag = app.state.agent
-    return {"ok": True, "mo_hinh": app.state.ten_mo_hinh, "che_do_an_toan": not app.state.an_toan,
+    return {"ok": True, "may_khac": not bao_mat.tu_chinh_may(request.client.host if request.client else None), "mo_hinh": app.state.ten_mo_hinh, "che_do_an_toan": not app.state.an_toan,
             "agent": ag.trang_thai() if ag else "tat", "giu_ngay": app.state.giu_ngay, "ma_hoa": app.state.ma_hoa}
 
 
@@ -297,7 +334,7 @@ def xem_cua(request: Request):
 @app.post("/vao")
 def vao_cua(vao: VaoCua):
     """Đổi mã truy cập lấy cookie. JavaScript không đọc được cookie (HttpOnly), trang khác không kèm được cookie (SameSite=Strict)."""
-    if MA_TRUY_CAP and not hmac.compare_digest(vao.ma.strip().encode(), MA_TRUY_CAP.encode()):
+    if MA_TRUY_CAP and not hmac.compare_digest(_chuan_ma(vao.ma), _chuan_ma(MA_TRUY_CAP)):
         raise HTTPException(403, "Mã không đúng")
     r = JSONResponse({"da_vao": True})
     if MA_TRUY_CAP:
@@ -316,12 +353,13 @@ def _luu_luot(nk, phien_id, phien, cau, ph: PhanHoi, ms, nguoi_thu) -> nhat_ky.L
     return luot
 
 
-def _chay_bot(phien: PhienChat, phien_id: str, viec) -> PhanHoi:
+def _chay_bot(phien: PhienChat, phien_id: str, viec, ten: Optional[str] = None) -> PhanHoi:
     """Chạy một bước của bot với đủ lớp chặn: chế độ an toàn, kiểm chứng độc lập kết luận "hợp lệ", và lỗi bất ngờ."""
     if not app.state.an_toan:
         return PhanHoi(bao_mat.CAU_CHE_DO_AN_TOAN, [], "che_do_an_toan", 0.0, False, True)
+    phien.ten_sv = ten                                          # chỉ trong lượt này, không lưu vào phiên
     try:
-        with Session(app.state.engine_hv) as hv:
+        with app.state.kho.goc_nhin(app.state.engine_hv, ten), Session(app.state.engine_hv) as hv:
             ph = viec(hv)
             van_de = bao_mat.kiem_chung_lop(hv, phien.lop_chon) \
                 if phien.lop_chon and bao_mat.bot_khang_dinh_hop_le(ph.noi_dung) else []
@@ -345,17 +383,30 @@ def _doc_phien(p) -> PhienChat:
         return PhienChat()
 
 
+def _doc_lop_chon(phien_id: Optional[str]) -> list:
+    """Lịch đang có trong một cuộc trò chuyện, để tích sẵn trên trang đăng ký."""
+    with Session(app.state.engine_nk) as nk:
+        p = nk.get(nhat_ky.PhienLuu, phien_id) if phien_id and _RE_ID_PHIEN.fullmatch(phien_id) else None
+        return list(_doc_phien(p).lop_chon) if p else []
+
+
+def _ten_sinh_vien(request: Request) -> Optional[str]:
+    nguoi = duong_dan.ai(request)
+    return nguoi["ten"] if nguoi and nguoi["vai_tro"] == "sinh_vien" else None
+
+
 def _dung_ra(phien_id, luot, phien, ph: PhanHoi, ms) -> ChatRa:
     return ChatRa(phien_id=phien_id, luot_id=luot.id, tra_loi=ph.noi_dung, goi_y=list(ph.goi_y or []), y_dinh=ph.y_dinh,
                   do_tin_cay=ph.do_tin_cay, can_hoi_lai=ph.can_hoi_lai, chuyen_nguoi=ph.chuyen_nguoi,
-                  co_giai_thich=luot.co_giai_thich, thoi_gian_ms=round(ms, 1),
+                  co_giai_thich=luot.co_giai_thich, thoi_gian_ms=round(ms, 1), the=ph.the,
                   xin_gemini=phien.xin_gemini["cau"] if phien.xin_gemini else None,
                   xin_gemini_ho_so=(phien.xin_gemini.get("ho_so") or None) if phien.xin_gemini else None,
                   xin_gemini_gan_day=(" · ".join(x["hoi"] for x in phien.xin_gemini.get("gan_day") or []) or None) if phien.xin_gemini else None)
 
 
 @app.post("/chat", response_model=ChatRa)
-def chat(vao: ChatVao):
+def chat(vao: ChatVao, request: Request):
+    ten_sv = _ten_sinh_vien(request)
     cau = bao_mat.lam_sach_cau(vao.cau, GIOI_HAN_CAU)
     if not cau:
         raise HTTPException(422, "Câu trống")
@@ -377,7 +428,7 @@ def chat(vao: ChatVao):
             else:
                 phien, phien_id = PhienChat(), str(uuid.uuid4())
             t0 = time.perf_counter()
-            ph = _chay_bot(phien, phien_id, lambda hv: app.state.ht.tra_loi(hv, phien, cau))
+            ph = _chay_bot(phien, phien_id, lambda hv: app.state.ht.tra_loi(hv, phien, cau), ten_sv)
             if loai_pii:
                 ph.noi_dung += "\n\n" + bao_mat.LOI_NHAC_THONG_TIN_CA_NHAN
             ms = (time.perf_counter() - t0) * 1000
@@ -395,7 +446,7 @@ def _luot_cuoi(nk, phien_id):
 
 
 @app.post("/chat/gemini", response_model=Optional[ChatRa])
-def chat_gemini(vao: GeminiVao):
+def chat_gemini(vao: GeminiVao, request: Request):
     """Người dùng trả lời lời xin phép gửi câu tới Gemini. Đây là đường DUY NHẤT dẫn tới Gemini.
     Máy tra bằng luật + CSDL, Gemini viết câu trả lời từ kết quả tra, máy đối chiếu lại. Bot chưa chắc ý của câu thì trước đó có thêm một lượt
     nhờ Gemini cho biết câu hỏi về việc gì.
@@ -416,7 +467,7 @@ def chat_gemini(vao: GeminiVao):
         nk.commit()
     if not vao.dong_y:
         return None
-    t0 = time.perf_counter()
+    ten_sv, t0 = _ten_sinh_vien(request), time.perf_counter()
     dung = _DANG_HOI[vao.luot_id] = threading.Event()
     ht = app.state.ht
 
@@ -441,22 +492,22 @@ def chat_gemini(vao: GeminiVao):
             return ph
         with _KHOA, Session(app.state.engine_nk) as nk:
             phien = _doc_phien(con_hieu_luc(nk))
-            ph = _chay_bot(phien, vao.phien_id, tra)
+            ph = _chay_bot(phien, vao.phien_id, tra, ten_sv)
         return ph, (None if ph.y_dinh in ("loi_he_thong", "loi_nhat_quan", "che_do_an_toan") else de)
 
     try:
         ph, _, cach = ht.hoi_va_viet(xin, tinh, dung)            # gọi mạng NGOÀI khóa: Gemini chậm không làm người khác phải chờ
         lich = ph.thong_tin.get("lich_gemini") if cach == "viet" else None
         if lich:                                                # lịch của Gemini chỉ thay lịch đang có khi sinh viên bấm "Dùng lịch này"
-            with Session(app.state.engine_hv) as hv:
+            with _KHOA, app.state.kho.goc_nhin(app.state.engine_hv, ten_sv), Session(app.state.engine_hv) as hv:
                 van_de = bao_mat.kiem_chung_lop(hv, lich)       # kiểm chứng độc lập bằng SQL riêng trước khi hiện "không trùng lịch"
             if van_de:
                 log.error("Lịch của Gemini không qua kiểm chứng độc lập: %s", van_de)
                 app.state.su_co["khong_nhat_quan"] += 1
-                ph = PhanHoi("Lịch Gemini đề xuất không qua được bước kiểm tra nên mình không hiển thị. Bạn thử hỏi lại nhé.", ph.goi_y[1:], "loi_nhat_quan")
+                ph = PhanHoi("Lịch Gemini đề xuất không qua được bước kiểm tra nên mình không hiển thị. Bạn thử hỏi lại nhé.", ph.goi_y[2:], "loi_nhat_quan")
             else:
                 phien.__dict__.update(lich_cu)
-                phien.lich_cho = lich
+                phien.lich_cho, phien.moi_dk = lich, bool(lich)
         if cach == "viet" and phien.gan_day:
             phien.gan_day[-1] = {**phien.gan_day[-1], "dap": ph.noi_dung[:700]}      # câu sau hỏi tiếp thì hiểu theo câu Gemini vừa trả lời
         if cach == "loi" and ht.agent.trang_thai() == "bat":

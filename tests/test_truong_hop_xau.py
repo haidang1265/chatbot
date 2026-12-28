@@ -200,7 +200,6 @@ def test_chat_ca_mon_deu_day_khong_bi_cut_ngang_ma_chi_cach_xu_ly(s, ht, nd):
     assert "đầy" in t
     # phải có hướng đi tiếp, không chỉ báo lỗi
     assert any(w in t for w in ("phòng đào tạo", "đăng ký bổ sung", "kỳ sau", "đợt đăng ký", "theo dõi"))
-    assert "mình chỉ tư vấn" in t or "không đăng ký thay" in t
 
 
 def test_chat_hoi_lop_mo_hien_so_cho_con_va_bao_lop_day(s, ht, nd):
@@ -216,7 +215,7 @@ def test_chat_xep_tkb_mon_het_cho_giai_thich_ly_do_va_huong_di(s, ht, nd):
     p = PhienChat(khoa=2023, hoc_ky=3)
     ph = noi(ht, s, nd, p, "xep_thoi_khoa_bieu", "xếp thời khóa biểu Toán rời rạc và XSTK")
     assert "Chưa xếp được" in ph.noi_dung and "đã đầy" in ph.noi_dung
-    assert "Mình chỉ tư vấn" in ph.noi_dung
+    assert "Lịch này chưa được đăng ký" in ph.noi_dung
 
 
 def test_chat_mon_khong_mo_lop_ky_nay_thong_bao_dung_khong_bao_loi(s, ht, nd):
@@ -281,16 +280,15 @@ def test_hoi_ly_do_khi_chua_co_gi_de_giai_thich(s, ht, nd):
     assert ph.noi_dung.strip() and "Traceback" not in ph.noi_dung
 
 
-def test_bot_luon_nhac_chi_tu_van_khi_huong_dan_dang_ky_that(s, ht, nd):
+def test_lich_nao_cung_nhac_sinh_vien_phai_tu_xac_nhan(s, ht, nd):
     ph = noi(ht, s, nd, PhienChat(khoa=2023, hoc_ky=3), "xep_thoi_khoa_bieu", "xếp thời khóa biểu giúp mình")
-    assert "Mình chỉ tư vấn" in ph.noi_dung
+    assert "Lịch này chưa được đăng ký" in ph.noi_dung
 
 
 def test_chat_hoi_lop_mo_ca_mon_day_co_huong_di(s, ht, nd):
     lam_day_ca_mon(s, "CSE3003")
     ph = noi(ht, s, nd, PhienChat(), "hoi_lop_mo", "Toán rời rạc còn lớp nào")
     assert "Tất cả lớp của Toán rời rạc đều đã đầy" in ph.noi_dung and "phòng đào tạo" in ph.noi_dung
-    assert "Mình chỉ tư vấn" in ph.noi_dung
 
 
 def test_chat_kiem_tra_chi_con_lop_trung_lich_thi_noi_dung_nguyen_nhan(s, ht, nd):

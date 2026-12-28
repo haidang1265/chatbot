@@ -107,13 +107,17 @@ class GioiHanTanSuat:
 
 
 # ============================================================== 4. quyền quản trị
+def tu_chinh_may(host: Optional[str], qua_proxy: bool = False) -> bool:
+    return (not qua_proxy) and host in ("127.0.0.1", "::1", "localhost", "testclient")
+
+
 def la_quan_tri(host: Optional[str], khoa_gui_len: Optional[str], qua_proxy: bool = False) -> bool:
     """Có đặt CHATBOT_ADMIN_KEY thì phải gửi đúng khóa (so sánh hằng thời gian). Không đặt thì chỉ cho máy chạy chính nó,
     và KHÔNG cho khi yêu cầu đi qua proxy (vì khi đó mọi người đều trông như 127.0.0.1)."""
     khoa = os.environ.get("CHATBOT_ADMIN_KEY")
     if khoa:
         return bool(khoa_gui_len) and hmac.compare_digest(khoa_gui_len.encode(), khoa.encode())
-    return (not qua_proxy) and host in ("127.0.0.1", "::1", "localhost", "testclient")
+    return tu_chinh_may(host, qua_proxy)
 
 
 # ============================================================== 5. toàn vẹn dữ liệu học vụ
@@ -227,7 +231,7 @@ def lam_sach_trang_thai(d) -> dict:
     huong = d.get("huong")
     xin = d.get("xin_gemini")
     return {
-        "khoa": _so(d.get("khoa"), 2022, 2025), "hoc_ky": _so(d.get("hoc_ky"), 1, 8), "nam": _so(d.get("nam"), 1, 6),
+        "khoa": _so(d.get("khoa"), 2022, 2025), "khoa_khac": _so(d.get("khoa_khac"), 1990, 2100), "hoc_ky": _so(d.get("hoc_ky"), 1, 8), "nam": _so(d.get("nam"), 1, 6),
         "tc_muon": _so(d.get("tc_muon"), 1, 40),
         "huong": huong if isinstance(huong, str) and re.fullmatch(r"[A-Za-z0-9_]{1,16}", huong) else None,
         "mon_dat": _ds_chuoi(d.get("mon_dat")), "mon_chua_dat": _ds_chuoi(d.get("mon_chua_dat")),
@@ -237,7 +241,7 @@ def lam_sach_trang_thai(d) -> dict:
         "tranh": [list(x) for x in doc_lai(d.get("tranh"))],
         "co_dinh": {k: v for k, v in list(d["co_dinh"].items())[:60] if isinstance(k, str) and len(k) <= 16 and isinstance(v, str) and re.fullmatch(r"\d{1,3}", v)}
                    if isinstance(d.get("co_dinh"), dict) else {},
-        "gan_day": _gan_day(d.get("gan_day")), "lich_cho": _ds_chuoi(d.get("lich_cho"), dai=120),
+        "gan_day": _gan_day(d.get("gan_day")), "lich_cho": _ds_chuoi(d.get("lich_cho"), dai=120), "moi_dk": d.get("moi_dk") is True, "the_cho": _dict_nho(d.get("the_cho")),
         "cho_hoi": _dict_nho(d.get("cho_hoi")), "lan_cuoi": _dict_nho(d.get("lan_cuoi")),
         "so_lan_hieu_sai": _so(d.get("so_lan_hieu_sai"), 0, 50) or 0,
         "xin_gemini": {"cau": xin["cau"][:500], "cuu": xin.get("cuu") is True, "chac": xin.get("chac") is True,
@@ -283,9 +287,9 @@ def kiem_chung_lop(s: Session, ds_ma_lop: List[str]) -> List[str]:
 
 _BOT_NOI_HOP_LE = ("Lựa chọn của bạn hợp lệ", "Thời khóa biểu gợi ý (không trùng lịch")
 CAU_KHONG_NHAT_QUAN = ("Mình vừa kiểm tra lại và thấy kết quả chưa nhất quán nên không hiển thị để tránh làm bạn đăng ký sai. "
-                       "Bạn hãy đối chiếu trực tiếp trên hệ thống đăng ký chính thức của trường hoặc hỏi phòng đào tạo.")
+                       "Bạn mở “Đăng ký học phần” để xem giờ và số chỗ từng lớp, hoặc hỏi phòng đào tạo.")
 CAU_CHE_DO_AN_TOAN = ("Hệ thống đang kiểm tra lại dữ liệu lớp học nên mình tạm dừng tư vấn để tránh đưa thông tin sai. "
-                      "Bạn vui lòng xem lớp mở trên hệ thống đăng ký chính thức của trường hoặc hỏi phòng đào tạo.")
+                      "Bạn vui lòng chờ đến khi kiểm tra xong, hoặc hỏi phòng đào tạo nếu đang gấp.")
 
 
 def bot_khang_dinh_hop_le(noi_dung: str) -> bool:

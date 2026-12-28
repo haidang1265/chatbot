@@ -1,5 +1,6 @@
 # Dữ liệu riêng tư và khóa: KHÔNG BAO GIỜ đưa lên
 nhat_ky.db*
+dang_ky.db*
 *.log
 .env
 .env.*

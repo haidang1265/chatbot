@@ -1,9 +1,9 @@
 /* Service worker: giữ bản sao của trang và app.js để mở lại được giao diện khi máy chủ chưa chạy hoặc mất kết nối.
    Chỉ chạm vào "/" và "/static/*". Mọi lời gọi API (/chat, /phien, ...) luôn đi thẳng ra máy chủ, không bao giờ được lưu đệm,
    nên không thể trả lời "cũ" thay cho máy chủ. Đổi PHIEN_BAN mỗi khi sửa giao diện để xóa bản đệm cũ. */
-const PHIEN_BAN = "v11";
+const PHIEN_BAN = "v17";
 const KHO = "tro-ly-dang-ky-" + PHIEN_BAN;
-const VO_GIAO_DIEN = ["/", "/static/app.js", "/static/logo.png", "/static/fonts/tieu-de-400.woff2",
+const VO_GIAO_DIEN = ["/", "/static/app.js", "/static/thanh-ben.js", "/static/dang-ky.js", "/static/phong-chu.css", "/static/logo.png", "/static/fonts/tieu-de-400.woff2",
   ...["vietnamese", "latin"].flatMap((t) => [400, 500, 600, 700].map((w) => `/static/fonts/${t}-${w}.woff2`))];
 
 self.addEventListener("install", (e) => {

@@ -136,12 +136,12 @@ def test_dau_ra_lich_sai_kieu_khong_lam_hong(de):
 
 
 # =============================================================== C. qua API
-def chay(c, api, g, cau=XEP, phien_id=None):
+def chay(c, api, g, cau=XEP, phien_id=None, dau=None):
     api.app.state.agent = api.app.state.ht.agent = ag.Agent(g, ag.doc_kien_thuc("data/kien_thuc.json"))
     if phien_id is None:
         phien_id = c.post("/chat", json={"cau": "mình khóa 2023 kỳ 3 hướng AI"}).json()["phien_id"]
-    r = c.post("/chat", json={"cau": cau, "phien_id": phien_id}).json()
-    return r, c.post("/chat/gemini", json={"phien_id": phien_id, "luot_id": r["luot_id"], "dong_y": True}).json()
+    r = c.post("/chat", json={"cau": cau, "phien_id": phien_id}, headers=dau).json()
+    return r, c.post("/chat/gemini", json={"phien_id": phien_id, "luot_id": r["luot_id"], "dong_y": True}, headers=dau).json()
 
 
 def nho(c, pid):
@@ -155,7 +155,7 @@ def test_lich_dung_ngay_thi_ve_mot_luoi_va_chi_thay_khi_bam_nut(tmp_path, monkey
         r, k = chay(c, api, g)
         cua_bot = nho(c, r["phien_id"])["lop_chon"]
         assert len(g.viet) == 1 and k["tra_loi"].count(lg.MO_DAU) == 1 and "Kết quả hệ thống đã tính" not in k["tra_loi"]
-        assert k["goi_y"][0] == lg.CAU_DUNG_LICH and cua_bot and cua_bot != ["VJU2002 2 (BCSE2026)", "CSE3045"]
+        assert k["goi_y"][:2] == ["Đăng ký lịch này", lg.CAU_DUNG_LICH] and cua_bot and cua_bot != ["VJU2002 2 (BCSE2026)", "CSE3045"]
         d = c.post("/chat", json={"cau": lg.CAU_DUNG_LICH, "phien_id": r["phien_id"]}).json()
         assert d["y_dinh"] == "dung_lich" and "2 môn" in d["tra_loi"] and d["xin_gemini"] is None
         assert nho(c, r["phien_id"])["lop_chon"] == ["VJU2002 2 (BCSE2026)", "CSE3045"]
@@ -163,6 +163,14 @@ def test_lich_dung_ngay_thi_ve_mot_luoi_va_chi_thay_khi_bam_nut(tmp_path, monkey
         assert nho(c, r["phien_id"])["lop_chon"] == ["CSE3045"], s["tra_loi"]
         lai = c.post("/chat", json={"cau": lg.CAU_DUNG_LICH, "phien_id": r["phien_id"]}).json()
         assert "Chưa có lịch nào của Gemini" in lai["tra_loi"]
+
+
+def test_dong_y_voi_lich_cua_gemini_thi_mo_cua_so_dang_ky_dung_lich_do(tmp_path, monkeypatch):
+    api = khoi(tmp_path, monkeypatch)
+    with TestClient(api.app) as c:
+        r, _ = chay(c, api, HaiBuoc(tra("xep_thoi_khoa_bieu"), ra([("VJU2002", "2"), ("CSE3045", "1")])))
+        d = c.post("/chat", json={"cau": "đồng ý", "phien_id": r["phien_id"]}).json()
+        assert d["y_dinh"] == "hoi_dang_ky" and "So với lịch trước" in d["tra_loi"] and nho(c, r["phien_id"])["lop_chon"] == ["VJU2002 2 (BCSE2026)", "CSE3045"]
 
 
 def test_trung_lich_thi_hoi_lai_mot_lan_roi_may_tu_chinh(tmp_path, monkeypatch, de):

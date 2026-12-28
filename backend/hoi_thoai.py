@@ -10,7 +10,7 @@ Nguyên tắc thiết kế:
   * Thiếu thông tin hoặc mơ hồ thì HỎI LẠI một câu ngắn rồi làm tiếp việc đang dở (không bắt người dùng nói lại từ đầu).
   * Mô hình không chắc thì đưa 2–3 lựa chọn (conversational repair); hiểu sai nhiều lần thì gợi ý hỏi phòng đào tạo.
   * Mọi kết luận tư vấn/kiểm tra đều có thể giải thích ("vì sao?") kèm nguồn quy tắc (XAI).
-  * Chỉ tư vấn, không đăng ký thay sinh viên; chỉ trùng lịch và lớp đầy là ràng buộc cứng, còn lại là khuyến nghị.
+  * Không tự đăng ký thay: sinh viên tự bấm "Xác nhận đăng ký"; chỉ trùng lịch và lớp đầy là ràng buộc cứng, còn lại là khuyến nghị.
 """
 import logging
 import copy
@@ -18,6 +18,7 @@ import datetime
 import difflib
 import itertools
 import re
+import unicodedata
 import uuid
 from contextlib import contextmanager
 from dataclasses import asdict, dataclass, field, replace
@@ -57,6 +58,11 @@ Y_DINH_CO_THE_VIET = ("goi_y_lo_trinh", "xep_thoi_khoa_bieu", "kiem_tra_lich", "
 TIN_DE_VIET_NGAY = 0.85          # bot tin ý định từ mức này thì Gemini viết luôn, bỏ lượt hỏi "câu này về việc gì" (nhanh hơn khoảng một nửa)
 CAU_BOT_HOI_LAI = ("hoi_hoc_ky", "hoi_mon_mo_ho", "hoi_thieu_mon", "hoi_nhom", "hoi_nhom_cua_mon", "hoi_ro_con_so", CAN_HOI_LAI)   # bot đang cần thêm thông tin
 CHIP_THANH_Y_DINH = {chuan_hoa(v): k for k, v in NHAN_HANH_DONG.items()}
+NUT_DANG_KY = "Đăng ký lịch này"           # bấm là nhắn câu này: bot nói rõ khác gì lịch trước rồi mới mở trang đăng ký; xem backend/dang_ky
+CAU_CHUA_DANG_KY = "Lịch này chưa được đăng ký. Muốn đăng ký, bạn bấm “Đăng ký lịch này” rồi tự xác nhận."
+CACH_DANG_KY = ("Bạn đăng ký ngay trong hệ thống này. Mình không đăng ký thay bạn được, vì đăng ký phải do chính bạn bấm xác nhận:\n"
+                "- Nhờ mình xếp lịch rồi bấm “Đăng ký lịch này”, hoặc mở “Đăng ký học phần” ở thanh bên và tự tích môn.\n"
+                "- Xem lại các môn đang chọn, bấm “Xác nhận đăng ký” và nhận mã phiếu.")
 MENU = [NHAN_HANH_DONG[k] for k in ("goi_y_lo_trinh", "xep_thoi_khoa_bieu", "hoi_lop_mo")]
 NHAN_LOAI = {"hoc_lai": "Học lại", "hoc_bu": "Học bù", "theo_lo_trinh": "Theo lộ trình", "tu_chon": "Tự chọn",
              "dieu_kien": "Điều kiện TN"}
@@ -66,10 +72,9 @@ THONG_BAO_KHONG_LOP = "Kỳ này mình chưa thấy lớp mở cho học phần 
 KHUYEN_PHONG_DAO_TAO = "Nếu mình vẫn chưa hiểu đúng, bạn có thể hỏi trực tiếp phòng đào tạo để được hỗ trợ nhanh hơn."
 # Khi một môn không còn lớp nào đăng ký được: nói rõ các hướng đi (không hứa điều trường chưa xác nhận)
 HUONG_DI_HET_CHO = ("Khi mọi lớp của một môn đã đầy, bạn có thể:\n"
-                    "- Theo dõi hệ thống đăng ký của trường, vì lớp có thể mở lại chỗ khi có bạn hủy hoặc nếu trường có đợt đăng ký bổ sung.\n"
+                    "- Xem lại trang “Đăng ký học phần”, vì lớp có thể có chỗ lại khi có bạn hủy hoặc khi có đợt đăng ký bổ sung.\n"
                     "- Hỏi phòng đào tạo về khả năng mở thêm nhóm hoặc xếp bạn vào nhóm khác.\n"
-                    "- Nếu môn không ảnh hưởng tiến độ, dời sang kỳ sau.\n"
-                    "Mình chỉ tư vấn, không đăng ký thay bạn được.")
+                    "- Nếu môn không ảnh hưởng tiến độ, dời sang kỳ sau.")
 
 _RE_CHUA_DAT = r"chua dat|chua qua|khong dat|khong qua|chua hoan thanh|chua hoc xong|hoc lai|thi lai|rot|truot|no|fail"
 _RE_KHONG_ROT = r"(?:khong|ko|chua|k|chang)(?: he| bi| co)* (?:rot|truot|no|fail)(?: mon)?"          # "không rớt" nghĩa là đã qua, không phải rớt
@@ -90,6 +95,11 @@ _RE_MUON_TC = re.compile(r"(?<![a-z0-9])(?:chi|muon|toi da|khong qua|khoang|tam|
 _RE_CAU_HOI = re.compile(r"(?:khong|ko|k|chua)$|(?<![a-z0-9])(?:nao|gi|sao|may|bao nhieu)(?![a-z0-9])")
 _RE_XEP = re.compile(r"(?<![a-z0-9])(?:xep|tkb|thoi khoa bieu|lich)(?![a-z0-9])")
 _RE_DUNG_LICH = re.compile(r"(?:minh |toi )?(?:dung|lay|chon|chot) lich (?:nay|gemini|cua gemini|do)(?: nhe| di| luon)?")
+_DUNG_VAY = r"(?:(?:ok|oke|okay|okie|uk|uh|u|vang|da|dong y|duoc|roi|on|nhat tri)[ ,]*)"
+_RE_DONG_Y = re.compile(_DUNG_VAY + r"{1,4}(?:minh |em |toi )?(?:(?:voi |lay |chon |dung |chot )?(?:cac |nhung )?(?:lich|mon|lop)(?: (?:nay|tren|do|vua xep))?)?(?: ?(?:nhe|nha|a|ban|luon|di))*|"      # chỉ có nghĩa ngay sau khi bot đưa lịch
+                        r"(?:minh |em |toi )?(?:dong y|chot|xac nhan|chap nhan|lay|chon)(?: (?:voi|luon|het))?(?: (?:cac|nhung))?(?: (?:lich|mon|lop|don)(?: hoc)?)?(?: (?:nay|tren|do|vua xep))?(?: (?:nhe|nha|a|ban|luon|di))*")
+_RE_XIN_DANG_KY = re.compile(r"(?:(?:ok|oke|okay|uk|uh|vang|dong y)[ ,]*){0,3}(?:(?:minh|toi|em|cho minh|cho em|cho toi|giup minh|giup em|xin) )?(?:muon |can )?(?:xac nhan |chot |tien hanh |bat dau )?dang ky"          # chỉ mở cửa sổ đăng ký, không tự đăng ký
+                             r"(?: (?:het|tat ca|luon|ngay|theo))?(?: (?:cac|nhung))?(?: (?:lich|mon|lop|hoc phan|thoi khoa bieu|tkb)(?: hoc)?)?(?: (?:nay|tren|o tren|vua xep|do))?(?: (?:giup|cho|ho))?(?: (?:minh|em|toi))?(?: (?:di|nhe|nha|voi|a|luon))*")
 _RE_CAN_LICH = re.compile(r"(?<![a-z0-9])(?:xep|sap|len|tao|lap|lam|doi|sua|chinh|cho|goi y|giup|muon|can|phan bo|the|ve)(?: [a-z0-9]+){0,6} "      # Gemini trả lời kèm lịch
                           r"(?:lich(?! (?:thi|su|nghi|trinh|su dung))|tkb|thoi khoa bieu)(?![a-z0-9])|^(?:lich|tkb|thoi khoa bieu) (?!thi|nghi|su)")
 _RE_SUA_LICH_DANG_CO = re.compile(r"(?<![a-z0-9])(?:bo|them|thay|doi|giam|tang|bot|khong co|khong hoc|nhe hon|nang hon|xep lai)(?![a-z0-9])")
@@ -98,7 +108,27 @@ _RE_HOI_LOP_THEO_GIO = re.compile(r"(?<![a-z0-9])(?:mon|lop|hoc phan|hoc)(?: [a-
 _RE_PHONG = re.compile(r"(?<![a-z0-9])(?<!mo )phong(?! (?:dao tao|ky|tuc|thi nghiem))(?![a-z0-9])|hoc o dau|hoc online")
 _RE_NHO_DANG_KY = re.compile(r"(?<![a-z0-9])dang ky(?: [a-z0-9]+){0,12}? ?(?<![a-z0-9])(?:giup|gium|ho(?! chi minh)|thay(?! the))(?![a-z0-9])|"
                              r"(?<![a-z0-9])(?:giup|gium|ho|thay)(?: (?:minh|em|toi|t))? dang ky(?![a-z0-9])|"
+                             r"(?<![a-z0-9])dang ky(?: [a-z0-9]+){0,3}? cho (?:minh|em|toi|t)(?! biet)(?![a-z0-9])|(?<![a-z0-9])cho (?:minh|em|toi|t) dang ky(?![a-z0-9])|"
                              r"(?<![a-z0-9])dang ky(?: [a-z0-9]+){1,12} (?:luon|ngay)(?: (?:di|nhe|nha))?$")
+_NOI_NAY = r"(?:(?:o|tren|tai|trong|qua|bang|vao) (?:luon )?(?:day|(?<=tren )nay|(?:cong|he thong|trang|web|website|app|ung dung|cua so)(?: dang ky)?(?: (?:nay|day))?)|(?:cong|he thong|trang|web|website|app) nay)(?![a-z0-9])"
+_RE_DANG_KY_TAI_DAY = re.compile(rf"^(?:(?:ok|oke|okay|vang|uh?|roi|thoi|the)[ ,]*){{0,3}}dang ky(?: (?:di|luon|ngay|nhe|nha|a|thoi)){{1,4}}$|(?<![a-z0-9])dang ky(?: [a-z0-9]+){{0,5}}? {_NOI_NAY}|"               # "đăng ký ở cổng này đi", "mở cửa sổ đăng ký"
+                                 r"(?<![a-z0-9])(?:mo|vao)(?: (?:cho|giup))?(?: (?:minh|em|toi))? (?:cong|trang|cua so|phan|muc) dang ky(?![a-z0-9])")
+_RE_XEM_HUY_DANG_KY = re.compile(r"(?<![a-z0-9])(?:huy|rut)(?: (?:giup|ho|cho))?(?: (?:minh|em|toi))?(?: (?:het|cac|nhung|mon|lop|hoc phan|phieu|da))* dang ky(?![a-z0-9])|(?<![a-z0-9])dang ky (?:xong|roi).{0,30}(?<![a-z0-9])(?:huy|xem|rut|o dau|doi)(?![a-z0-9])|"
+                                 r"(?<![a-z0-9])(?:ket qua|phieu) dang ky(?![a-z0-9])|(?<![a-z0-9])da dang ky (?:duoc |xong |thanh cong )?(?:chua|(?:nhung |cac |duoc )*(?:mon|lop) (?:nao|gi))(?![a-z0-9])")
+XEM_HUY_DANG_KY = ("- “Kết quả đăng ký” ở thanh bên: xem các môn đã đăng ký, in phiếu hoặc tải file Word.\n"
+                   "- Muốn hủy, bạn nhắn ví dụ “hủy Giải tích 1” hoặc “hủy hết các môn đã đăng ký”, hoặc bỏ tích môn đó ở “Đăng ký học phần” rồi bấm xác nhận.")
+Y_DINH_DANG_KY = ("xin_dang_ky", "hoi_dang_ky", "xin_huy", "mo_huy", "giu_lai", "xem_dang_ky")      # việc đăng ký thật: máy tự trả lời, không mời hỏi Gemini
+KHONG_GUI_GEMINI = "(Trợ lý hiện các môn sinh viên đã đăng ký; danh sách này không gửi ra ngoài.)"
+_RE_HUY_DK = re.compile(r"(?<![a-z0-9])huy(?![a-z0-9])|(?<![a-z0-9])rut(?: (?:bot|het|giup|minh|cac))* (?:mon|hoc phan|lop|dang ky)(?![a-z0-9])|(?<![a-z0-9])(?:bo|xoa|go)(?! qua)(?: [a-z0-9]+){0,7}? dang ky(?![a-z0-9])|"
+                        r"(?<![a-z0-9])khong (?:muon |can )?dang ky(?: [a-z0-9]+){0,4} nua(?![a-z0-9])")
+_RE_CO_DOI_TUONG_HUY = re.compile(r"(?<![a-z0-9])(?:mon|hoc phan|lop|dang ky|het|tat ca|toan bo|phieu)(?![a-z0-9])")
+_RE_HUY_VIEC_KHAC = re.compile(r"tro chuyen|(?<![a-z0-9])(?:phien|tin nhan|lich|tkb|thoi khoa bieu)(?![a-z0-9])|(?:ten|la) (?:minh )?huy(?![a-z0-9])|bi huy")
+_RE_HUY_TRU = re.compile(r"(?<![a-z0-9])(?:ngoai tru|tru|chi giu|giu lai|giu|de lai|chi de|ngoai)(?![a-z0-9])")
+_RE_LAM_THE = re.compile(r"(?:(?:ok|oke|u|uh|uk|vang|dong y|co|dung|roi)[ ,]*)*(?:minh |em |toi )?(?:muon )?(?:huy|sang trang(?: dang ky)?|mo trang(?: dang ky)?|dang ky)?(?: (?:di|luon|het|nhe|nha|a|giup minh|\d{1,2} mon))*")
+_RE_BO_THE = re.compile(r"(?:(?:thoi|khong|ko|khoan)(?: (?:khong|ko|dung|can|muon|huy|dang ky|nua|dau|da|giu lai|de sau|lai))*|dung (?:huy|dang ky)(?: (?:nua|het|cac mon))*|"
+                        r"(?:thoi )?(?:cu |de )?(?:minh )?(?:giu|giu lai|giu nguyen|de sau|de do|de nguyen)(?: (?:lai|het|cac mon|do|da))*)(?: (?:nhe|nha|a|di|ban))*")
+_RE_CACH_DANG_KY = re.compile(r"(?<![a-z0-9])dang ky(?: (?:hoc phan|mon hoc|mon|lich|hoc|lop))?(?: (?:nay|do))? (?:o dau|(?:nhu )?the nao|kieu gi|bang cach nao|ra sao|lam sao)(?![a-z0-9])|"
+                              r"(?<![a-z0-9])(?:cach|lam sao|lam the nao|lam sao de|lam the nao de|huong dan|huong dan minh) dang ky(?: (?:hoc phan|mon hoc|mon|lich|hoc))?(?: (?:o|tren|tai) .{2,20})?(?: (?:vay|a|nhi|the|nhe))?$")
 _CHUA_CO_DU_LIEU = (                       # điều sinh viên hay hỏi mà dữ liệu không có: nói thẳng, không đưa thông tin khác thế vào
     ("học phí", re.compile(r"(?<![a-z0-9])(?:hoc phi|(?<!dau )(?<!uu )(?<!dau tien )tien hoc|dong tien|bao nhieu tien|gia (?:mot|1) tin)(?![a-z0-9])")),
     ("lịch thi", re.compile(r"(?<![a-z0-9])(?:lich thi|ngay thi|thi (?:vao )?(?:ngay|luc|khi|hom) nao|(?:khi nao|bao gio) thi)(?![a-z0-9])")),
@@ -134,6 +164,7 @@ _KHONG = re.compile(r"(?<![a-z0-9])(khong|thoi|dung|khoi|ko|k|no)(?![a-z0-9])")
 @dataclass
 class PhienChat:
     khoa: Optional[int] = None
+    khoa_khac: Optional[int] = None                           # khóa sinh viên nói nhưng chưa có khung (vd 2026): không áp khung, chỉ để nhắc ở mỗi gợi ý
     hoc_ky: Optional[int] = None
     huong: Optional[str] = None
     nam: Optional[int] = None
@@ -152,8 +183,12 @@ class PhienChat:
     da_nhac_gia_dinh: bool = False
     y_dinh_cuoi: Optional[str] = None                         # ý định + câu gần nhất đã xử lý (để sửa lỗi làm lại)
     cau_cuoi: Optional[str] = None
+    moi_dk: bool = False                                      # câu trả lời vừa rồi có mời đăng ký lịch không, để "đồng ý", "ok" được hiểu đúng
     lich_cho: List[str] = field(default_factory=list)         # lịch Gemini vừa đề xuất (mã lớp), chỉ thành lịch của sinh viên khi họ bấm "Dùng lịch này"
+    the_cho: Optional[dict] = None                            # thẻ vừa hiện trong chat {"loai": "dang_ky" | "huy", "huy": [mã lớp]}, để "đồng ý", "giữ lại" được hiểu đúng; chỉ sống một lượt
     xin_gemini: Optional[dict] = None                         # câu đang chờ người dùng đồng ý gửi tới Gemini: {"cau", "cuu", "y_dinh", "ho_so"}; chỉ sống một lượt
+
+    ten_sv = None                                             # tài khoản đang đăng nhập, lớp gọi đặt cho từng lượt. Không phải trường dữ liệu nên không bao giờ được lưu
 
     def to_dict(self) -> dict:
         return asdict(self)
@@ -172,6 +207,7 @@ class PhanHoi:
     can_hoi_lai: bool = False
     chuyen_nguoi: bool = False                                # gợi ý hỏi phòng đào tạo (bàn giao thủ công)
     thong_tin: dict = field(default_factory=dict)
+    the: Optional[dict] = None                                # thẻ xác nhận hiện trong chat, xem ChatRa.the
 
     def to_dict(self) -> dict:
         return asdict(self)
@@ -332,6 +368,7 @@ class HoiThoai:
     def __init__(self, nhan_dien: NhanDien, tu_dien: TuDien, agent: Optional[Agent] = None):
         self.nd, self.td = nhan_dien, tu_dien
         self.ma_khac = doc_ma_khac()                    # mã cũ / mã in khác -> mã trong khung hiện nay
+        self.kho = None                                 # kho đăng ký, máy chủ gắn vào; None = không biết sinh viên đã đăng ký gì
         self.agent = agent                              # bậc dự phòng; None = bot chạy đúng như trước khi có agent
 
     # ------------------------------------------------------------ điểm vào
@@ -341,7 +378,10 @@ class HoiThoai:
         phien.xin_gemini = None                             # lời xin phép cũ hết hiệu lực khi có câu mới
         ro = self._thay_mon_dang_noi(s, phien, _doi_ngay((cau or "").strip()))       # "môn đầu tiên", "sáng mai" -> tên môn, thứ
         ph = self._tra_loi(s, phien, cau)
-        if phien.xin_gemini is None and ph.y_dinh not in ("rong", "dung_lich"):             # câu nào cũng hỏi thêm Gemini được; cuu=True khi bot chưa trả lời được gì
+        nhac = vtl.nhac_khoa(phien.khoa_khac)
+        if nhac and ph.y_dinh in ("goi_y_lo_trinh", "xep_thoi_khoa_bieu", "hoi_tu_chon") and "Hiện mình chỉ hỗ trợ sinh viên" not in ph.noi_dung:
+            ph.noi_dung += "\n" + nhac
+        if phien.xin_gemini is None and ph.y_dinh not in ("rong", "dung_lich", *Y_DINH_DANG_KY):             # câu nào cũng hỏi thêm Gemini được; cuu=True khi bot chưa trả lời được gì
             self._xin_phep(phien, cau, cuu=ph.can_hoi_lai or ph.y_dinh in CAU_BOT_HOI_LAI, y_dinh=ph.y_dinh)
         if phien.xin_gemini:
             tin = TIN_DE_VIET_NGAY if ph.y_dinh in Y_DINH_CO_THE_VIET or ph.y_dinh.startswith("khai_bao") else 1.0
@@ -350,7 +390,9 @@ class HoiThoai:
             phien.xin_gemini["cau"] = self.agent.cau_se_gui(cau) or phien.xin_gemini["cau"]      # gửi và hiện đúng nguyên văn người dùng gõ
             phien.xin_gemini["ro"] = ro                                 # chỉ máy dùng để tra, không gửi đi
             phien.xin_gemini["gan_day"] = [dict(x) for x in phien.gan_day]
-        phien.gan_day = (phien.gan_day + [{"hoi": (cau or "").strip()[:300], "dap": ph.noi_dung[:700]}])[-3:]
+        phien.gan_day = (phien.gan_day + [{"hoi": (cau or "").strip()[:300], "dap": KHONG_GUI_GEMINI if ph.y_dinh in ("xin_huy", "xem_dang_ky") else ph.noi_dung[:700]}])[-3:]
+        phien.moi_dk = NUT_DANG_KY in ph.goi_y
+        phien.the_cho = {"loai": ph.the["loai"], "huy": ph.the.get("huy") or []} if ph.the and ph.y_dinh in ("xin_huy", "hoi_dang_ky") else None
         return ph
 
     def _tra_loi(self, s: Session, phien: PhienChat, cau: str) -> PhanHoi:
@@ -369,8 +411,18 @@ class HoiThoai:
             phien.cho_hoi = None
             return self._xong(phien, self._chay(s, phien, y_chip, ThongTin(), cau), y_chip, 1.0)
 
-        if _RE_DUNG_LICH.fullmatch(chuan_hoa(cau)):
-            return self._dung_lich(s, phien)
+        c0 = chuan_hoa(cau)
+        ph = self._tra_loi_the(s, phien, c0) or self._huy_dang_ky(phien, tt, cau)
+        if ph is not None:
+            return ph
+        if phien.moi_dk and _RE_DONG_Y.fullmatch(c0):            # vừa thấy lịch và đồng ý: sang trang đăng ký
+            return self._xin_dang_ky(s, phien)
+        if _RE_DUNG_LICH.fullmatch(c0):
+            chot = re.search(r"(?<![a-z])(?:chot|lay|chon) lich (?:nay|do)", c0) and phien.lop_chon and not phien.lich_cho
+            return self._xin_dang_ky(s, phien) if chot else self._dung_lich(s, phien)
+        # chưa có lịch thì "mình muốn đăng ký môn học" là câu nhờ tư vấn, không phải xác nhận
+        if _RE_XIN_DANG_KY.fullmatch(c0) and (phien.lop_chon or phien.lich_cho or re.search(r"xac nhan|(?<![a-z])(?:lich|nay|tren)(?![a-z])", c0)):
+            return self._xin_dang_ky(s, phien)
         ph = self._nho_dang_ky(s, phien, tt, cau) or self._sua_lich(s, phien, tt, cau) or self._neu_noi_ve_gio(s, phien, tt, cau)
         if ph is not None:
             return ph
@@ -607,22 +659,53 @@ class HoiThoai:
         return ph
 
     def _nho_dang_ky(self, s, phien, tt, cau) -> Optional[PhanHoi]:
-        """Nhờ đăng ký hộ: nói thẳng là không làm được, và đưa đúng thông tin lớp để người dùng tự đăng ký."""
+        """Câu nhờ đăng ký. Bot không bao giờ tự đăng ký: hoặc xếp lịch trước rồi mời, hoặc mở cửa sổ và tích sẵn, sinh viên tự bấm xác nhận."""
         c = chuan_hoa(cau)
-        if not _RE_NHO_DANG_KY.search(c) or _RE_XIN_TU_VAN.search(re.sub(r"tu tuong|lua chon", "", c)):
+        if _RE_XEM_HUY_DANG_KY.search(c):
+            return self._xem_dang_ky(phien)
+        if _RE_CACH_DANG_KY.search(c) and not tt.mon and not re.search(r"(?<![a-z0-9])nen(?![a-z0-9])", c):
+            return PhanHoi(CACH_DANG_KY, list(MENU), "cach_dang_ky", 1.0, thong_tin=tt.dict())
+        tai_day, nho = _RE_DANG_KY_TAI_DAY.search(c), _RE_NHO_DANG_KY.search(c)
+        if not (tai_day or nho) or (_RE_XIN_TU_VAN.search(re.sub(r"tu tuong|lua chon", "", c)) and not (tai_day and (phien.lop_chon or phien.lich_cho))):
             return None
-        noi = ["Mình chỉ tư vấn chứ không đăng ký thay bạn được. Bạn đăng ký trên hệ thống đăng ký chính thức của trường nhé."]
-        nut = []
-        for m in [x for x in tt.mon if x.ma_hoc_phan][:3]:
+        if _RE_CAU_HOI.search(c) and not tt.mon:                          # "bạn đăng ký thay mình được không", "đăng ký ở đây được không"
+            return PhanHoi(CACH_DANG_KY, list(MENU), "cach_dang_ky", 1.0, thong_tin=tt.dict())
+        if tt.mon:
+            return self._dang_ky_mon(s, phien, tt)
+        if (phien.lop_chon or phien.lich_cho) and re.search(r"(?<![a-z0-9])(?:mon|lop|lich|hoc phan|tkb|thoi khoa bieu)(?: hoc)? (?:nay|tren|o tren|do|vua xep|vua roi)(?![a-z0-9])", c):
+            return self._xin_dang_ky(s, phien)                            # "đăng ký giúp mình các môn trên": đúng lịch vừa hiện, dù câu có nhắc thêm số tín
+        co_tc = bool(_RE_TC.search(c)) and not _RE_TC_KHONG_PHAI_MUON.search(c)
+        if not (co_tc or tt.hoc_ky or tt.khoa or tt.nam or tt.huong):     # không nêu yêu cầu mới: đăng ký đúng lịch đang có
+            if phien.lop_chon or phien.lich_cho or tai_day:
+                return self._xin_dang_ky(s, phien, mo_trong=True)
+        # "đăng ký giúp tôi khoảng 24 tc cho kỳ 1": xếp lịch đúng yêu cầu trước, rồi sinh viên tự xác nhận
+        ph = self._xong(phien, self._chay(s, phien, "xep_thoi_khoa_bieu", tt, cau), "xep_thoi_khoa_bieu", 1.0, tt)
+        ph.noi_dung = "Mình không đăng ký thay bạn được, nhưng mình xếp lịch trước để bạn tự xác nhận.\n" + ph.noi_dung
+        return ph
+
+    def _dang_ky_mon(self, s, phien, tt) -> PhanHoi:
+        """"đăng ký giúp mình Toán rời rạc nhóm 1": nêu đúng thông tin lớp; đủ nhóm, còn chỗ, không trùng và chưa có lịch nào thì tích sẵn trên trang đăng ký."""
+        noi, nut, lop_chon = [], [], []
+        mon = [x for x in tt.mon if x.ma_hoc_phan]
+        for m in mon[:6]:
             ten, lop = _ten(s, m.ma_hoc_phan), lop_cua_mon(s, m.ma_hoc_phan)["lop"]
             dung = [l for l in lop if m.nhom and l.nhom == m.nhom][:1]
             if dung:
                 noi.append(f"Thông tin lớp bạn cần, {ten}:\n{_dong_lop(dung[0], phong=True)}")
+                lop_chon += [l for l in dung if l.si_so_toi_da > l.da_dang_ky]
             elif lop and m.nhom:
                 noi.append(f"Lưu ý: {ten} không có nhóm {m.nhom} trong kỳ này.")
+            elif con := [l.nhom for l in lop if l.nhom and l.si_so_toi_da > l.da_dang_ky]:
+                noi.append(f"{ten} còn chỗ ở nhóm {', '.join(dict.fromkeys(con))}. Bạn nhắn thêm số nhóm, ví dụ “đăng ký giúp mình {ten} nhóm {con[0]}”, mình sẽ tích sẵn lớp đó.")
             nut.append(f"{ten} còn lớp nào không?")
-        noi += self._cap_nhat_slot(phien, tt)                             # "giúp mình đăng ký môn kỳ 3": vẫn nhớ kỳ 3
-        return PhanHoi("\n".join(noi), nut or list(MENU), "ngoai_pham_vi", 1.0, thong_tin=tt.dict())
+        noi += self._cap_nhat_slot(phien, tt)
+        ma = [l.ma_lop for l in lop_chon]
+        if ma and len(ma) == len(tt.mon) and not phien.lop_chon and not phien.lich_cho and (len(ma) == 1 or hop_le(kiem_tra_lua_chon(s, ma))):
+            phien.lop_chon, phien.co_dinh = ma, {l.ma_hoc_phan: l.nhom for l in lop_chon if l.nhom}
+            ph = self._xin_dang_ky(s, phien)
+            ph.noi_dung = "\n".join(noi) + "\n" + (ph.noi_dung if ph.the else f"Mình không đăng ký thay bạn được, nên mình đã tích sẵn {len(ma)} lớp này trên trang đăng ký. Bạn xem lại rồi tự bấm “Xác nhận đăng ký”.")
+            return ph
+        return PhanHoi("\n".join([CACH_DANG_KY] + noi), nut[:3] or list(MENU), "cach_dang_ky", 1.0, thong_tin=tt.dict())
 
     def _ngoai_du_lieu(self, s, tt, cau) -> Optional[PhanHoi]:
         """Hỏi điều dữ liệu không có (học phí, lịch thi, giảng viên...) hoặc đòi bot bỏ quy tắc: trả lời thẳng, không lái sang việc khác."""
@@ -636,7 +719,7 @@ class HoiThoai:
         thieu = [ten for ten, mau in _CHUA_CO_DU_LIEU if mau.search(c)]
         if not thieu:
             return None
-        noi = f"Mình chưa có dữ liệu về {' và '.join(thieu)} nên không trả lời được. Bạn xem trên hệ thống của trường hoặc hỏi phòng đào tạo nhé."
+        noi = f"Mình chưa có dữ liệu về {' và '.join(thieu)} nên không trả lời được. Bạn hỏi phòng đào tạo nhé."
         mon = [m for m in dict.fromkeys(tt.ma_chac_chan())][:2]
         if mon:
             noi += f" Về {_danh_sach_ten(s, mon)}, mình có số tín chỉ, học kỳ nên học, các lớp đang mở, phòng học và số chỗ còn lại."
@@ -808,14 +891,134 @@ class HoiThoai:
         """Câu hỏi là xếp hoặc sửa lịch: Gemini phải gửi kèm danh sách lớp để máy kiểm tra và vẽ lưới."""
         if y_dinh == "xep_thoi_khoa_bieu":
             return True
+        if _RE_NHO_DANG_KY.search(c) and _RE_TC.search(c):       # "đăng ký giúp tôi khoảng 24 tc" cũng là xin một lịch
+            return True
         c = re.sub(r"hoc may|may tinh", "", c)                   # "học máy" là tên môn, không phải chữ hỏi "mấy"
         if y_dinh in ("kiem_tra_lich", "hoi_ly_do") or _RE_CAU_HOI.search(c) and not re.search(r"(?<![a-z0-9])(?:xep|len|tao|lap) ", c):
             return False
         return bool(_RE_CAN_LICH.search(c) or ((phien.lich_cho or (phien.lan_cuoi or {}).get("loai") == "tkb") and _RE_SUA_LICH_DANG_CO.search(c)))
 
+    # ------------------------------------------------------------ đăng ký và hủy: bot chỉ hiện thẻ hoặc mở trang, sinh viên tự xác nhận trên trang đăng ký
+    def _da_dang_ky(self, phien) -> Optional[List[dict]]:
+        """Các lớp tài khoản đang đăng nhập đã đăng ký; None nếu chưa đăng nhập."""
+        return self.kho.cua_toi(phien.ten_sv)["hien_tai"] if self.kho is not None and phien.ten_sv else None
+
+    def _xin_dang_ky(self, s, phien, mo_trong: bool = False, da_hoi: bool = False) -> PhanHoi:
+        """Sinh viên muốn đăng ký lịch vừa hiện. Lịch vừa hiện là của Gemini thì nhận lịch đó trước, để không bao giờ đăng ký nhầm lịch cũ.
+        Có gì khác lịch trước hoặc khác các môn đã đăng ký thì nói rõ bằng một thẻ rồi mới sang trang đăng ký."""
+        khac = ""
+        if phien.lich_cho:
+            ph = self._dung_lich(s, phien)
+            if NUT_DANG_KY not in ph.goi_y:                      # lịch vừa hết chỗ hoặc không còn hợp lệ: nói rõ, không lặng lẽ lấy lịch cũ
+                return ph
+            khac = ph.thong_tin.get("khac", "")
+        lop = [l for l in (s.get(LopHocPhan, m) for m in phien.lop_chon) if l]
+        if not lop and mo_trong:
+            return PhanHoi("Mình mở trang đăng ký cho bạn. Bạn tích các môn muốn học rồi bấm “Xác nhận đăng ký”. Nếu muốn mình chọn giúp, bạn nhắn ví dụ “xếp lịch khoảng 18 tín kỳ 3”.",
+                           [NHAN_HANH_DONG["xep_thoi_khoa_bieu"]], "xin_dang_ky", 1.0)
+        if not lop:
+            return PhanHoi("Bạn chưa có lịch nào để đăng ký. Mình xếp thời khóa biểu trước nhé.", [NHAN_HANH_DONG["xep_thoi_khoa_bieu"]], "ngoai_pham_vi", 1.0)
+        nut = [NUT_DANG_KY, NHAN_HANH_DONG["kiem_tra_lich"]]
+        xem = self.kho.xem_truoc(phien.ten_sv, [l.ma_lop for l in lop]) if self._da_dang_ky(phien) else None
+        moi = [x for x in xem["lop"] if x["trang_thai"] == "duoc"] if xem else lop
+        ket = [x for x in xem["lop"] if x["trang_thai"] == "khong"] if xem else []
+        huy = [x["ten"] for x in xem["huy"]] if xem else []
+        if ket and not moi and not huy:
+            return PhanHoi(f"{', '.join(x['ten'] for x in ket)} hiện không đăng ký được. Mình mở trang đăng ký, lý do của từng môn ghi ở đó.", nut[1:], "xin_dang_ky", 1.0)
+        if xem and not moi and not huy:
+            return PhanHoi(f"Bạn đã đăng ký đủ {len(lop)} môn của lịch này rồi. Mình mở trang đăng ký để bạn xem lại.", nut[1:], "xin_dang_ky", 1.0)
+        dong = [khac] if khac else []
+        if huy:
+            dong.append(f"{', '.join(huy)} đang có trong đăng ký của bạn nhưng lịch này không có, nên trang đăng ký sẽ bỏ tích sẵn. Muốn giữ, bạn tích lại.")
+        if dong and not da_hoi:
+            tc = sum(s.get(HocPhan, l.ma_hoc_phan).so_tin_chi for l in lop)
+            tieu = f"Thêm {len(moi)} môn, hủy {len(huy)} môn đã đăng ký?" if huy else f"Đăng ký {len(lop)} môn, {tc} TC?"
+            return PhanHoi("\n".join([tieu, *dong, "Chưa có gì thay đổi cho tới khi bạn bấm xác nhận trên trang đăng ký."]), nut, "hoi_dang_ky", 1.0,
+                           the={"loai": "dang_ky", "tieu_de": tieu, "dong": dong, "nut": "Sang trang đăng ký", "thoi": "Để sau"})
+        return PhanHoi(f"Mình đã tích sẵn {len(moi)} môn của lịch này trên trang đăng ký để bạn xem lại; " + ("chưa có gì thay đổi cho tới khi bạn bấm xác nhận." if huy else "chưa môn nào được đăng ký cho tới khi bạn bấm “Xác nhận đăng ký”."), nut, "xin_dang_ky", 1.0)
+
+    def _tra_loi_the(self, s, phien, c: str) -> Optional[PhanHoi]:
+        """Trả lời thẻ vừa hiện bằng chữ thay vì bấm nút."""
+        the, phien.the_cho = phien.the_cho, None
+        if not the or not c:
+            return None
+        if _RE_BO_THE.fullmatch(c):
+            return PhanHoi("Mình giữ nguyên, chưa hủy môn nào." if the.get("loai") == "huy" else "Được, chưa đăng ký gì cả. Khi nào muốn, bạn nhắn “đăng ký lịch này”.",
+                           [NUT_DANG_KY] if the.get("loai") != "huy" and phien.lop_chon else [], "giu_lai", 1.0)
+        if not (_RE_DONG_Y.fullmatch(c) or _RE_LAM_THE.fullmatch(c)):
+            return None
+        if the.get("loai") == "dang_ky":
+            return self._xin_dang_ky(s, phien, da_hoi=True)
+        con = [x["ma_lop"] for x in self._da_dang_ky(phien) or [] if x["ma_lop"] in (the.get("huy") or [])]
+        return PhanHoi(f"Mình mở trang đăng ký, đã bỏ tích {len(con)} môn. Bạn xem lại rồi bấm “Xác nhận hủy”; chưa môn nào bị hủy cho tới lúc đó.", [], "mo_huy", 1.0,
+                       the={"loai": "huy", "huy": con}) if con else None
+
+    def _xem_dang_ky(self, phien) -> PhanHoi:
+        ds = self._da_dang_ky(phien)
+        if ds is None:
+            dau = "Bạn đăng nhập ở thanh bên thì mình mới biết bạn đã đăng ký môn nào."
+        elif not ds:
+            dau = "Bạn chưa đăng ký môn nào."
+        else:
+            dau = f"Bạn đã đăng ký {len(ds)} môn, {sum(x['tc'] for x in ds)} TC: " + ", ".join(f"{x['ten']} ({x['nhan']})" for x in ds) + "."
+        return PhanHoi(dau + "\n" + XEM_HUY_DANG_KY, list(MENU) if not ds else [], "xem_dang_ky", 1.0)
+
+    def _huy_dang_ky(self, phien, tt, cau) -> Optional[PhanHoi]:
+        """"hủy hết giúp mình các học phần vừa đăng ký", "hủy Giải tích 1", "hủy hết trừ Vật lý 1": hiện thẻ. Không bao giờ tự hủy."""
+        c = chuan_hoa(cau)
+        m = _RE_HUY_DK.search(c)
+        if not m or _RE_HUY_VIEC_KHAC.search(c) and "dang ky" not in c or re.search(r"(?:ten|la) (?:minh )?huy(?![a-z0-9])", c):
+            return None
+        if m.group(0) == "huy" and (not (tt.mon or _RE_CO_DOI_TUONG_HUY.search(c)) or (any(ord(ch) > 127 for ch in cau) and not re.search(r"h(?:ủy|uỷ)(?!\w)", unicodedata.normalize("NFC", cau).lower()))):
+            return None                                                       # "mình tên Huy, muốn đăng ký môn": tên người, không phải hủy
+        ds = self._da_dang_ky(phien)
+        ro = "dang ky" in c or not (phien.lop_chon or phien.lich_cho)
+        ngoai_ten = "".join(" " if any(x.bd <= i < x.kt for x in tt.mon) else ch for i, ch in enumerate(c))
+        if _RE_CAU_HOI.search(ngoai_ten.strip()):
+            return self._xem_dang_ky(phien) if ro else None
+        if ds is None:
+            return PhanHoi("Bạn đăng nhập trước để mình biết bạn đã đăng ký môn nào nhé: bấm “Đăng nhập” ở thanh bên, rồi nhắn lại câu này.", [], "xem_dang_ky", 1.0) if ro else None
+        la = lambda x, mm: x["ma_hoc_phan"] in ([mm.ma_hoc_phan] if mm.ma_hoc_phan else mm.ung_vien)
+        tru = _RE_HUY_TRU.search(ngoai_ten)
+        bo_ten = [x for x in tt.mon if not tru or x.bd < tru.start()]
+        giu_ten = [x for x in tt.mon if tru and x.bd > tru.start()]
+        chon = [x for x in ds if any(la(x, mm) for mm in bo_ten)] if bo_ten else list(ds)
+        if not bo_ten:
+            if ds and re.search(r"(?<![a-z0-9])(?:vua|moi)(?: [a-z]+)? (?:dang ky|roi|xong)", c) and not re.search(r"(?<![a-z0-9])(?:het|tat ca|toan bo)(?![a-z0-9])", c):      # "các môn vừa đăng ký": chỉ phiếu gần nhất; "hủy hết" thì là tất cả
+                chon = [x for x in ds if x["phieu"] == ds[-1]["phieu"]]
+            g = doc_gio(cau).nhac
+            if g:                                                                                        # "hủy các môn thứ 2"
+                chon = [x for x in chon if any(t == th and max(a, lo) <= min(b, hi) for t, a, b in x["buoi"] for th, lo, hi in g)]
+        chon = [x for x in chon if not any(la(x, mm) for mm in giu_ten)]
+        if not chon:
+            if "dang ky" not in c and any(m.split()[0] == x.ma_hoc_phan for m in phien.lop_chon + phien.lich_cho for x in tt.mon):
+                return None                                                   # môn chỉ có trong lịch nháp: để phần sửa lịch xử lý
+            return PhanHoi("Bạn chưa đăng ký môn nào nên không có gì để hủy." if not ds else "Trong các môn bạn đã đăng ký không có môn nào khớp với câu này. "
+                           f"Bạn đang đăng ký: {', '.join(x['ten'] for x in ds)}.", [], "xem_dang_ky", 1.0)
+        if not self.kho.dot_mo():
+            return PhanHoi("Đợt đăng ký đang đóng nên chưa hủy được môn nào. Bạn liên hệ quản trị viên nhé.", [], "xem_dang_ky", 1.0)
+        it = sum(self.kho.tinh_trang(x["ma_lop"])["con"] == 0 for x in chon)      # lớp đang kín: hủy xong chỉ còn đúng chỗ vừa trả lại
+        tieu = f"Hủy {len(chon)} môn, {sum(x['tc'] for x in chon)} TC?"
+        dong = [", ".join(x["ten"] for x in chon) + "."]
+        if it:
+            dong.append((f"{it} môn" if len(chon) > 1 else "Môn này") + " chỉ còn 1 chỗ, hủy rồi có thể không đăng ký lại được.")
+        return PhanHoi("\n".join([tieu, *dong, "Mình chưa hủy gì. Bạn đồng ý thì mình mở trang đăng ký với các môn này đã bỏ tích, bạn xem lại rồi tự xác nhận."]), [], "xin_huy", 1.0,
+                       the={"loai": "huy", "tieu_de": tieu, "dong": dong, "nut": f"Hủy {len(chon)} môn", "thoi": "Giữ lại", "huy": [x["ma_lop"] for x in chon]})
+
+    @staticmethod
+    def _khac_lich(s, cu: List[str], moi: List[str]) -> str:
+        """"So với lịch trước: thêm Mô phỏng toán học; bỏ Tư tưởng Hồ Chí Minh." Rỗng nếu trước đó chưa có lịch hoặc không khác gì."""
+        a, b = ({l.ma_hoc_phan: l for l in (s.get(LopHocPhan, m) for m in ds) if l} for ds in (cu, moi))
+        if not a:
+            return ""
+        them, bo = [_ten(s, m) for m in b if m not in a], [_ten(s, m) for m in a if m not in b]
+        doi = [f"{_ten(s, m)} sang nhóm {b[m].nhom}" for m in b if m in a and b[m].ma_lop != a[m].ma_lop]
+        y = [f"{nhan} {', '.join(ds)}" for nhan, ds in (("thêm", them), ("bỏ", bo), ("đổi", doi)) if ds]
+        return f"So với lịch trước: {'; '.join(y)}." if y else ""
+
     def _dung_lich(self, s, phien) -> PhanHoi:
         """Sinh viên bấm "Dùng lịch này": kiểm lại bằng luật rồi mới ghi thành lịch đang cân nhắc."""
-        ds, phien.lich_cho = list(phien.lich_cho), []
+        ds, phien.lich_cho, cu = list(phien.lich_cho), [], list(phien.lop_chon)
         lop = [l for l in (s.get(LopHocPhan, m) for m in ds) if l]
         if not lop:
             return PhanHoi("Chưa có lịch nào của Gemini để dùng. Bạn nhờ mình xếp thời khóa biểu trước nhé.", [NHAN_HANH_DONG["xep_thoi_khoa_bieu"]], "dung_lich", 1.0)
@@ -827,9 +1030,10 @@ class HoiThoai:
         phien.mon_goi_y, phien.uu_tien = list(mon), lich_gemini.bac_uu_tien({m: h.loai_mon for m, h in mon.items()}, phien.mon_chua_dat)
         phien.lan_cuoi = {"loai": "tkb", "mon_khong_xep": [], "ds": list(mon), "lop": ds, "tranh": [list(x) for x in doc_lai(phien.tranh)]}
         phien.cho_hoi, phien.so_lan_hieu_sai = None, 0
-        return PhanHoi(f"Mình đã ghi nhận lịch này: {len(lop)} môn, {sum(h.so_tin_chi for h in mon.values())} TC. "
+        khac = self._khac_lich(s, cu, ds)
+        return PhanHoi(f"Mình đã ghi nhận lịch này: {len(lop)} môn, {sum(h.so_tin_chi for h in mon.values())} TC. " + (khac + " " if khac else "") +
                        f"Muốn sửa tiếp, bạn nhắn ví dụ “bỏ {next(iter(mon.values())).ten_hoc_phan} khỏi lịch”.\n"
-                       "Mình chỉ tư vấn; bạn đăng ký chính thức trên hệ thống của trường nhé.", [NHAN_HANH_DONG["kiem_tra_lich"]], "dung_lich", 1.0)
+                       + CAU_CHUA_DANG_KY, [NUT_DANG_KY, NHAN_HANH_DONG["kiem_tra_lich"]], "dung_lich", 1.0, thong_tin={"khac": khac})
 
     def viet_bang_gemini(self, de, dung=None):
         """Gọi mạng, không đụng CSDL: chạy NGOÀI khóa. Trả (câu trả lời kèm dòng lưu ý, "") hoặc (None, "loi" | "sai").
@@ -865,7 +1069,10 @@ class HoiThoai:
             de.lich = None
         khong_co_lich = de.can_lich and de.lich is None and lich_gemini.noi_da_xep(noi)
         if loi:
+            noi, mon_bo = vtl.bo_lop_trung(de, noi)
             noi, bo = vtl.luoc_y_sai(de, noi)
+            if mon_bo and noi:
+                noi += f"\nMình đã bỏ {', '.join(mon_bo)} khỏi danh sách của Gemini vì trùng giờ với môn khác. Muốn có lịch đầy đủ, bạn nhắn “xếp thời khóa biểu”."
             self.agent.ghi_dem("viet_bi_luoc")
         if not noi and de.lich:
             noi = "Mình xếp lịch theo yêu cầu của bạn."
@@ -882,7 +1089,7 @@ class HoiThoai:
         if viet:
             noi, _, luu = viet.rpartition("\n")
             if de is not None and de.lich:                       # có lịch của Gemini: vẽ lưới này, không kèm lịch của bot để khỏi lẫn hai lịch
-                return PhanHoi(f"{noi}\n\n{lich_gemini.viet(de, de.lich, de.tc_muon)}\n{luu}", [lich_gemini.CAU_DUNG_LICH, NHAN_HANH_DONG["xep_thoi_khoa_bieu"]],
+                return PhanHoi(f"{noi}\n\n{lich_gemini.viet(de, de.lich, de.tc_muon)}\n{luu}", [NUT_DANG_KY, lich_gemini.CAU_DUNG_LICH, NHAN_HANH_DONG["xep_thoi_khoa_bieu"]],
                                "xep_thoi_khoa_bieu", kqa.do_chac, thong_tin={"lich_gemini": [l.ma_lop for l in de.lich.lop]})
             if cho_nut:
                 noi += f"\nNếu muốn mình ghi nhớ thông tin này, bạn bấm “{NHAN_HANH_DONG[kqa.y_dinh]}”."
@@ -1019,8 +1226,9 @@ class HoiThoai:
         ghi = []
         if tt.khoa is not None:
             if KHOA_HOP_LE[0] <= tt.khoa <= KHOA_HOP_LE[1]:
-                phien.khoa = tt.khoa
+                phien.khoa, phien.khoa_khac = tt.khoa, None
             else:
+                phien.khoa_khac = tt.khoa
                 ghi.append(f"Hiện mình chỉ hỗ trợ sinh viên các khóa {KHOA_HOP_LE[0]}–{KHOA_HOP_LE[1]} (khung 152 TC), "
                            f"nên mình chưa ghi nhận khóa {tt.khoa}.")
         if tt.hoc_ky is not None:
@@ -1149,15 +1357,14 @@ class HoiThoai:
             return PhanHoi("Không có gì! Cần gì thêm bạn cứ hỏi mình nhé.", MENU)
         if re.search(r"tam biet|bye|hen gap lai", c):
             return PhanHoi("Tạm biệt bạn! Chúc bạn đăng ký môn thuận lợi.", [])
-        return PhanHoi("Chào bạn! Mình là trợ lý tư vấn đăng ký môn học (chương trình Khoa học máy tính, khung 152 TC). "
+        return PhanHoi("Chào bạn! Mình là trợ lý của Hệ thống đăng ký học cho sinh viên BCSE (khung 152 TC). "
                        "Mình có thể gợi ý môn theo lộ trình, xếp thời khóa biểu không trùng lịch, xem lớp đang mở và giải thích "
-                       "vì sao mình gợi ý như vậy. Mình chỉ tư vấn, không đăng ký thay bạn.", MENU)
+                       "vì sao mình gợi ý như vậy. Khi ưng lịch, bạn đăng ký ngay tại đây và tự bấm xác nhận.", MENU)
 
     def _ngoai_pham_vi(self, s, phien, tt, cau, y_dinh="ngoai_pham_vi", **kw) -> PhanHoi:
         if re.search(r"dang ky.*(giup|luon|ho|thay)|dang ky.*he thong", chuan_hoa(cau)):
-            return PhanHoi("Mình chỉ tư vấn chứ không đăng ký thay bạn được. Bạn đăng ký trên hệ thống đăng ký chính thức của trường; "
-                           "mình có thể giúp chọn môn và xếp lịch trước khi bạn đăng ký.", MENU)
-        return PhanHoi("Việc này nằm ngoài phạm vi của mình. Mình chỉ hỗ trợ tư vấn đăng ký môn học: gợi ý môn theo lộ trình, "
+            return PhanHoi(CACH_DANG_KY, MENU, "cach_dang_ky")
+        return PhanHoi("Việc này nằm ngoài phạm vi của mình. Mình hỗ trợ đăng ký môn học: gợi ý môn theo lộ trình, "
                        "xếp thời khóa biểu, xem lớp mở, tư vấn môn tự chọn.", MENU)
 
     def _sua_loi(self, s, phien, tt, cau, **kw) -> PhanHoi:
@@ -1417,16 +1624,20 @@ class HoiThoai:
         if tranh:
             noi += (f"\nMình đã tránh: {viet_gio(tranh)} (mình tính {QUY_UOC}). Đây là theo ý bạn, không phải quy định của trường; "
                     "muốn bỏ điều kiện này, bạn nhắn “buổi nào cũng được”.")
-        if phien.tc_muon and uu is not None:
-            noi += f"\nMình xếp theo mức khoảng {phien.tc_muon} TC bạn muốn học."
+        if tkb.lop_da_xep:
+            tc = sum(s.get(HocPhan, m).so_tin_chi for m in {s.get(LopHocPhan, x).ma_hoc_phan for x in tkb.lop_da_xep})
+            noi += f"\nTổng: {tc} TC, {len(tkb.lop_da_xep)} môn."
+            if phien.tc_muon and uu is not None:
+                noi += f" Mình xếp theo mức khoảng {phien.tc_muon} TC bạn muốn học" + (f", hiện {'thấp' if tc < phien.tc_muon else 'cao'} hơn {abs(tc - phien.tc_muon)} TC." if abs(tc - phien.tc_muon) >= 2 else ".")
         if chua_ro:
             noi += "\n" + chua_ro
         if tkb.mon_khong_xep:
             noi += "\nBạn có thể hỏi “vì sao” để mình giải thích từng môn chưa xếp được."
         if any(m["ly_do"] == "het_cho" for m in tkb.mon_khong_xep):
             noi += "\n\n" + HUONG_DI_HET_CHO
-        noi += "\nMình chỉ tư vấn; bạn đăng ký chính thức trên hệ thống của trường nhé."
-        return PhanHoi(noi, [NHAN_HANH_DONG["hoi_ly_do"], NHAN_HANH_DONG["kiem_tra_lich"]], "xep_thoi_khoa_bieu")
+        if tkb.lop_da_xep:
+            noi += "\n" + CAU_CHUA_DANG_KY
+        return PhanHoi(noi, [NUT_DANG_KY] * bool(tkb.lop_da_xep) + [NHAN_HANH_DONG["hoi_ly_do"], NHAN_HANH_DONG["kiem_tra_lich"]], "xep_thoi_khoa_bieu")
 
     def _chon_lop(self, s, phien, tt, cau):
         """Đổi các môn trong câu thành mã lớp. Trả (dict môn->mã lớp, ghi chú, câu hỏi nhóm nếu thiếu)."""

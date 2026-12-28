@@ -1,10 +1,12 @@
 """Khởi động chatbot với đủ lớp bảo vệ: mật khẩu nhật ký và mã truy cập. Dùng:  python chay.py
 
   1. Hỏi mật khẩu nhật ký (lần đầu: đặt mật khẩu và mã hóa luôn dữ liệu cũ).
-  2. Tạo mã truy cập ngẫu nhiên, khởi động máy chủ chỉ nghe 127.0.0.1, rồi mở trình duyệt bằng đường dẫn có mã.
+  2. Tạo mã truy cập ngẫu nhiên và hiện ngay, khởi động máy chủ, đợi tới khi nạp xong (không giới hạn thời gian), rồi mở trình duyệt.
+     Bấm Enter trong cửa sổ này bất cứ lúc nào để xem lại đường dẫn và mã.
   3. Máy chủ dừng bất ngờ thì tự chạy lại với cùng mật khẩu và mã, không hỏi lại. Dừng hẳn: Ctrl+C.
 
 Tùy chọn: --cong 8000   --khong-mo (không tự mở trình duyệt)
+          --chia-se   cho máy khác trong cùng mạng (Wi-Fi, LAN) truy cập. Không có tùy chọn này thì chỉ máy đang chạy vào được.
 Mật khẩu và mã chỉ nằm trong RAM (truyền cho máy chủ qua biến môi trường của tiến trình), không ghi vào file hay may_chu.log.
 """
 from __future__ import annotations
@@ -14,6 +16,7 @@ import ast
 import datetime as dt
 import getpass
 import importlib.util
+import ipaddress
 import os
 import secrets
 import socket
@@ -136,35 +139,99 @@ def _ghi(f, dong: str) -> None:
     f.flush()
 
 
-def _cho_san_sang(cong: int, tt: subprocess.Popen, giay: float = 90) -> bool:
+def tao_ma() -> str:
+    """Mã dạng K7P4-9QXM: đủ ngắn để gõ tay trên máy khác, không có chữ dễ nhầm (0/O, 1/I/L). Khoảng 850 tỷ khả năng, và máy chủ
+    chỉ cho thử 40 lần mỗi phút."""
+    c = "".join(secrets.choice("ABCDEFGHJKMNPQRSTUVWXYZ23456789") for _ in range(8))
+    return f"{c[:4]}-{c[4:]}"
+
+
+def dia_chi_mang() -> list:
+    """Các địa chỉ IPv4 của máy này trong mạng nội bộ; địa chỉ đang dùng để ra mạng đứng đầu."""
+    ds = []
+    try:
+        with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as s:            # UDP: chỉ hỏi hệ điều hành chọn card mạng nào, không gửi gì đi
+            s.connect(("192.0.2.1", 9))
+            ds.append(s.getsockname()[0])
+    except OSError:
+        pass
+    try:
+        ds += [x[4][0] for x in socket.getaddrinfo(socket.gethostname(), None, socket.AF_INET)]
+    except OSError:
+        pass
+    return [x for x in dict.fromkeys(ds) if not (ipaddress.ip_address(x).is_loopback or ipaddress.ip_address(x).is_link_local or ipaddress.ip_address(x).is_unspecified)]
+
+
+def bang_duong_dan(cong: int, ma: str, chia_se: bool, san_sang: bool) -> str:
+    """Khung thông tin truy cập. Chỉ in ra màn hình, không bao giờ ghi vào may_chu.log."""
+    ke, d = "=" * 68, []
+    if not san_sang:                                                       # chưa đưa đường dẫn: bấm lúc này chỉ gặp lỗi không kết nối được
+        d = ["Đang nạp mô hình, có thể mất vài phút. Đường dẫn sẽ hiện ở đây khi nạp xong.", "", f"Mã truy cập:    {ma}   (nhập mã này nếu trang hỏi)"]
+        return "\n".join(["", ke, *(" " + x if x else "" for x in d), ke, " Bấm Enter để xem lại khung này. Dừng: Ctrl+C.", ""])
+    d += ["Trợ lý đã sẵn sàng.", "", f"Trên máy này:   http://127.0.0.1:{cong}/#ma={ma}"]
+    if chia_se:
+        ips = dia_chi_mang()
+        d += [f"{'Trên máy khác:' if i == 0 else '   (hoặc thử)':<15} http://{ip}:{cong}/#ma={ma}" for i, ip in enumerate(ips)] or ["Chưa thấy máy này nối mạng Wi-Fi/LAN nào, nên máy khác chưa vào được."]
+    d += ["", f"Mã truy cập:    {ma}   (nhập mã này nếu trang hỏi)"]
+    if chia_se:
+        d += ["", "Máy khác phải dùng CÙNG mạng Wi-Fi/LAN. Nếu Windows hỏi về tường lửa, chọn Cho phép (Allow access).",
+              "Dữ liệu đi trong mạng không được mã hóa: chỉ dùng mạng tin cậy và không nhập thông tin thật."]
+    else:
+        d += ["", "Chỉ máy này vào được. Muốn cho máy khác cùng mạng vào: python chay.py --chia-se"]
+    return "\n".join(["", ke, *(" " + x if x else "" for x in d), ke, " Bấm Enter để xem lại khung này. Dừng: Ctrl+C.", ""])
+
+
+def _cho_san_sang(cong: int, tt: subprocess.Popen, nhac: float = 20) -> bool:
+    """Đợi tới khi máy chủ trả lời, lâu bao nhiêu cũng đợi (PhoBERT trên máy yếu có thể mất vài phút); chỉ thôi khi máy chủ đã dừng."""
     mo = urllib.request.build_opener(urllib.request.ProxyHandler({}))      # máy có đặt proxy cũng không đi vòng
-    het = time.monotonic() + giay
-    while time.monotonic() < het and tt.poll() is None:
+    dau = moc = time.monotonic()
+    while tt.poll() is None:
         try:
             if mo.open(f"http://127.0.0.1:{cong}/suc-khoe", timeout=2).status == 200:
                 return True
         except OSError:
-            time.sleep(0.4)
+            pass
+        if time.monotonic() - moc >= nhac:
+            moc = time.monotonic()
+            print(f"  ... vẫn đang nạp, đã {moc - dau:.0f} giây. Máy không bị treo, bạn đợi thêm nhé.", flush=True)
+        time.sleep(0.4)
     return False
 
 
-def chay(cong: int, mat_khau: str, ma: str, mo_trang: bool, nghi: float = 3.0, lenh=None) -> int:
-    env = {**os.environ, "CHATBOT_MAT_KHAU": mat_khau, "CHATBOT_MA_TRUY_CAP": ma, "PYTHONIOENCODING": "utf-8", "PYTHONUNBUFFERED": "1"}
-    lenh = lenh or [sys.executable, "-m", "uvicorn", "backend.api:app", "--host", "127.0.0.1", "--port", str(cong), "--no-access-log"]
-    duong_dan = f"http://127.0.0.1:{cong}/#ma={ma}"
+def _nghe_phim_enter(lam) -> None:
+    """Mỗi lần người dùng bấm Enter thì gọi lam(). Đọc thẳng từ hệ điều hành để không giữ khóa của sys.stdin lúc chương trình thoát."""
+    def nghe():
+        try:
+            while os.read(0, 1024):
+                lam()
+        except (OSError, ValueError):
+            pass
+    if sys.stdin is not None and sys.stdin.isatty():
+        threading.Thread(target=nghe, daemon=True).start()
+
+
+def chay(cong: int, mat_khau: str, ma: str, mo_trang: bool, nghi: float = 3.0, lenh=None, chia_se: bool = False) -> int:
+    env = {**os.environ, "CHATBOT_MAT_KHAU": mat_khau, "CHATBOT_MA_TRUY_CAP": ma, "CHATBOT_CHIA_SE": "1" if chia_se else "0",
+           "PYTHONIOENCODING": "utf-8", "PYTHONUNBUFFERED": "1"}
+    lenh = lenh or [sys.executable, "-m", "uvicorn", "backend.api:app", "--host", "0.0.0.0" if chia_se else "127.0.0.1", "--port", str(cong), "--no-access-log"]
+    da_xong = threading.Event()
+    hien = lambda: print(bang_duong_dan(cong, ma, chia_se, da_xong.is_set()), flush=True)
+    hien()                                                                 # hiện mã ngay từ đầu, không đợi nạp xong
+    _nghe_phim_enter(hien)
 
     def bao_san_sang(tt):
         if _cho_san_sang(cong, tt):
-            print(f"\nTrợ lý đã sẵn sàng. Mở bằng đường dẫn này (chỉ in ra màn hình, không ghi vào nhật ký):\n  {duong_dan}\n", flush=True)
+            da_xong.set()
+            hien()
             if mo_trang:
-                webbrowser.open(duong_dan)
+                webbrowser.open(f"http://127.0.0.1:{cong}/#ma={ma}")
 
     chet_nhanh, lan = 0, 0
     with open(FILE_LOG, "a", encoding="utf-8") as f:
         while True:
             lan += 1
             _ghi(f, f"[{dt.datetime.now():%Y-%m-%d %H:%M:%S}] Khởi động máy chủ (lần {lan})")
-            tt = subprocess.Popen(lenh, cwd=GOC, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
+            tt = subprocess.Popen(lenh, cwd=GOC, env=env, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
                                   encoding="utf-8", errors="replace")
             if lan == 1:
                 threading.Thread(target=bao_san_sang, args=(tt,), daemon=True).start()
@@ -197,6 +264,7 @@ def main(argv=None) -> int:
     p = argparse.ArgumentParser(description="Khởi động chatbot với đủ lớp bảo vệ.")
     p.add_argument("--cong", type=int, default=8000)
     p.add_argument("--khong-mo", action="store_true", help="không tự mở trình duyệt")
+    p.add_argument("--chia-se", action="store_true", help="cho máy khác trong cùng mạng Wi-Fi/LAN truy cập")
     a = p.parse_args(argv)
     os.chdir(GOC)
     lech = file_lech_ban()
@@ -218,7 +286,7 @@ def main(argv=None) -> int:
     print("Gemini: " + ("có khóa; chỉ gửi khi người dùng bấm đồng ý từng câu." if os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY")
                         else "chưa đặt GEMINI_API_KEY nên không dùng."))
     try:
-        return chay(a.cong, mk, secrets.token_urlsafe(32), not a.khong_mo)
+        return chay(a.cong, mk, tao_ma(), not a.khong_mo, chia_se=a.chia_se)
     except KeyboardInterrupt:
         return 0
 
