@@ -148,6 +148,8 @@ Repo có sẵn mô hình TF-IDF nhẹ nên chạy được ngay. PhoBERT chính 
 pip install torch --index-url https://download.pytorch.org/whl/cpu
 pip install -r requirements-phobert.txt
 python -m cong_cu.thu_phobert
+AQ.Ab8RN6I4_nv33aCcv3Am7DMopc5z_rg1f31KhlZYljkKBf0URA
 ```
+$env:GEMINI_API_KEY + "AQ.Ab8RN6I4_nv33aCcv3Am7DMopc5z_rg1f31KhlZYljkKBf0URA"
 
 Có mô hình thì chương trình tự dùng PhoBERT. Máy ít RAM có thể mất hơn một phút để nạp.
