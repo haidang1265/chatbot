@@ -246,6 +246,11 @@ class KhoDangKy:
         d = self.ds_lop()
         return {"dot_mo": d["dot_mo"], "hoc_ky": HOC_KY, "lop": [{k: v for k, v in x.items() if k not in ("si_so_goc", "tai_day")} for x in d["lop"]]}
 
+    def so_cho(self) -> dict:
+        """Phần hay đổi của mon_mo, để trang đăng ký hỏi lại vài giây một lần: {mã lớp: [đã đăng ký, sĩ số, còn, đang đóng]}."""
+        d = self.ds_lop()
+        return {"dot_mo": d["dot_mo"], "lop": {x["ma_lop"]: [x["da_dang_ky"], x["si_so"], x["con"], x["dong"]] for x in d["lop"]}}
+
     def ket_qua(self, nguoi: dict) -> dict:
         """Dữ liệu của phiếu kết quả đăng ký: màn hình và file Word cùng lấy từ đây nên luôn giống nhau."""
         d = self.cua_toi(nguoi["ten"])

@@ -192,6 +192,7 @@
   .chan-dk p { margin: 0; } .chan-dk > div:first-child { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; } #dk-tong { font-size: 15.5px; font-weight: 600; } #dk-doi { font-size: 13.5px; color: var(--muc-phu); } #dk-it { font-size: 13.5px; color: var(--ho-phach); } #dk-it:empty { display: none; }
   .chan-dk .hang-nut { margin-top: 8px; } .chan-dk .nut { padding: 9px 14px; font-size: 14.5px; border-color: #4A4D58; } .chan-dk .chinh { flex: 1; }
   .khung-dk > .thanh { flex: none; display: flex; align-items: center; flex-wrap: wrap; gap: 8px 16px; padding: 9px 14px; background: var(--nang); border-bottom: 1px solid var(--vien); }
+  #dk-gio.cu { color: var(--ho-phach); } .bang-mon td.vua-doi { animation: vua-doi 2s ease-out; } @keyframes vua-doi { from { background: #6B5414; } }
   .khung-dk h3 { margin: 0 auto 0 0; font-size: 15px; font-weight: 600; } .khung-dk h3 span { font-weight: 400; color: var(--muc-phu); font-size: 13px; margin-left: 6px; }
   .thanh input[type=search] { width: 230px; border: 1px solid #3A3D46; border-radius: 8px; padding: 5px 10px; background: var(--mat); font-size: 14px; }
   .cuon { overflow: auto; flex: 1; min-height: 0; }
@@ -381,7 +382,7 @@
     </footer>
     <section class="trang" id="trang-dk" aria-labelledby="dk-tieu-de" hidden>
       <header class="dau-ui"><button class="nut ve-chat" id="dong-dk" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Trò chuyện</button>
-        <div class="ten"><h2 id="dk-tieu-de" tabindex="-1">Đăng ký học phần</h2><p class="phu" id="dk-ky"></p></div>
+        <div class="ten"><h2 id="dk-tieu-de" tabindex="-1">Đăng ký học phần</h2><p class="phu" id="dk-ky"></p><p class="phu" id="dk-gio"></p></div>
         <button class="nut" id="dk-xem-kq" type="button">Xem kết quả đăng ký</button></header>
       <div id="dk-bao" role="alert" hidden></div>
       <div class="hai-cot">

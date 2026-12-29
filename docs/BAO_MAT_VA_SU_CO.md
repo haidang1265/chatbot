@@ -1,13 +1,13 @@
 # Trường hợp xấu, bảo mật và mất kết nối
 
 Tài liệu này trả lời ba góp ý của giảng viên. Mỗi mục nêu: vấn đề, cách hệ thống xử lý, test chứng minh, và giới hạn còn lại.
-Tổng số test sau khi bổ sung: **689** (202 test cũ, 19 test lịch do Gemini đề xuất, 86 test mở rộng Gemini và các tình huống từng hiểu sai, 82 test từ các câu khó thật, 40 test câu trả lời do Gemini viết, 17 test ngữ cảnh lấy từ hội thoại thật, 10 test về hướng chuyên sâu và xếp lịch khi nợ nhiều môn, thêm 42 + 63 + 8 ở các mục 1 đến 3, 75 test của agent ở mục 4, 16 test chạy cục bộ ở mục 5, và 30 test cho ba lớp riêng tư ở mục 6).
+Tổng số test sau khi bổ sung: **823** (202 test cũ, 33 test nhờ đăng ký bằng câu chat, 57 test hủy và đổi môn, 39 test đăng ký học phần và giao diện, 20 test lịch do Gemini đề xuất, 86 test mở rộng Gemini và các tình huống từng hiểu sai, 82 test từ các câu khó thật, 40 test câu trả lời do Gemini viết, 17 test ngữ cảnh lấy từ hội thoại thật, 10 test về hướng chuyên sâu và xếp lịch khi nợ nhiều môn, thêm 42 + 63 + 8 ở các mục 1 đến 3, 75 test của agent ở mục 4, 16 test chạy cục bộ ở mục 5, và 34 test cho ba lớp riêng tư và chế độ chia sẻ trong mạng ở mục 6).
 
 ---
 
 ## 1. Trường hợp xấu: hết lớp, lớp đầy, trùng lịch không có đường thoát
 
-**Nguyên tắc:** dù tình huống xấu đến đâu, bot (1) không báo lỗi hay dừng, (2) nói rõ vì sao không đăng ký được, (3) chỉ ra bước tiếp theo, (4) không bịa kết quả. Bot chỉ tư vấn, không đăng ký thay sinh viên.
+**Nguyên tắc:** dù tình huống xấu đến đâu, bot (1) không báo lỗi hay dừng, (2) nói rõ vì sao không đăng ký được, (3) chỉ ra bước tiếp theo, (4) không bịa kết quả. Bot không tự đăng ký thay: sinh viên tự bấm "Xác nhận đăng ký".
 
 | Tình huống | Bot làm gì | Mã quy tắc |
 |---|---|---|
@@ -56,7 +56,7 @@ Mặc định, câu trả lời được ghép từ cơ sở dữ liệu, luật
 
 ### Nếu nghi câu trả lời đã bị làm sai lệch, làm gì?
 
-1. **Dừng tư vấn ngay.** Nếu dữ liệu lệch manifest, bot đã tự chuyển sang chế độ an toàn và nói sinh viên xem hệ thống chính thức hoặc hỏi phòng đào tạo. Nếu muốn dừng tay, tắt máy chủ.
+1. **Dừng tư vấn ngay.** Nếu dữ liệu lệch manifest, bot đã tự chuyển sang chế độ an toàn và nói sinh viên chờ kiểm tra xong hoặc hỏi phòng đào tạo. Nếu muốn dừng tay, tắt máy chủ.
 2. **Xác định phạm vi.** Chạy `python -m backend.an_toan.bao_mat kiem-tra` (bảng nào, tệp nào khác) và mở `/quan-tri/toan-ven` (số lần kiểm chứng độc lập đã chặn, số lỗi hệ thống).
 3. **Giữ chứng cứ.** `python -m backend.an_toan.bao_mat khoi-phuc` tự đổi tên bản cũ thành `chatbot.db.hong-<giờ>` rồi dựng lại.
 4. **Khôi phục từ nguồn tin cậy.** `khoi-phuc` dựng lại `chatbot.db` từ `BCSE_du_lieu.xlsx`. Nếu chính file xlsx bị nghi, lấy lại bản gốc từ phòng đào tạo.
@@ -161,7 +161,7 @@ Khởi động bằng `python chay.py` (hoặc `chay.bat`). Lớp nào bảo v�
 |---|---|---|
 | **Mã hóa nhật ký** (`mat_ma.py`) | Câu hỏi, câu trả lời, trạng thái phiên, tên người thử, ghi chú được mã hóa từng ô bằng AES-256-GCM. Khóa ngẫu nhiên 256 bit, bọc bằng mật khẩu qua scrypt. Bật lần đầu thì mã hóa luôn dữ liệu cũ và dựng lại file; dòng bị xóa được ghi đè (`secure_delete`) | file `nhat_ky.db` bị chép, mất máy, lộ bản sao lưu |
 | **Xin phép trước khi gửi Gemini** (`/chat/gemini`) | Mọi câu được trả lời trên máy trước. Trước khi gửi, khung xin phép hiện nguyên văn câu hỏi (đã che) và thông tin học tập gửi kèm. Đồng ý chỉ có giá trị cho một câu, một lần; nội dung gửi lấy từ máy chủ chứ không từ trình duyệt | dữ liệu ra ngoài mà người dùng không biết |
-| **Mã truy cập** (`/vao`) | Mỗi lần khởi động có mã ngẫu nhiên 256 bit, nằm sau dấu `#` trong đường dẫn nên không bị gửi lên trong URL. Đổi mã lấy cookie `HttpOnly`, `SameSite=Strict`. Thiếu cookie thì mọi đường có dữ liệu trả 401 | trang web lạ, tài khoản Windows khác trên cùng máy, script lạ |
+| **Mã truy cập** (`/vao`) | Mỗi lần khởi động có mã ngẫu nhiên 8 ký tự (khoảng 850 tỷ khả năng, mỗi địa chỉ IP gửi được nhiều nhất 240 yêu cầu một phút), nằm sau dấu `#` trong đường dẫn nên không bị gửi lên trong URL. Đổi mã lấy cookie `HttpOnly`, `SameSite=Strict`. Thiếu cookie thì mọi đường có dữ liệu trả 401 | trang web lạ, tài khoản Windows khác trên cùng máy, script lạ |
 
 Phông chữ được đưa vào `frontend/fonts`, nên mở trang không còn gọi ra Google Fonts. Test trình duyệt kiểm tra trang không gọi tới máy nào khác.
 
@@ -172,6 +172,14 @@ Giới hạn (nói thẳng):
 - File CSV tải từ `/xuat-log` là chữ thường. Các bản sao `nhat_ky.db` cũ bạn từng chép đi nơi khác cũng vậy.
 - Câu đã gửi tới Gemini thì không thu hồi được.
 - Chạy trần `uvicorn backend.api:app` vẫn được khi phát triển nếu nhật ký chưa mã hóa, và máy chủ ghi cảnh báo thiếu lớp bảo vệ. Khi nhật ký đã mã hóa thì bắt buộc có mật khẩu.
+
+### Cho máy khác trong cùng mạng vào (`python chay.py --chia-se`)
+
+Mặc định máy chủ chỉ nghe `127.0.0.1`. Với `--chia-se`, máy chủ nghe trên mọi địa chỉ mạng của máy, và nhận `Host` là địa chỉ IP hoặc tên máy.
+
+- Tên miền lạ vẫn bị từ chối (chống DNS rebinding), yêu cầu ghi vẫn phải cùng nguồn, và mọi máy đều phải có mã truy cập.
+- Tài khoản `admin` còn dùng mật khẩu mẫu thì chỉ đăng nhập được từ chính máy chủ. `/thong-ke`, `/xuat-log` cũng chỉ mở cho máy chủ, trừ khi đặt `CHATBOT_ADMIN_KEY`.
+- **Giới hạn:** dùng HTTP nên người khác trong cùng mạng có thể nghe lén. Hội thoại của mọi máy đều lưu trên máy chủ. Ai cũng dùng chung hai tài khoản sinh viên mẫu. Không dùng chế độ này để đưa lên Internet.
 
 ---
 
@@ -216,7 +224,7 @@ Giới hạn (nói thẳng):
 ## Cách chạy kiểm thử
 
 ```
-python -m pytest -q                       # toàn bộ: 689 test (không bao giờ gọi Gemini thật: conftest.py tắt agent)
+python -m pytest -q                       # toàn bộ: 823 test (không bao giờ gọi Gemini thật: conftest.py tắt agent)
 python -m pytest tests/test_agent.py -q         # 75 test của agent, dùng nhà cung cấp giả và máy chủ giả trên 127.0.0.1
 python -m pytest tests/test_truong_hop_xau.py -q
 python -m pytest tests/test_bao_mat.py -q
@@ -224,9 +232,34 @@ python -m pytest tests/test_viet.py -q           # 40 test câu trả lời do G
 python -m pytest tests/test_mo_rong.py -q       # 86 test: Gemini trả lời mọi câu, lược ý sai, và các tình huống bot từng hiểu sai
 python -m pytest tests/test_lich_gemini.py -q   # 19 test lịch do Gemini đề xuất: kiểm, chỉnh, vẽ lưới, nút "Dùng lịch này"
 python -m pytest tests/test_cau_kho.py -q       # 82 test từ các câu khó thật: đổi hướng, tránh giờ, 10 tín, mã cũ, lọc lớp theo giờ
+python -m pytest tests/test_dang_ky_trong_chat.py -q  # 33 test: nhờ đăng ký bằng câu chat, khóa chưa có khung, danh sách lớp Gemini viết sai
+python -m pytest tests/test_huy_va_doi_mon.py -q  # 57 test: đăng ký đúng lịch Gemini vừa hiện, thẻ hủy, đổi môn trong một giao dịch, trang đăng ký, số chỗ tự cập nhật
 python -m pytest tests/test_rieng_tu.py -q      # 30 test mã hóa, đồng ý gửi Gemini, mã truy cập, chay.py
 python -m pytest tests/test_cuc_bo.py -q        # 15 test chặn Host/Origin lạ, xóa phiên, tự dọn nhật ký
 python -m pytest tests/test_ngoai_tuyen.py -q   # 4 test giao diện (và 2 test trong test_rieng_tu.py) cần: pip install playwright ; playwright install chromium (không có thì tự bỏ qua)
 ```
 
 Đo agent bằng Gemini thật (cần khóa, khoảng 51 lượt gọi): `python -m cong_cu.do_agent` (xem đầu file).
+
+---
+
+## Đăng ký học phần (`backend/dang_ky`)
+
+| Rủi ro | Cách chặn |
+|---|---|
+| Bot hiểu sai rồi tự đăng ký hoặc tự hủy | Chỉ nút xác nhận trên trang đăng ký gọi `POST /dang-ky/xac-nhan`. Chat và Gemini chỉ hiện thẻ, mở trang và tích hoặc bỏ tích sẵn |
+| Đăng ký nhầm lịch cũ khi Gemini vừa đề xuất lịch mới | Mọi câu xin đăng ký đều lấy lịch vừa hiện sau cùng, và thẻ nói rõ thêm môn nào, bỏ môn nào |
+| Hai người cùng chọn chỗ cuối | Đếm lại chỗ ngay trong giao dịch có khóa ghi, nên chỉ một người được. Người kia được báo trong khoảng 5 giây, môn đó tự bỏ tích, kèm lớp thay thế không trùng lịch; môn cũ định hủy để đổi sang môn đó được giữ lại |
+| Đổi môn mà mất môn cũ, không vào được môn mới | Hủy và đăng ký nằm trong cùng một giao dịch: một lớp hỏng thì không thay đổi gì |
+| Gemini nói đã hủy, đã tích hoặc đã đăng ký xong | Câu tự nhận như vậy bị coi là sai dữ liệu: viết lại, vẫn sai thì lược. Các môn đã đăng ký không gửi cho Gemini |
+| Hai người cùng lấy chỗ cuối | Khóa ghi trước khi đếm chỗ (`BEGIN IMMEDIATE`). Bỏ khóa này thì test tranh chỗ đỏ |
+| Mất mạng, bấm lại hai lần | Mỗi lần xác nhận có một mã yêu cầu; gửi lại thì nhận đúng phiếu cũ |
+| Sinh viên gọi thẳng API quản trị | Máy chủ kiểm vai trò ở từng đường dẫn, không dựa vào giao diện |
+| Dò mật khẩu | Băm scrypt có muối; sai 5 lần thì tài khoản đó bị chặn tạm 5 phút |
+| Đăng ký làm sai dữ liệu gốc | `chatbot.db` không bị ghi; mọi thay đổi nằm trong `dang_ky.db` |
+| Phiếu xuất ra bị nhầm với giấy tờ thật của trường | Phiếu và file Word ghi tên đồ án môn học, không có quốc hiệu, tên trường hay ô xác nhận của phòng đào tạo |
+| Nhập tài khoản thật của trường vào đây | Màn hình đăng nhập ghi "tài khoản được cấp cho hệ thống này" và tên đồ án môn học |
+| Gemini viết cả một lịch bằng chữ, có lớp trùng giờ hoặc cộng sai tín chỉ | Máy đối chiếu cả danh sách; Gemini viết lại một lần, vẫn trùng thì máy bỏ môn trùng, sửa tổng và nói rõ đã bỏ môn nào |
+| Khóa chưa có khung (ví dụ 2026) bị hiểu là đã được hỗ trợ | Không ghi nhận khóa đó, và nhắc lại ở mọi gợi ý, lịch và câu trả lời của Gemini |
+
+**Giới hạn:** mật khẩu demo (`12345`) công khai và rất dễ đoán, chỉ chấp nhận được khi chạy trên máy cá nhân. `dang_ky.db` không mã hóa như nhật ký, nên chỉ dùng tài khoản demo, không nhập thông tin sinh viên thật. Chặn dò mật khẩu theo tên tài khoản nên người khác có thể cố ý nhập sai để khóa tạm một tài khoản. Không đăng ký thật trên hệ thống của trường.

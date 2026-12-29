@@ -4,6 +4,7 @@
 Sinh viên:
   GET  /dang-ky                        các lớp đã đăng ký và đã hủy của tôi
   GET  /dang-ky/mon-mo                 mọi lớp đang mở, số chỗ còn lại
+  GET  /dang-ky/so-cho                 chỉ số chỗ của từng lớp; trang đăng ký tự hỏi lại vài giây một lần khi đang mở
   GET  /dang-ky/ket-qua                dữ liệu phiếu kết quả đăng ký      GET /dang-ky/word   phiếu đó dạng file .docx
   POST /dang-ky/xem-truoc              {phien_id} lấy lịch trong cuộc trò chuyện, hoặc {lop: [...]}: soát từng lớp, CHƯA ghi gì
   POST /dang-ky/xac-nhan               {lop: [...], huy: [...], ma_yeu_cau}: đăng ký và hủy trong cùng một giao dịch. Chat và Gemini không gọi được tới đây
@@ -115,6 +116,11 @@ def cua_toi(sv: SinhVien, request: Request):
 @router.get("/dang-ky/mon-mo")
 def mon_mo(_: SinhVien, request: Request):
     return request.app.state.kho.mon_mo()
+
+
+@router.get("/dang-ky/so-cho")
+def so_cho(_: SinhVien, request: Request):
+    return request.app.state.kho.so_cho()
 
 
 @router.get("/dang-ky/ket-qua")

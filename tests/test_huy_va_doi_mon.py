@@ -1,5 +1,5 @@
 """Hai cuộc trò chuyện thật chiều 28/12/2026: (A) đăng ký sau lịch của Gemini phải lấy đúng lịch đó, (B) thẻ hủy trong chat, (C) đổi môn trong một giao dịch,
-(D) Gemini không được tự nhận đã làm, (E) trang đăng ký. Chat chỉ mở trang và bỏ tích sẵn; chỉ nút xác nhận mới đăng ký hoặc hủy."""
+(D) Gemini không được tự nhận đã làm, (E) trang đăng ký, (F) số chỗ tự cập nhật khi hai người tranh chỗ cuối. Chat chỉ mở trang và bỏ tích sẵn; chỉ nút xác nhận mới đăng ký hoặc hủy."""
 import pytest
 from fastapi.testclient import TestClient
 
@@ -250,3 +250,99 @@ def test_giu_mon_cu_thi_mon_moi_trung_gio_nhuong_cho(may_chu_khoa, trinh_duyet):
     t.click("#dk-gui")
     cho(t.locator("#dk-bao")).to_contain_text("Đã hủy 1 môn")
     assert kho.lop_cua(SV1[0]) == [khac] and loi == []
+
+
+# =============================================================== F. số chỗ tự cập nhật
+def test_so_cho_khop_bang_day_du_va_phai_dang_nhap(ph):
+    assert ph.c.get("/dang-ky/so-cho").status_code == 401
+    ph.dang_ky(ph.lich())
+    nho_, du = (ph.c.get(u, headers=ph.dau).json() for u in ("/dang-ky/so-cho", "/dang-ky/mon-mo"))
+    assert nho_ == {"dot_mo": True, "lop": {x["ma_lop"]: [x["da_dang_ky"], x["si_so"], x["con"], x["dong"]] for x in du["lop"]}}
+
+
+def _trang_dk(trinh_duyet, url, tk):  # noqa: F811
+    t = trinh_duyet.new_context_that(viewport={"width": 1278, "height": 700}).new_page()
+    t.loi = _mo(t, url)
+    _vao_ui(t, tk)
+    t.click("#mo-dk")
+    sync_api.expect(t.locator("#trang-dk")).to_be_visible()
+    t.o = lambda m: t.locator(f'#dk-mo input[value="{m}"]')
+    return t
+
+
+@phan_b
+def test_hai_nguoi_tranh_cho_cuoi_thi_nguoi_sau_duoc_bao_ngay(may_chu_khoa, trinh_duyet):  # noqa: F811
+    url, api = may_chu_khoa
+    kho, cho = api.app.state.kho, sync_api.expect  # noqa: F811
+    a, b = _trang_dk(trinh_duyet, url, SV1), _trang_dk(trinh_duyet, url, SV2)
+    a.o(POL).check()
+    b.o(POL).check()
+    b.o("CSE3052").check()
+    a.click("#dk-gui")
+    cho(a.locator("#dk-bao")).to_contain_text("Đã đăng ký 1 môn")
+    cho(b.locator("#dk-bao")).to_contain_text("Tư tưởng Hồ Chí Minh (POL1001, nhóm 1) vừa hết chỗ", timeout=9000)      # không bấm gì, tự báo trong vài giây
+    assert "không trùng lịch" in b.inner_text("#dk-bao") and not b.o(POL).is_checked() and b.o(POL).is_disabled() and b.o("CSE3052").is_checked()
+    cho(b.locator("#dk-chon .chon")).to_have_count(1)
+    b.click("#dk-gui")
+    cho(b.locator("#dk-bao")).to_contain_text("Đã đăng ký 1 môn")                                      # các môn còn lại xác nhận được ngay lần đầu
+    a.click("#dk-chon .co button")
+    a.click("#dk-gui")
+    cho(a.locator("#dk-bao")).to_contain_text("Đã hủy 1 môn")
+    cho(b.o(POL)).to_be_enabled(timeout=9000)                                                          # người kia hủy: chỗ trống hiện lại
+    assert kho.lop_cua(SV1[0]) == [] and a.loi == b.loi == []
+
+
+@phan_b
+def test_mon_moi_het_cho_thi_mon_cu_dang_dinh_huy_duoc_giu(may_chu_khoa, trinh_duyet):  # noqa: F811
+    url, api = may_chu_khoa
+    kho, cho = api.app.state.kho, sync_api.expect  # noqa: F811
+    kho.xac_nhan(SV1[0], [AET], "yeu-cau-0001")
+    t = _trang_dk(trinh_duyet, url, SV1)
+    t.o(AET).uncheck()
+    t.o(POL).check()
+    kho.xac_nhan(SV2[0], [POL], "yeu-cau-0002")
+    t.evaluate("hoiCho()")
+    cho(t.locator("#dk-bao")).to_contain_text("Mình giữ lại Mô phỏng toán học")
+    assert t.o(AET).is_checked() and t.locator("#dk-gui").is_disabled() and kho.lop_cua(SV1[0]) == [AET] and t.loi == []
+
+
+@phan_b
+def test_mat_mang_luc_gui_thi_khong_bao_nham_la_het_cho(may_chu_khoa, trinh_duyet):  # noqa: F811
+    """Máy chủ đã ghi nhận nhưng câu trả lời bị mất: chỗ cuối là do chính mình lấy, không được báo hết chỗ."""
+    url, api = may_chu_khoa
+    kho, cho = api.app.state.kho, sync_api.expect  # noqa: F811
+    t = _trang_dk(trinh_duyet, url, SV1)
+    t.o(POL).check()
+
+    def mat(route):
+        route.fetch()
+        route.abort()
+    t.route("**/dang-ky/xac-nhan", mat)
+    t.click("#dk-gui")
+    cho(t.locator("#dk-bao")).to_contain_text("Mất kết nối")
+    t.unroute("**/dang-ky/xac-nhan")
+    assert kho.lop_cua(SV1[0]) == [POL]
+    t.evaluate("hoiCho()")
+    cho(t.locator("#dk-chon .co")).to_have_count(1)                                                    # tự nhận ra môn đã đăng ký xong
+    cho(t.locator("#dk-bao")).to_have_text("Lần gửi trước đã được ghi nhận, bạn không cần bấm lại.")
+    assert t.loi == []
+
+
+@phan_b
+def test_chi_hoi_khi_dang_xem_trang_va_noi_ro_khi_mat_ket_noi(may_chu_khoa, trinh_duyet):  # noqa: F811
+    url, _ = may_chu_khoa
+    cho = sync_api.expect
+    t = _trang_dk(trinh_duyet, url, SV1)
+    dem = []
+    t.on("request", lambda r: dem.append(r.url) if r.url.endswith("/so-cho") else None)
+    cho(t.locator("#dk-gio")).to_contain_text("Số chỗ cập nhật lúc")
+    t.wait_for_timeout(5600)
+    assert len(dem) == 1
+    t.route("**/dang-ky/so-cho", lambda r: r.abort())
+    t.evaluate("hoiCho()")
+    cho(t.locator("#dk-gio")).to_contain_text("có thể đã cũ")
+    t.unroute("**/dang-ky/so-cho")
+    t.click("#dong-dk")
+    n = len(dem)
+    t.wait_for_timeout(5600)
+    assert len(dem) == n                                                                               # về trò chuyện thì ngừng hỏi
